@@ -312,16 +312,6 @@
 {
 "chain": "aman",
 "format": null,
-"name": "Inter Aman",
-"address": "Тошин бунар 172",
-"city": "",
-"lat": 44.827518,
-"lon": 20.396898,
-"osm_id": "w301834584"
-},
-{
-"chain": "aman",
-"format": null,
 "name": "Maxi",
 "address": "Народног фронта 73d",
 "city": "",
@@ -488,16 +478,6 @@
 "lat": 44.801256,
 "lon": 20.452414,
 "osm_id": "n4902418027"
-},
-{
-"chain": "aman",
-"format": null,
-"name": "Аман",
-"address": "",
-"city": "",
-"lat": 44.802778,
-"lon": 20.475326,
-"osm_id": "n5490008023"
 },
 {
 "chain": "aman",
@@ -818,16 +798,6 @@
 "lat": 44.821241,
 "lon": 20.468056,
 "osm_id": "n11423726284"
-},
-{
-"chain": "aman",
-"format": null,
-"name": "Аман",
-"address": "",
-"city": "",
-"lat": 44.804276,
-"lon": 20.348918,
-"osm_id": "n11700058092"
 },
 {
 "chain": "aman",
@@ -1702,6 +1672,16 @@
 {
 "chain": "aroma",
 "format": null,
+"name": "Aroma",
+"address": "Вишњички венац 1b",
+"city": "",
+"lat": 44.816446,
+"lon": 20.532486,
+"osm_id": "n14493472801"
+},
+{
+"chain": "aroma",
+"format": null,
 "name": "Aroma Market",
 "address": "",
 "city": "",
@@ -1935,8 +1915,8 @@
 "name": "Арома",
 "address": "",
 "city": "",
-"lat": 44.822449,
-"lon": 20.419833,
+"lat": 44.822269,
+"lon": 20.419511,
 "osm_id": "n10989979491"
 },
 {
@@ -2538,6 +2518,16 @@
 "lat": 44.817043,
 "lon": 20.458757,
 "osm_id": "n7075863085"
+},
+{
+"chain": "dm",
+"format": null,
+"name": "dm",
+"address": "",
+"city": "",
+"lat": 44.819893,
+"lon": 20.414181,
+"osm_id": "n7090991099"
 },
 {
 "chain": "dm",
@@ -3155,8 +3145,8 @@
 "name": "dm",
 "address": "",
 "city": "",
-"lat": 43.872815,
-"lon": 21.401685,
+"lat": 43.872698,
+"lon": 21.40147,
 "osm_id": "n13661356270"
 },
 {
@@ -3268,6 +3258,16 @@
 "lat": 44.778607,
 "lon": 20.473295,
 "osm_id": "n13974163548"
+},
+{
+"chain": "dm",
+"format": null,
+"name": "dm",
+"address": "",
+"city": "",
+"lat": 44.647225,
+"lon": 20.948319,
+"osm_id": "n14430168965"
 },
 {
 "chain": "dm",
@@ -3968,6 +3968,16 @@
 "lat": 43.967256,
 "lon": 21.264592,
 "osm_id": "n13930759126"
+},
+{
+"chain": "gigatron",
+"format": null,
+"name": "Gigatron",
+"address": "",
+"city": "",
+"lat": 44.646276,
+"lon": 20.950011,
+"osm_id": "n14430168941"
 },
 {
 "chain": "gigatron",
@@ -4883,6 +4893,16 @@
 "chain": "gomex",
 "format": null,
 "name": "Gomex",
+"address": "",
+"city": "",
+"lat": 45.235034,
+"lon": 19.818047,
+"osm_id": "n12099242617"
+},
+{
+"chain": "gomex",
+"format": null,
+"name": "Gomex",
 "address": "Цара Јована Ненада 2b",
 "city": "",
 "lat": 45.368435,
@@ -5772,6 +5792,16 @@
 {
 "chain": "gomex",
 "format": null,
+"name": "Gomex supermarket",
+"address": "",
+"city": "",
+"lat": 45.485762,
+"lon": 20.549256,
+"osm_id": "n14415626663"
+},
+{
+"chain": "gomex",
+"format": null,
 "name": "gomex",
 "address": "Veselina Maslese 2",
 "city": "",
@@ -6313,16 +6343,6 @@
 "chain": "idea",
 "format": "IDEA",
 "name": "IDEA",
-"address": "Булевар краља Александра 44",
-"city": "",
-"lat": 44.808508,
-"lon": 20.468833,
-"osm_id": "n6504547500"
-},
-{
-"chain": "idea",
-"format": "IDEA",
-"name": "IDEA",
 "address": "",
 "city": "",
 "lat": 44.836403,
@@ -6453,7 +6473,7 @@
 "chain": "idea",
 "format": "IDEA",
 "name": "IDEA",
-"address": "",
+"address": "Дечанска",
 "city": "",
 "lat": 44.814363,
 "lon": 20.462758,
@@ -6965,8 +6985,8 @@
 "name": "IDEA",
 "address": "",
 "city": "",
-"lat": 45.234203,
-"lon": 19.81663,
+"lat": 45.234205,
+"lon": 19.816654,
 "osm_id": "n12712950291"
 },
 {
@@ -7725,6 +7745,16 @@
 "name": "Idea",
 "address": "",
 "city": "",
+"lat": 45.612101,
+"lon": 19.525822,
+"osm_id": "n5775833607"
+},
+{
+"chain": "idea",
+"format": "IDEA",
+"name": "Idea",
+"address": "",
+"city": "",
 "lat": 45.254674,
 "lon": 19.817417,
 "osm_id": "n10978643511"
@@ -7815,8 +7845,8 @@
 "name": "Mercator",
 "address": "",
 "city": "",
-"lat": 44.820301,
-"lon": 20.413881,
+"lat": 44.820163,
+"lon": 20.413995,
 "osm_id": "n7090991097"
 },
 {
@@ -8348,16 +8378,6 @@
 "lat": 44.816167,
 "lon": 20.500061,
 "osm_id": "w407251274"
-},
-{
-"chain": "idea",
-"format": "IDEA",
-"name": "IDEA Organic",
-"address": "Мутапова 42",
-"city": "Београд",
-"lat": 44.799243,
-"lon": 20.474155,
-"osm_id": "n9091313075"
 },
 {
 "chain": "idea",
@@ -9085,16 +9105,6 @@
 "name": "Lidl",
 "address": "",
 "city": "",
-"lat": 43.895669,
-"lon": 20.354686,
-"osm_id": "n6358028681"
-},
-{
-"chain": "lidl",
-"format": null,
-"name": "Lidl",
-"address": "",
-"city": "",
 "lat": 45.045524,
 "lon": 20.081747,
 "osm_id": "n6360114010"
@@ -9495,16 +9505,6 @@
 "name": "Lidl",
 "address": "",
 "city": "",
-"lat": 43.883871,
-"lon": 20.330155,
-"osm_id": "n13604245734"
-},
-{
-"chain": "lidl",
-"format": null,
-"name": "Lidl",
-"address": "",
-"city": "",
 "lat": 44.302693,
 "lon": 20.588352,
 "osm_id": "n13604245736"
@@ -9805,6 +9805,16 @@
 "name": "Lidl",
 "address": "",
 "city": "",
+"lat": 43.895944,
+"lon": 20.354764,
+"osm_id": "w1346007981"
+},
+{
+"chain": "lidl",
+"format": null,
+"name": "Lidl",
+"address": "",
+"city": "",
 "lat": 44.610682,
 "lon": 21.175092,
 "osm_id": "w1368139086"
@@ -9823,11 +9833,41 @@
 "chain": "lidl",
 "format": null,
 "name": "Lidl",
+"address": "Булевар Вука Караџића 90",
+"city": "",
+"lat": 43.88411,
+"lon": 20.330156,
+"osm_id": "w1466782701"
+},
+{
+"chain": "lidl",
+"format": null,
+"name": "Lidl",
 "address": "",
 "city": "",
 "lat": 44.803547,
 "lon": 20.367507,
 "osm_id": "w1513544928"
+},
+{
+"chain": "lidl",
+"format": null,
+"name": "Lidl",
+"address": "Авалска 60v",
+"city": "",
+"lat": 44.02935,
+"lon": 20.913768,
+"osm_id": "w1518178038"
+},
+{
+"chain": "lidl",
+"format": null,
+"name": "Lidl",
+"address": "Ендија Ворхола 5a",
+"city": "",
+"lat": 44.770393,
+"lon": 20.41132,
+"osm_id": "w1593271195"
 },
 {
 "chain": "lidl",
@@ -10215,6 +10255,16 @@
 "name": "Lilly",
 "address": "",
 "city": "",
+"lat": 44.808075,
+"lon": 20.38597,
+"osm_id": "n6575172225"
+},
+{
+"chain": "lilly",
+"format": null,
+"name": "Lilly",
+"address": "",
+"city": "",
 "lat": 44.80736,
 "lon": 20.464232,
 "osm_id": "n6774940488"
@@ -10345,8 +10395,8 @@
 "name": "Lilly",
 "address": "",
 "city": "",
-"lat": 44.820169,
-"lon": 20.413605,
+"lat": 44.820164,
+"lon": 20.413598,
 "osm_id": "n7090991095"
 },
 {
@@ -11523,6 +11573,16 @@
 "chain": "lilly",
 "format": null,
 "name": "Lilly",
+"address": "",
+"city": "",
+"lat": 44.647146,
+"lon": 20.948163,
+"osm_id": "n14430168966"
+},
+{
+"chain": "lilly",
+"format": null,
+"name": "Lilly",
 "address": "Народних хероја 42",
 "city": "",
 "lat": 44.819536,
@@ -12003,16 +12063,6 @@
 "chain": "matijevic",
 "format": null,
 "name": "Матијевић",
-"address": "Николе Пашића 38",
-"city": "",
-"lat": 45.258989,
-"lon": 19.845286,
-"osm_id": "n6707861276"
-},
-{
-"chain": "matijevic",
-"format": null,
-"name": "Матијевић",
 "address": "",
 "city": "",
 "lat": 44.801447,
@@ -12438,6 +12488,16 @@
 "lat": 45.405453,
 "lon": 19.887113,
 "osm_id": "n14004469443"
+},
+{
+"chain": "matijevic",
+"format": null,
+"name": "Матијевић",
+"address": "",
+"city": "",
+"lat": 45.483984,
+"lon": 20.551869,
+"osm_id": "n14415634303"
 },
 {
 "chain": "matijevic",
@@ -12945,8 +13005,8 @@
 "name": "Maxi",
 "address": "",
 "city": "",
-"lat": 44.782129,
-"lon": 20.507602,
+"lat": 44.782073,
+"lon": 20.5077,
 "osm_id": "n4797079225"
 },
 {
@@ -13123,6 +13183,16 @@
 "chain": "maxi",
 "format": "Maxi",
 "name": "Maxi",
+"address": "",
+"city": "",
+"lat": 44.937897,
+"lon": 20.432293,
+"osm_id": "n6328616817"
+},
+{
+"chain": "maxi",
+"format": "Maxi",
+"name": "Maxi",
 "address": "Шајкашка 31",
 "city": "",
 "lat": 44.818959,
@@ -13153,6 +13223,16 @@
 "chain": "maxi",
 "format": "Maxi",
 "name": "Maxi",
+"address": "",
+"city": "",
+"lat": 44.79926,
+"lon": 20.5046,
+"osm_id": "n6497633873"
+},
+{
+"chain": "maxi",
+"format": "Maxi",
+"name": "Maxi",
 "address": "Радничка 9",
 "city": "",
 "lat": 44.786558,
@@ -13173,7 +13253,7 @@
 "chain": "maxi",
 "format": "Maxi",
 "name": "Maxi",
-"address": "",
+"address": "Пијаца Зелени венац",
 "city": "",
 "lat": 44.813647,
 "lon": 20.457204,
@@ -13773,7 +13853,7 @@
 "chain": "maxi",
 "format": "Maxi",
 "name": "Maxi",
-"address": "",
+"address": "Булевар Вудроа Вилсона 4",
 "city": "",
 "lat": 44.809983,
 "lon": 20.45206,
@@ -14253,16 +14333,6 @@
 "chain": "maxi",
 "format": "Maxi",
 "name": "Maxi",
-"address": "",
-"city": "",
-"lat": 44.800125,
-"lon": 20.452457,
-"osm_id": "n13070840914"
-},
-{
-"chain": "maxi",
-"format": "Maxi",
-"name": "Maxi",
 "address": "Сланачки пут 74nj",
 "city": "",
 "lat": 44.811633,
@@ -14723,6 +14793,36 @@
 "chain": "maxi",
 "format": "Maxi",
 "name": "Maxi",
+"address": "",
+"city": "",
+"lat": 44.646993,
+"lon": 20.947913,
+"osm_id": "n14430168981"
+},
+{
+"chain": "maxi",
+"format": "Maxi",
+"name": "Maxi",
+"address": "",
+"city": "",
+"lat": 45.234745,
+"lon": 19.817666,
+"osm_id": "n14456522754"
+},
+{
+"chain": "maxi",
+"format": "Maxi",
+"name": "Maxi",
+"address": "",
+"city": "",
+"lat": 45.247551,
+"lon": 19.785781,
+"osm_id": "n14484095901"
+},
+{
+"chain": "maxi",
+"format": "Maxi",
+"name": "Maxi",
 "address": "Булевар маршала Толбухина 1",
 "city": "",
 "lat": 44.830731,
@@ -15113,16 +15213,6 @@
 "chain": "maxi",
 "format": "Maxi",
 "name": "Maxi",
-"address": "",
-"city": "",
-"lat": 44.816572,
-"lon": 20.53629,
-"osm_id": "w477245586"
-},
-{
-"chain": "maxi",
-"format": "Maxi",
-"name": "Maxi",
 "address": "Душана Мађарчића Корчагина 1b",
 "city": "",
 "lat": 44.871804,
@@ -15198,6 +15288,16 @@
 "lat": 44.66565,
 "lon": 20.353595,
 "osm_id": "w675782864"
+},
+{
+"chain": "maxi",
+"format": "Maxi",
+"name": "Maxi",
+"address": "Дејана Смиљковића 21",
+"city": "",
+"lat": 44.945366,
+"lon": 20.424668,
+"osm_id": "w675782867"
 },
 {
 "chain": "maxi",
@@ -15415,6 +15515,16 @@
 "name": "Maxi Go",
 "address": "",
 "city": "",
+"lat": 44.819495,
+"lon": 20.415929,
+"osm_id": "n2112218138"
+},
+{
+"chain": "maxi",
+"format": "Maxi",
+"name": "Maxi Go",
+"address": "",
+"city": "",
 "lat": 44.819572,
 "lon": 20.465887,
 "osm_id": "n2669384989"
@@ -15498,6 +15608,16 @@
 "lat": 44.8174,
 "lon": 20.46185,
 "osm_id": "n3731543201"
+},
+{
+"chain": "maxi",
+"format": "Maxi",
+"name": "Maxi Go",
+"address": "",
+"city": "",
+"lat": 44.750858,
+"lon": 20.457695,
+"osm_id": "n3951779740"
 },
 {
 "chain": "maxi",
@@ -15893,6 +16013,16 @@
 "chain": "maxi",
 "format": "Maxi",
 "name": "Maxi Go",
+"address": "",
+"city": "",
+"lat": 44.735612,
+"lon": 20.429169,
+"osm_id": "n7536831255"
+},
+{
+"chain": "maxi",
+"format": "Maxi",
+"name": "Maxi Go",
 "address": "Јурија Гагарина 20m",
 "city": "",
 "lat": 44.80541,
@@ -16053,7 +16183,7 @@
 "chain": "maxi",
 "format": "Maxi",
 "name": "Maxi Go",
-"address": "",
+"address": "Топличин венац 19-21",
 "city": "",
 "lat": 44.816535,
 "lon": 20.45449,
@@ -16073,11 +16203,31 @@
 "chain": "maxi",
 "format": "Maxi",
 "name": "Maxi Go",
+"address": "Трг Зорана Ђинђића 4",
+"city": "",
+"lat": 44.790421,
+"lon": 20.2701,
+"osm_id": "n12634050084"
+},
+{
+"chain": "maxi",
+"format": "Maxi",
+"name": "Maxi Go",
 "address": "Крајишка 28",
 "city": "",
 "lat": 44.839527,
 "lon": 20.37624,
 "osm_id": "n12790155927"
+},
+{
+"chain": "maxi",
+"format": "Maxi",
+"name": "Maxi Go",
+"address": "",
+"city": "",
+"lat": 44.800125,
+"lon": 20.452457,
+"osm_id": "n13070840914"
 },
 {
 "chain": "maxi",
@@ -16115,9 +16265,29 @@
 "name": "Maxi Go",
 "address": "",
 "city": "",
+"lat": 44.808564,
+"lon": 20.416408,
+"osm_id": "n13866264466"
+},
+{
+"chain": "maxi",
+"format": "Maxi",
+"name": "Maxi Go",
+"address": "",
+"city": "",
 "lat": 44.817088,
 "lon": 20.479415,
 "osm_id": "n14297878974"
+},
+{
+"chain": "maxi",
+"format": "Maxi",
+"name": "Maxi Go",
+"address": "",
+"city": "",
+"lat": 44.82231,
+"lon": 20.41925,
+"osm_id": "n14467190101"
 },
 {
 "chain": "maxi",
@@ -16148,6 +16318,16 @@
 "lat": 44.820627,
 "lon": 20.406521,
 "osm_id": "w411122135"
+},
+{
+"chain": "maxi",
+"format": "Maxi",
+"name": "Maxi Go",
+"address": "Слободана Јовановића 2",
+"city": "",
+"lat": 44.816572,
+"lon": 20.53629,
+"osm_id": "w477245586"
 },
 {
 "chain": "maxi",
@@ -16325,39 +16505,9 @@
 "name": "Shop&Go",
 "address": "",
 "city": "",
-"lat": 44.819495,
-"lon": 20.415929,
-"osm_id": "n2112218138"
-},
-{
-"chain": "maxi",
-"format": "Shop and Go",
-"name": "Shop&Go",
-"address": "",
-"city": "",
 "lat": 44.812157,
 "lon": 20.397792,
 "osm_id": "n2482720151"
-},
-{
-"chain": "maxi",
-"format": "Shop and Go",
-"name": "Shop&Go",
-"address": "",
-"city": "",
-"lat": 44.750858,
-"lon": 20.457695,
-"osm_id": "n3951779740"
-},
-{
-"chain": "maxi",
-"format": "Shop and Go",
-"name": "Shop&Go",
-"address": "",
-"city": "",
-"lat": 44.844433,
-"lon": 20.391631,
-"osm_id": "n4693386971"
 },
 {
 "chain": "maxi",
@@ -16385,26 +16535,6 @@
 "name": "Shop&Go",
 "address": "",
 "city": "",
-"lat": 44.937897,
-"lon": 20.432293,
-"osm_id": "n6328616817"
-},
-{
-"chain": "maxi",
-"format": "Shop and Go",
-"name": "Shop&Go",
-"address": "",
-"city": "",
-"lat": 44.79926,
-"lon": 20.5046,
-"osm_id": "n6497633873"
-},
-{
-"chain": "maxi",
-"format": "Shop and Go",
-"name": "Shop&Go",
-"address": "",
-"city": "",
 "lat": 44.741832,
 "lon": 20.419619,
 "osm_id": "n6790627203"
@@ -16425,39 +16555,9 @@
 "name": "Shop&Go",
 "address": "",
 "city": "",
-"lat": 44.735612,
-"lon": 20.429169,
-"osm_id": "n7536831255"
-},
-{
-"chain": "maxi",
-"format": "Shop and Go",
-"name": "Shop&Go",
-"address": "",
-"city": "",
 "lat": 45.24536,
 "lon": 19.836742,
 "osm_id": "n11117427759"
-},
-{
-"chain": "maxi",
-"format": "Shop and Go",
-"name": "Shop&Go",
-"address": "Трг Зорана Ђинђића 4",
-"city": "",
-"lat": 44.790421,
-"lon": 20.2701,
-"osm_id": "n12634050084"
-},
-{
-"chain": "maxi",
-"format": "Shop and Go",
-"name": "Shop&Go",
-"address": "",
-"city": "",
-"lat": 44.808564,
-"lon": 20.416408,
-"osm_id": "n13866264466"
 },
 {
 "chain": "maxi",
@@ -16473,31 +16573,11 @@
 "chain": "maxi",
 "format": "Shop and Go",
 "name": "Shop&Go",
-"address": "Обреновачка 10",
-"city": "",
-"lat": 44.803295,
-"lon": 20.34889,
-"osm_id": "w472218439"
-},
-{
-"chain": "maxi",
-"format": "Shop and Go",
-"name": "Shop&Go",
 "address": "Војводе Влаховића 35i",
 "city": "",
 "lat": 44.76151,
 "lon": 20.506128,
 "osm_id": "w483876523"
-},
-{
-"chain": "maxi",
-"format": "Shop and Go",
-"name": "Shop&Go",
-"address": "Дејана Смиљковића 21",
-"city": "",
-"lat": 44.945366,
-"lon": 20.424668,
-"osm_id": "w675782867"
 },
 {
 "chain": "maxi",
@@ -16698,6 +16778,16 @@
 "lat": 44.82483,
 "lon": 20.417304,
 "osm_id": "n9748648569"
+},
+{
+"chain": "maxi",
+"format": "Maxi",
+"name": "Maxi",
+"address": "Љубице Луковић 3",
+"city": "Београд",
+"lat": 44.808942,
+"lon": 20.496061,
+"osm_id": "n9877190898"
 },
 {
 "chain": "maxi",
@@ -16921,6 +17011,16 @@
 },
 {
 "chain": "maxi",
+"format": "Maxi",
+"name": "Maxi Go",
+"address": "Војислава Илића 102",
+"city": "Београд",
+"lat": 44.782582,
+"lon": 20.501162,
+"osm_id": "w620120960"
+},
+{
+"chain": "maxi",
 "format": "Mega Maxi",
 "name": "Mega Maxi",
 "address": "Бачванска 21A",
@@ -16953,31 +17053,11 @@
 "chain": "maxi",
 "format": "Shop and Go",
 "name": "Shop&Go",
-"address": "Љубице Луковић 3",
-"city": "Београд",
-"lat": 44.808942,
-"lon": 20.496061,
-"osm_id": "n9877190898"
-},
-{
-"chain": "maxi",
-"format": "Shop and Go",
-"name": "Shop&Go",
 "address": "Љуба Вучковића 3",
 "city": "Београд",
 "lat": 44.771442,
 "lon": 20.482541,
 "osm_id": "w262647423"
-},
-{
-"chain": "maxi",
-"format": "Shop and Go",
-"name": "Shop&Go",
-"address": "Војислава Илића 102",
-"city": "Београд",
-"lat": 44.782582,
-"lon": 20.501162,
-"osm_id": "w620120960"
 },
 {
 "chain": "maxi",
@@ -18303,6 +18383,16 @@
 "chain": "mikromarket",
 "format": null,
 "name": "Микромаркет",
+"address": "",
+"city": "",
+"lat": 45.233948,
+"lon": 19.816955,
+"osm_id": "n14456522753"
+},
+{
+"chain": "mikromarket",
+"format": null,
+"name": "Микромаркет",
 "address": "Фрушкогорска 20",
 "city": "",
 "lat": 45.2414,
@@ -18935,8 +19025,8 @@
 "name": "Planeta Sport",
 "address": "",
 "city": "",
-"lat": 43.97134,
-"lon": 19.565989,
+"lat": 43.971071,
+"lon": 19.566039,
 "osm_id": "n13688169495"
 },
 {
@@ -19018,6 +19108,36 @@
 "lat": 43.27229,
 "lon": 20.006029,
 "osm_id": "n14342684762"
+},
+{
+"chain": "planeta-sport",
+"format": null,
+"name": "Planeta Sport",
+"address": "",
+"city": "",
+"lat": 45.406935,
+"lon": 19.890241,
+"osm_id": "n14424145194"
+},
+{
+"chain": "planeta-sport",
+"format": null,
+"name": "Planeta Sport",
+"address": "",
+"city": "",
+"lat": 44.647481,
+"lon": 20.948767,
+"osm_id": "n14430168971"
+},
+{
+"chain": "planeta-sport",
+"format": null,
+"name": "Planeta Sport",
+"address": "",
+"city": "",
+"lat": 43.873819,
+"lon": 21.4004,
+"osm_id": "n14438866017"
 },
 {
 "chain": "planeta-sport",
@@ -20123,16 +20243,6 @@
 "chain": "tehnomanija",
 "format": null,
 "name": "Техноманија",
-"address": "Др Агостина Нета 3",
-"city": "",
-"lat": 44.803812,
-"lon": 20.404549,
-"osm_id": "w532708576"
-},
-{
-"chain": "tehnomanija",
-"format": null,
-"name": "Техноманија",
 "address": "",
 "city": "",
 "lat": 44.888199,
@@ -20682,16 +20792,6 @@
 {
 "chain": "trnava",
 "format": null,
-"name": "Трнава Промет",
-"address": "Горњомилановачка 80",
-"city": "",
-"lat": 44.026644,
-"lon": 20.858536,
-"osm_id": "w1569507754"
-},
-{
-"chain": "trnava",
-"format": null,
 "name": "Трнава промет",
 "address": "",
 "city": "",
@@ -20738,6 +20838,16 @@
 "lat": 43.970897,
 "lon": 20.676167,
 "osm_id": "w1248845063"
+},
+{
+"chain": "trnava",
+"format": null,
+"name": "Трнава промет",
+"address": "Горњомилановачка 80",
+"city": "",
+"lat": 44.026644,
+"lon": 20.858536,
+"osm_id": "w1569507754"
 },
 {
 "chain": "trnava",
@@ -21505,8 +21615,8 @@
 "name": "Univerexport",
 "address": "",
 "city": "",
-"lat": 45.266398,
-"lon": 19.840701,
+"lat": 45.266455,
+"lon": 19.840692,
 "osm_id": "n12291992401"
 },
 {
@@ -22065,8 +22175,8 @@
 "name": "Univerexport",
 "address": "Томе Маретића 2a",
 "city": "",
-"lat": 45.234777,
-"lon": 19.888405,
+"lat": 45.23478,
+"lon": 19.888377,
 "osm_id": "w291941282"
 },
 {
