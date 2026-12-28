@@ -2002,6 +2002,16 @@
 {
 "chain": "aroma",
 "format": null,
+"name": "Арома",
+"address": "Крушевачка 17",
+"city": "",
+"lat": 44.789781,
+"lon": 20.484911,
+"osm_id": "n14525382501"
+},
+{
+"chain": "aroma",
+"format": null,
 "name": "Aroma",
 "address": "Београдска 78a",
 "city": "Београд",
@@ -3268,6 +3278,26 @@
 "lat": 44.647225,
 "lon": 20.948319,
 "osm_id": "n14430168965"
+},
+{
+"chain": "dm",
+"format": null,
+"name": "dm",
+"address": "Цара Уроша 57",
+"city": "",
+"lat": 44.826554,
+"lon": 20.459945,
+"osm_id": "n14519654201"
+},
+{
+"chain": "dm",
+"format": null,
+"name": "dm",
+"address": "Рудничка 14",
+"city": "",
+"lat": 44.79236,
+"lon": 20.468581,
+"osm_id": "n14525483801"
 },
 {
 "chain": "dm",
@@ -5618,6 +5648,16 @@
 "lat": 44.847084,
 "lon": 20.364334,
 "osm_id": "n14379273055"
+},
+{
+"chain": "gomex",
+"format": null,
+"name": "Gomex",
+"address": "Солунска 22",
+"city": "",
+"lat": 44.826616,
+"lon": 20.459245,
+"osm_id": "n14519661201"
 },
 {
 "chain": "gomex",
@@ -12055,8 +12095,8 @@
 "name": "Матијевић",
 "address": "",
 "city": "",
-"lat": 44.8009,
-"lon": 20.48576,
+"lat": 44.800812,
+"lon": 20.485931,
 "osm_id": "n6637427772"
 },
 {
@@ -12233,7 +12273,7 @@
 "chain": "matijevic",
 "format": null,
 "name": "Матијевић",
-"address": "",
+"address": "Маршала Тита 236",
 "city": "",
 "lat": 45.609637,
 "lon": 19.532061,
@@ -13328,6 +13368,16 @@
 "lat": 43.316622,
 "lon": 21.893515,
 "osm_id": "n6809645986"
+},
+{
+"chain": "maxi",
+"format": "Maxi",
+"name": "Maxi",
+"address": "",
+"city": "",
+"lat": 44.798469,
+"lon": 20.480889,
+"osm_id": "n6838002988"
 },
 {
 "chain": "maxi",
@@ -14818,6 +14868,16 @@
 "lat": 45.247551,
 "lon": 19.785781,
 "osm_id": "n14484095901"
+},
+{
+"chain": "maxi",
+"format": "Maxi",
+"name": "Maxi",
+"address": "",
+"city": "",
+"lat": 44.802528,
+"lon": 20.481763,
+"osm_id": "n14518981301"
 },
 {
 "chain": "maxi",
@@ -16545,9 +16605,9 @@
 "name": "Shop&Go",
 "address": "",
 "city": "",
-"lat": 44.798469,
-"lon": 20.480889,
-"osm_id": "n6838002988"
+"lat": 45.24536,
+"lon": 19.836742,
+"osm_id": "n11117427759"
 },
 {
 "chain": "maxi",
@@ -16555,9 +16615,9 @@
 "name": "Shop&Go",
 "address": "",
 "city": "",
-"lat": 45.24536,
-"lon": 19.836742,
-"osm_id": "n11117427759"
+"lat": 44.80041,
+"lon": 20.37538,
+"osm_id": "n14511821001"
 },
 {
 "chain": "maxi",
@@ -18448,6 +18508,16 @@
 "lat": 45.239592,
 "lon": 19.712966,
 "osm_id": "w1149671449"
+},
+{
+"chain": "mikromarket",
+"format": null,
+"name": "Микромаркет",
+"address": "",
+"city": "",
+"lat": 45.196188,
+"lon": 19.841546,
+"osm_id": "w1338890602"
 },
 {
 "chain": "mikromarket",
