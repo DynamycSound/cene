@@ -15,6 +15,8 @@ from pathlib import Path
 from .ingest_gov import Chain, Row, ingest, load_chains
 from .maxi_images import name_key
 from .names import BAD_BRANDS, clean_name, pick_brand, tokens
+from .categories import category_name
+from .produce import produce_name, search_words
 from .text import fold
 
 SCHEMA_VERSION = 2
@@ -105,7 +107,12 @@ def build(rows: dict, chains: list[Chain], out: Path, stores: list[dict] | None 
         per_chain = list({r.chain: r.name for r in rs}.values())
         other_brands = {t.key for r in rs if fold(r.brand or "").strip() not in BAD_BRANDS
                         for t in tokens(r.brand) if t.kind == "word"}
-        name = clean_name(per_chain, brand, other_brands, generic) or _pick([r.name for r in rs])
+        if key.startswith("v:"):
+            name, brand = produce_name(key[2:]), ""
+            extra = [search_words(key[2:])]
+        else:
+            name = clean_name(per_chain, brand, other_brands, generic) or _pick([r.name for r in rs])
+            extra = [r.name for r in rs]
         image = next((r.image for r in rs if r.image), None)
         image_big = image
         if not image and maxi_images:
@@ -114,10 +121,10 @@ def build(rows: dict, chains: list[Chain], out: Path, stores: list[dict] | None 
                         and (k := name_key(r.name)) in maxi_images), None)
             if hit:
                 image, image_big = hit
-        cat = _pick([r.category for r in rs])
+        cat = _pick([category_name(r.category) for r in rs])
         cid = cat_id.setdefault(cat, len(cat_id) + 1) if cat else None
         prod_rows.append((pid, rs[0].ean, name, brand, _pick([r.unit for r in rs]), cid, image,
-                          search_text([name, brand, *(r.name for r in rs)]),
+                          search_text([name, brand, *extra]),
                           len({r.chain for r in rs}), image_big))
         for r in rs:
             price_rows.append((pid, fmt_id[(r.chain, r.format)], r.price, r.unit_price,

@@ -57,6 +57,8 @@ def product_key(ean_raw: str, chain_slug: str) -> str | None:
     GTIN-8/12/13/14 se poredi globalno. Interne šifre (prefiks 2 = vaga/interno kod GS1,
     ili prekratke) važe samo unutar jednog lanca.
     """
+    if re.search(r"\d[.,]?\d*E\+?\d", ean_raw or "", re.I):
+        return None  # Excel je barkod pretvorio u „8,60E+12“ – cifre su izgubljene, stotine proizvoda bi dobile isti
     digits = re.sub(r"\D", "", ean_raw or "")
     e = norm_ean(digits)
     if not e:

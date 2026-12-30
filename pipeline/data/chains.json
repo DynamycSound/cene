@@ -32,5 +32,22 @@
  {"slug": "ric", "name": "RIČ", "match": "RIČ doo", "color": "#7B1FA2", "osm": ["RIČ"]},
  {"slug": "gigatron", "name": "Gigatron", "match": null, "color": "#E4032E", "osm": ["Gigatron"], "kind": "web", "url": "https://gigatron.rs"},
  {"slug": "uspon", "name": "Uspon", "match": null, "color": "#0B4EA2", "osm": ["Uspon"], "kind": "web", "url": "https://www.uspon.rs"},
- {"slug": "tehnomanija", "name": "Tehnomanija", "match": null, "color": "#FFCC00", "osm": ["Tehnomanija"], "kind": "link", "url": "https://www.tehnomanija.rs", "search_url": "https://www.tehnomanija.rs/catalogsearch/result/?q={q}"}
+ {"slug": "tehnomanija", "name": "Tehnomanija", "match": null, "color": "#FFCC00", "osm": ["Tehnomanija"], "kind": "link", "url": "https://www.tehnomanija.rs", "search_url": "https://www.tehnomanija.rs/catalogsearch/result/?q={q}"},
+ {"slug": "apotekarska-ustanova-benu", "name": "BENU apoteka", "match": "USTANOVA BENU", "color": "#00A19A", "osm": ["BENU", "BENU apoteka", "Benu", "Apoteka BENU", "BENU Apoteka"]},
+ {"slug": "bb-trade", "name": "PerSu", "match": "BB Trade", "color": "#E30613", "osm": ["PerSu", "Persu", "PerSu marketi", "Per Su"]},
+ {"slug": "ros-produkt-servis", "name": "MERE", "match": "ROS PRODUKT", "color": "#D32F2F", "osm": ["Mere", "MERE"]},
+ {"slug": "beltorg", "name": "Svetofor", "match": "Beltorg", "color": "#388E3C", "osm": ["Svetofor", "Светофор"]},
+ {"slug": "qvattro-company", "name": "Sunce", "match": "Qvattro", "color": "#FBC02D", "osm": ["Prodavnica Sunce", "Sunce market"]},
+ {"slug": "cash-carry-plus-kula", "name": "Plus Cash & Carry", "match": "CASH & CARRY PLUS", "color": "#1565C0", "osm": ["Plus Cash & Carry", "Plus Cash and Carry"]},
+ {"slug": "europrom", "name": "Europrom", "match": "^EUROPROM", "color": "#00695C", "osm": ["Europrom"]},
+ {"slug": "senta", "name": "Senta-Promet", "match": "SENTA-PROMET", "color": "#C62828", "osm": ["Senta-Promet", "SP Market"]},
+ {"slug": "yuhor", "name": "Yuhor", "match": "^YUHOR", "color": "#B71C1C", "osm": ["Yuhor"]},
+ {"slug": "vp-dima", "name": "VP Dima", "match": "VP DIMA|ВП ДИМА", "color": "#37474F", "osm": ["VP Dima"]},
+ {"slug": "medius-nova-pazova", "name": "Medius", "match": "^Medius", "color": "#4527A0", "osm": ["Medius"]},
+ {"slug": "fortuna-market", "name": "Fortuna Market", "match": "^Fortuna", "color": "#EF6C00", "osm": ["Fortuna market"]},
+ {"slug": "podunavlje", "name": "Podunavlje", "match": "^Podunavlje", "color": "#0277BD", "osm": ["Podunavlje"]},
+ {"slug": "prima-nova", "name": "Prima Nova", "match": "^Prima Nova", "color": "#2E7D32", "osm": ["Prima Nova"]},
+ {"slug": "leon-conditors", "name": "Leon", "match": "^Leon Cond", "color": "#6D4C41", "osm": ["Leon Conditors"]},
+ {"slug": "aksa", "name": "Aksa", "match": "^Aksa", "color": "#5E35B1", "osm": ["Aksa"]},
+ {"slug": "soulfood-beograd", "name": "Soulfood", "match": "^Soulfood", "color": "#7CB342", "osm": ["Soulfood"]}
 ]

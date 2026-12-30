@@ -171,6 +171,14 @@ def clean_name(names: list[str], brand: str = "", brand_words: set[str] = frozen
         d = diac[key]
         return d.capitalize() if w[:1].isupper() else d
 
+    def case(key: str, w: str) -> str:
+        """„imlek“ je ime pa ide velikim, „Čokoladno“ usred naziva je obična reč pa ide malim."""
+        if key in brand_words and key not in generic:
+            return w[:1].upper() + w[1:]
+        if key in generic and w[:1].isupper() and w[1:].islower():
+            return w.lower()
+        return w
+
     out, seen = [], set()
     prev = None
     for t in kept:
@@ -187,10 +195,10 @@ def clean_name(names: list[str], brand: str = "", brand_words: set[str] = frozen
             out.append(t.key.upper())
         elif t.key in forms:
             # većina lanaca piše bez kvačica; ako ijedan piše „sveže“, to je pravi oblik
-            out.append(with_diac(t.key, max(forms[t.key].items(),
-                                            key=lambda kv: (kv[0].lower() != fold(kv[0]), kv[1]))[0]))
+            out.append(case(t.key, with_diac(t.key, max(forms[t.key].items(),
+                                             key=lambda kv: (kv[0].lower() != fold(kv[0]), kv[1]))[0])))
         else:
-            out.append(with_diac(t.key, t.text.rstrip(".").lower()))
+            out.append(case(t.key, with_diac(t.key, t.text.rstrip(".").lower())))
         prev = t
     while len(out) > 1 and out[-1].lower() in ("i", "u", "sa", "za", "od"):  # ostatak izbačenog dela
         out.pop()

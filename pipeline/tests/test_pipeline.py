@@ -165,3 +165,101 @@ def test_proleter_official_stores():
     osm = [{"chain": "proleter", "city": "", "name": "LM"}, {"chain": "maxi", "city": "", "name": "Maxi"}]
     assert [x["name"] for x in merge(osm, "proleter", s)] == ["Maxi", "Proleter prodavnica br. 7",
                                                                "Proleter prodavnica br. 97"]
+
+
+HEAD = LILLY_HEADER
+
+
+def _csv(*lines):
+    return "\n".join([HEAD, *lines]) + "\n"
+
+
+def _line(name, ean, price, kind="VAZECI_CENOVNIK", d="30-12-2026", unit="KOM", cat="Slatki konditori", per="", sale=";;",
+          fmt="Prodavnica"):
+    return f"11;{cat};{name};X;{ean};{unit};{fmt};{d};{price};{per};{sale};20;{kind}"
+
+
+def test_valid_list_replaces_monthly_snapshot():
+    # u preseku od 1. decembra je i „Keks“, u današnjem važećem cenovniku ga nema -> više se ne prodaje
+    snap = [_line(n, e, 100, "MESECNI_PRESEK", "01-12-2026") for n, e in (("Keks", "8600000000011"), ("Sok", "8600000000028"))]
+    r = rows(_csv(*snap, _line("Sok", "8600000000028", 120)), MAXI_C)
+    assert {k[2]: v.price for k, v in r.items()} == {"8600000000028": 120}
+    # Lilly u važeći piše samo izmene: ostatak ostaje iz preseka
+    snap = [_line(f"P{i}", f"86000000001{i:02d}", 100, "MESECNI_PRESEK", "01-12-2026") for i in range(10)]
+    r = rows(_csv(*snap, _line("P1", "8600000000101", 90)), MAXI_C)
+    assert len(r) == 10 and r[("maxi", "Prodavnica", "8600000000101")].price == 90
+
+
+def test_no_barcode_and_excel_barcode():
+    r = rows(_csv(_line("SVINJSKI BUT BK", "0000000000000", 599, unit="kg", cat="Sveže i prerađeno meso"),
+                  _line("Voda", "8,60E+12", 99), _line("Sok", "8,60E+12", 199)), MAXI_C)
+    assert len(r) == 3 and all(k[2].startswith("x:") for k in r)  # nijedan ne nestaje i ne spaja se s drugim
+
+
+def test_fake_sales_dropped():
+    from datetime import date
+
+    from cene.ingest_gov import clean_sale
+    day = date(2026, 12, 30)
+    r = list(rows(_csv(_line("A", "8600000000011", "94.99", sale="99.99;01-01-2021;"),   # „akcija“ skuplja od cene
+                       _line("B", "8600000000028", "100", sale="80;01-01-2021;"),         # bez kraja, od 2021.
+                       _line("C", "8600000000035", "100", sale="80;15-12-2026;10-01-2027")), MAXI_C).values())
+    assert [clean_sale(x, day).sale_price for x in r] == [None, None, 80]
+
+
+def test_stale_list_dropped():
+    from datetime import date
+
+    from cene.ingest_gov import drop_stale
+    r = rows(_csv(_line("A", "8600000000011", 1, d="17-09-2026", fmt="Stara"),
+                  _line("A", "8600000000011", 1, fmt="Nova")), MAXI_C)
+    kept, old = drop_stale(r, date(2026, 12, 30))
+    assert {k[1] for k in kept} == {"Nova"} and old == {"maxi / Stara": "2026-09-17"}
+
+
+def test_produce_compared_between_chains():
+    from cene.ingest_gov import merge_produce
+    from cene.produce import produce_slug
+    veg = "Sveže voće i povrće"
+    slug = lambda n, unit="kg", p=100.0, per=100.0: produce_slug(n, veg, unit, p, per)
+    assert slug("BANANA") == slug("Banane, rinfuz 1kg", "kom.") == slug("SVEŽE VOĆE BANANA") == "banana"
+    assert slug("KROMPIR BELI --") == slug("beli krompir RF") == "krompir-beli"
+    for other in ("BANANA II KLASA", "Bio banana", "BANANA KUTIJA", "LIMUN 500G", "LIMUN MREŽICA", "KROMPIR BELI 2KG",
+                  "JABUKA PINK LADY", "LUK BANANA SHALOT KG"):
+        assert slug(other) is None, other
+    assert slug("ANANAS") is None and slug("LIMUN", "kom") is None and slug("LIMUN", per=250.0) is None
+    r = {}
+    for ch, name, ean in ((MAXI_C, "Krompir beli", "2821558"), (LIDL_C, "Krompir beli, rinfuz 1kg", "0000000000000")):
+        r.update(rows(_csv(_line(name, ean, 110, unit="kg", cat=veg, per=110)), ch))
+    # dve različite „banane“ u istom cenovniku: ne zna se koja je prava, pa se ne porede
+    r.update(rows(_csv(_line("BANANA KG", "2807980000000", 149, unit="kg", cat=veg, per=149),
+                       _line("BANANA#KG", "2823190000005", 269, unit="kg", cat=veg, per=269)), PROL_C))
+    keys = sorted(k[2] for k in merge_produce(r, 12))
+    assert keys == ["proleter:2807980000000", "proleter:2823190000005", "v:krompir-beli", "v:krompir-beli"]
+    # letnje voće se u decembru ne poredi (u cenovniku je ostala stara cena)
+    r = rows(_csv(_line("LUBENICA", "2807980000001", 19.99, unit="kg", cat=veg, per=19.99)), MAXI_C)
+    assert [k[2] for k in merge_produce(r, 12)] == ["maxi:2807980000001"]
+    assert [k[2] for k in merge_produce(r, 7)] == ["v:lubenica"]
+
+
+def test_piece_and_box_with_same_barcode_split():
+    from cene.ingest_gov import split_mismatched
+    r = {}
+    for ch, name, price in ((MAXI_C, "Fanta 0,25l", 67), (LIDL_C, "FANTA 0.25L", 69), (PROL_C, "0.25L FANTA-24Kom", 1455)):
+        r.update(rows(_csv(_line(name, "5449000282934", price)), ch))
+    out, n = split_mismatched(r)
+    assert n == 1 and sorted(k[2] for k in out) == ["5449000282934", "5449000282934", "proleter:5449000282934"]
+
+
+def test_per_store_lists_collapse_to_usual_price():
+    from cene.ingest_gov import collapse_stores
+    lines = [_line("Aspirin", "8600000000011", 30 if i == 0 else 300, fmt=f"Apoteka {i}") for i in range(25)]
+    out = collapse_stores(rows(_csv(*lines), MAXI_C))
+    assert [(k[1], v.price) for k, v in out.items()] == [("najčešća cena", 300)]
+
+
+def test_category_names():
+    from cene.categories import category_name
+    assert category_name("МЛЕКО, МЛЕЧНИ") == "Млеко, млечни"  # nepotpun naziv ostaje kako je
+    assert category_name("BEZALKOHOLNA PICA, KAFA, CAJ") == "Bezalkoholna pića, kafa, čaj"
+    assert category_name("ALATI") == "Alati" and category_name("") == ""

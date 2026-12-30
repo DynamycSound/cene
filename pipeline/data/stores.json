@@ -1,5 +1,25 @@
 [
 {
+"chain": "aksa",
+"format": null,
+"name": "Aksa",
+"address": "",
+"city": "",
+"lat": 44.811437,
+"lon": 20.522099,
+"osm_id": "n13647448809"
+},
+{
+"chain": "aksa",
+"format": null,
+"name": "aksa",
+"address": "",
+"city": "",
+"lat": 43.141337,
+"lon": 20.52281,
+"osm_id": "n12098706692"
+},
+{
 "chain": "aman",
 "format": null,
 "name": "Aman",
@@ -1630,6 +1650,4616 @@
 "osm_id": "w395777803"
 },
 {
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "Булевар Михајла Пупина 9",
+"city": "",
+"lat": 45.254027,
+"lon": 19.848402,
+"osm_id": "n432829056"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 44.022919,
+"lon": 20.46119,
+"osm_id": "n610231671"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "Булевар вожда Карађорђа 32",
+"city": "",
+"lat": 44.25484,
+"lon": 20.678542,
+"osm_id": "n612917972"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "Булевар краља Александра 297",
+"city": "",
+"lat": 44.793288,
+"lon": 20.505974,
+"osm_id": "n673990863"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "Патријарха Павла 21z",
+"city": "",
+"lat": 44.966897,
+"lon": 20.281246,
+"osm_id": "n859528782"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 46.10063,
+"lon": 19.659404,
+"osm_id": "n928418612"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 46.100765,
+"lon": 19.668713,
+"osm_id": "n930775654"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "Црвеног крста 7",
+"city": "",
+"lat": 44.018613,
+"lon": 20.91607,
+"osm_id": "n1500122650"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "Народног фронта 72",
+"city": "",
+"lat": 45.237774,
+"lon": 19.828238,
+"osm_id": "n1533383870"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 44.816833,
+"lon": 20.417445,
+"osm_id": "n2126288750"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 44.827137,
+"lon": 20.461697,
+"osm_id": "n2128052356"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 45.246621,
+"lon": 19.799362,
+"osm_id": "n2406287281"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 44.445913,
+"lon": 20.686681,
+"osm_id": "n2510620401"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 45.850042,
+"lon": 19.774716,
+"osm_id": "n3176988261"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 43.322063,
+"lon": 21.907481,
+"osm_id": "n3546845582"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "Булевар деспота Стефана 62",
+"city": "",
+"lat": 44.816903,
+"lon": 20.474653,
+"osm_id": "n3723968542"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "Новосадска 7",
+"city": "",
+"lat": 45.614162,
+"lon": 20.04745,
+"osm_id": "n3733695693"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "Булевар цара Лазара 57",
+"city": "",
+"lat": 45.241906,
+"lon": 19.834836,
+"osm_id": "n4031335089"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 45.260168,
+"lon": 19.832926,
+"osm_id": "n4036982589"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 45.12645,
+"lon": 19.224556,
+"osm_id": "n4176368600"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 45.413924,
+"lon": 19.700223,
+"osm_id": "n4376086599"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 45.921424,
+"lon": 19.764565,
+"osm_id": "n4587709834"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "28. марта 23",
+"city": "",
+"lat": 44.424045,
+"lon": 21.936383,
+"osm_id": "n4714048989"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 44.770047,
+"lon": 20.49037,
+"osm_id": "n4773276548"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "Олге Алкалај 2",
+"city": "",
+"lat": 44.780744,
+"lon": 20.511757,
+"osm_id": "n4797052023"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 44.781944,
+"lon": 20.511734,
+"osm_id": "n4797052024"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 45.379736,
+"lon": 20.364221,
+"osm_id": "n4797473318"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 44.857695,
+"lon": 20.370282,
+"osm_id": "n4873694323"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 42.843146,
+"lon": 21.586,
+"osm_id": "n4923055479"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "Драгошева 18",
+"city": "",
+"lat": 43.157345,
+"lon": 22.587059,
+"osm_id": "n5232740829"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "Благоја Паровића 102g",
+"city": "",
+"lat": 44.768053,
+"lon": 20.419649,
+"osm_id": "n5504268822"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 45.37046,
+"lon": 20.400789,
+"osm_id": "n5530615663"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "Херцеговачка 14",
+"city": "",
+"lat": 44.808351,
+"lon": 20.449944,
+"osm_id": "n5777916135"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 43.310838,
+"lon": 21.937236,
+"osm_id": "n5939862494"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 45.808827,
+"lon": 19.631998,
+"osm_id": "n6082825503"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 44.800649,
+"lon": 20.486335,
+"osm_id": "n6167387542"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 44.812477,
+"lon": 20.409476,
+"osm_id": "n6331236263"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 44.772744,
+"lon": 20.47841,
+"osm_id": "n6349904336"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 44.7406,
+"lon": 20.485951,
+"osm_id": "n6481776933"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 44.024279,
+"lon": 20.926772,
+"osm_id": "n6496447614"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 44.808225,
+"lon": 20.386331,
+"osm_id": "n6570779166"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 44.820395,
+"lon": 20.41345,
+"osm_id": "n6587495488"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 44.801416,
+"lon": 20.381818,
+"osm_id": "n6736069387"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 44.81433,
+"lon": 20.463187,
+"osm_id": "n6782874200"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "Саве Ковачевића 48a",
+"city": "",
+"lat": 44.014896,
+"lon": 20.922794,
+"osm_id": "n6796945690"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 44.801668,
+"lon": 20.3844,
+"osm_id": "n6797562141"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "Кнеза Михаила 78",
+"city": "",
+"lat": 44.006746,
+"lon": 20.906128,
+"osm_id": "n6799097796"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "27. марта 12",
+"city": "",
+"lat": 44.010271,
+"lon": 20.915035,
+"osm_id": "n6801882611"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "Др Зорана Ђинђића 17",
+"city": "",
+"lat": 44.012834,
+"lon": 20.91821,
+"osm_id": "n6802142585"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "Јанка Веселиновића 65",
+"city": "",
+"lat": 44.018299,
+"lon": 20.913393,
+"osm_id": "n6802719011"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 43.317024,
+"lon": 21.894634,
+"osm_id": "n6806518138"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 43.324375,
+"lon": 21.890334,
+"osm_id": "n6807376587"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 43.317952,
+"lon": 21.911389,
+"osm_id": "n6808078297"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 43.318198,
+"lon": 21.889926,
+"osm_id": "n6808093985"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "Катанићева 2",
+"city": "",
+"lat": 44.799764,
+"lon": 20.471149,
+"osm_id": "n6838107993"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 44.805526,
+"lon": 20.40849,
+"osm_id": "n6845608379"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 43.890377,
+"lon": 20.355514,
+"osm_id": "n6910251713"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 44.809598,
+"lon": 20.397594,
+"osm_id": "n6913295006"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 44.939861,
+"lon": 20.224433,
+"osm_id": "n7071889218"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 45.223191,
+"lon": 19.844054,
+"osm_id": "n7291710042"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "Краља Петра I 49",
+"city": "",
+"lat": 44.972041,
+"lon": 19.609244,
+"osm_id": "n7338831437"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "Саше Симеуновића 4",
+"city": "",
+"lat": 44.760258,
+"lon": 20.475921,
+"osm_id": "n7366229624"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 45.816268,
+"lon": 20.608212,
+"osm_id": "n7464142920"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "Нехруова 51k",
+"city": "",
+"lat": 44.801007,
+"lon": 20.382125,
+"osm_id": "n7554989041"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "Сегедински пут 80",
+"city": "",
+"lat": 46.100298,
+"lon": 19.692743,
+"osm_id": "n7592689963"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 44.075533,
+"lon": 22.098195,
+"osm_id": "n7644461363"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 45.671721,
+"lon": 18.978273,
+"osm_id": "n7923650481"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 43.854946,
+"lon": 19.84462,
+"osm_id": "n8007742689"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 44.804177,
+"lon": 20.378088,
+"osm_id": "n8062900610"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 43.857365,
+"lon": 19.841906,
+"osm_id": "n8085979434"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "Даничићева 109",
+"city": "",
+"lat": 44.012693,
+"lon": 20.896904,
+"osm_id": "n8273693958"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 43.853334,
+"lon": 19.845732,
+"osm_id": "n8346352000"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 44.871481,
+"lon": 20.649106,
+"osm_id": "n8439282362"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 44.986703,
+"lon": 20.523633,
+"osm_id": "n8443424876"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 44.072271,
+"lon": 22.099181,
+"osm_id": "n8708862089"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 44.869573,
+"lon": 20.640977,
+"osm_id": "n8928745233"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "Војводе Степе 345",
+"city": "",
+"lat": 44.762574,
+"lon": 20.483936,
+"osm_id": "n8989440101"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 44.798064,
+"lon": 20.485428,
+"osm_id": "n9091313040"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "Ресавска 8",
+"city": "",
+"lat": 44.808982,
+"lon": 20.466985,
+"osm_id": "n9091313051"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "Паунова 6a",
+"city": "",
+"lat": 44.759696,
+"lon": 20.476282,
+"osm_id": "n9091313471"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 44.827244,
+"lon": 20.397117,
+"osm_id": "n9129613388"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 46.087871,
+"lon": 19.673165,
+"osm_id": "n9366287992"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 46.100144,
+"lon": 19.697595,
+"osm_id": "n9368678489"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "Изворска 1",
+"city": "",
+"lat": 46.082698,
+"lon": 19.673094,
+"osm_id": "n9370195893"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 46.098706,
+"lon": 19.661031,
+"osm_id": "n9373053491"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "Рудић 3c",
+"city": "",
+"lat": 46.10061,
+"lon": 19.661262,
+"osm_id": "n9379722608"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 43.903292,
+"lon": 22.268462,
+"osm_id": "n9442872331"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 45.260221,
+"lon": 19.821951,
+"osm_id": "n9503250219"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 43.320326,
+"lon": 21.895238,
+"osm_id": "n9532234721"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "Књаза Милоша 291",
+"city": "",
+"lat": 44.307544,
+"lon": 20.557523,
+"osm_id": "n9554119606"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 46.098809,
+"lon": 19.660342,
+"osm_id": "n9556681551"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 44.871592,
+"lon": 20.644758,
+"osm_id": "n9626668495"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 43.320288,
+"lon": 21.937623,
+"osm_id": "n9764721102"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 44.758677,
+"lon": 20.415653,
+"osm_id": "n9849567917"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 43.139679,
+"lon": 21.271369,
+"osm_id": "n9866713647"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "Маршала Тита 4",
+"city": "",
+"lat": 44.728807,
+"lon": 20.808722,
+"osm_id": "n9885526000"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 44.868156,
+"lon": 20.642151,
+"osm_id": "n9909480539"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 44.863146,
+"lon": 20.64082,
+"osm_id": "n9910092833"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 44.869167,
+"lon": 20.654222,
+"osm_id": "n9922404976"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 44.804947,
+"lon": 20.406095,
+"osm_id": "n9954281523"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "Краља Александра I Карађорђевића 34",
+"city": "",
+"lat": 45.379476,
+"lon": 20.395756,
+"osm_id": "n10037860426"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 44.815391,
+"lon": 20.436201,
+"osm_id": "n10043405559"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "Хуњади Јаноша 34",
+"city": "",
+"lat": 45.3539,
+"lon": 20.399362,
+"osm_id": "n10100495176"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 45.372186,
+"lon": 20.411237,
+"osm_id": "n10106843688"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "Др Васе Савића 32",
+"city": "",
+"lat": 45.375586,
+"lon": 20.377575,
+"osm_id": "n10271876891"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 45.126559,
+"lon": 21.300054,
+"osm_id": "n10282075359"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 45.370924,
+"lon": 20.403972,
+"osm_id": "n10753912228"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "Кнеза Михаила 54",
+"city": "",
+"lat": 44.819991,
+"lon": 20.454569,
+"osm_id": "n10759926832"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "Кнеза Милоша 5",
+"city": "",
+"lat": 44.535821,
+"lon": 19.224906,
+"osm_id": "n10774278097"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 44.718927,
+"lon": 20.451484,
+"osm_id": "n10781811655"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 44.76511,
+"lon": 20.482217,
+"osm_id": "n10823680117"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 45.236265,
+"lon": 19.623004,
+"osm_id": "n10915046694"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "Књаза Милоша 50",
+"city": "",
+"lat": 43.538566,
+"lon": 21.70987,
+"osm_id": "n10917615451"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "Видиковачки венац 102a",
+"city": "",
+"lat": 44.739936,
+"lon": 20.416429,
+"osm_id": "n11056686044"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 45.665884,
+"lon": 19.699856,
+"osm_id": "n11118598705"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 45.049857,
+"lon": 20.082604,
+"osm_id": "n11233186517"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "Кнеза Вишеслава 142",
+"city": "",
+"lat": 44.747543,
+"lon": 20.42978,
+"osm_id": "n11371475649"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "Тоше Јовановића 10",
+"city": "",
+"lat": 44.773918,
+"lon": 20.410197,
+"osm_id": "n11418117530"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 44.803067,
+"lon": 20.453569,
+"osm_id": "n11436676728"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "Његошева 31b",
+"city": "",
+"lat": 44.803483,
+"lon": 20.469476,
+"osm_id": "n11446255959"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 44.96536,
+"lon": 20.696956,
+"osm_id": "n11461098967"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 44.865308,
+"lon": 20.644197,
+"osm_id": "n11477316355"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "Булевар ослобођења 95",
+"city": "",
+"lat": 45.250148,
+"lon": 19.83847,
+"osm_id": "n11841204483"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "Живка Давидовића 4c",
+"city": "",
+"lat": 44.792538,
+"lon": 20.505503,
+"osm_id": "n11893440400"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 44.818076,
+"lon": 20.383866,
+"osm_id": "n11913876870"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 44.80155,
+"lon": 20.394877,
+"osm_id": "n11937042332"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 45.346516,
+"lon": 19.729543,
+"osm_id": "n11941568478"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "Омладинских бригада 65",
+"city": "",
+"lat": 44.80085,
+"lon": 20.402324,
+"osm_id": "n11948173872"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 43.724947,
+"lon": 19.697585,
+"osm_id": "n11968828049"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 43.751469,
+"lon": 20.09844,
+"osm_id": "n11978680567"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 45.299467,
+"lon": 19.940047,
+"osm_id": "n11986010902"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 44.798118,
+"lon": 20.480626,
+"osm_id": "n12066665173"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 44.875813,
+"lon": 20.448895,
+"osm_id": "n12090844744"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 43.32107,
+"lon": 21.895135,
+"osm_id": "n12093814057"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 44.87356,
+"lon": 20.459844,
+"osm_id": "n12096220936"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "28. новембра 24",
+"city": "",
+"lat": 43.141288,
+"lon": 20.517576,
+"osm_id": "n12182968050"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 44.812456,
+"lon": 20.401566,
+"osm_id": "n12218946855"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 44.83332,
+"lon": 20.411109,
+"osm_id": "n12230067588"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 44.707981,
+"lon": 20.507807,
+"osm_id": "n12238802109"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 44.805873,
+"lon": 20.470296,
+"osm_id": "n12297217752"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 45.247676,
+"lon": 19.845919,
+"osm_id": "n12409819802"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 44.730917,
+"lon": 20.482109,
+"osm_id": "n12485856624"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 44.816854,
+"lon": 20.507891,
+"osm_id": "n12502797751"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 44.270455,
+"lon": 19.898714,
+"osm_id": "n12545675247"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 44.787068,
+"lon": 20.503613,
+"osm_id": "n12594524362"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 45.249666,
+"lon": 19.388499,
+"osm_id": "n12699325021"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 44.845334,
+"lon": 20.385234,
+"osm_id": "n12872020323"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 44.802437,
+"lon": 20.465249,
+"osm_id": "n12888462285"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 46.104723,
+"lon": 19.65742,
+"osm_id": "n12922114225"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "Његошева 90",
+"city": "",
+"lat": 44.799211,
+"lon": 20.475881,
+"osm_id": "n13021204513"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 45.080986,
+"lon": 20.176816,
+"osm_id": "n13045866527"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 44.901181,
+"lon": 20.269301,
+"osm_id": "n13045866601"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "Милинка Кушића 13",
+"city": "",
+"lat": 43.582036,
+"lon": 20.227991,
+"osm_id": "n13069253901"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 43.583274,
+"lon": 20.226612,
+"osm_id": "n13069341902"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 44.800205,
+"lon": 20.452181,
+"osm_id": "n13070840915"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "Цара Душана 70",
+"city": "",
+"lat": 45.241713,
+"lon": 19.825034,
+"osm_id": "n13137161025"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 45.241701,
+"lon": 19.803399,
+"osm_id": "n13143496436"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 45.248149,
+"lon": 19.809609,
+"osm_id": "n13143496437"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 46.098006,
+"lon": 19.659714,
+"osm_id": "n13168949501"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 46.094516,
+"lon": 19.67259,
+"osm_id": "n13181420201"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 45.243228,
+"lon": 19.840433,
+"osm_id": "n13183413801"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 45.519922,
+"lon": 19.586785,
+"osm_id": "n13205099575"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 45.245792,
+"lon": 19.849524,
+"osm_id": "n13276185663"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "Новосељански пут 39đ",
+"city": "",
+"lat": 44.884458,
+"lon": 20.662617,
+"osm_id": "n13297192013"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "Дунавска 2e",
+"city": "",
+"lat": 44.828533,
+"lon": 20.453326,
+"osm_id": "n13462276277"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 43.337583,
+"lon": 21.879777,
+"osm_id": "n13468372186"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "Трг Јосифа Панчића 2",
+"city": "",
+"lat": 43.285467,
+"lon": 20.808737,
+"osm_id": "n13536067919"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 45.049263,
+"lon": 20.079451,
+"osm_id": "n13610468520"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 44.871949,
+"lon": 20.472414,
+"osm_id": "n13647448779"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 43.321567,
+"lon": 21.91524,
+"osm_id": "n13650654606"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 43.966643,
+"lon": 21.264491,
+"osm_id": "n13652715594"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "Михајла Пупина 16",
+"city": "",
+"lat": 45.82184,
+"lon": 20.455692,
+"osm_id": "n13652974391"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 43.000509,
+"lon": 21.958802,
+"osm_id": "n13656633484"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 42.996657,
+"lon": 21.93031,
+"osm_id": "n13656705606"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 43.323227,
+"lon": 21.925765,
+"osm_id": "n13658777574"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 44.610895,
+"lon": 21.176379,
+"osm_id": "n13664517784"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 44.751304,
+"lon": 19.691435,
+"osm_id": "n13666364447"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 44.369512,
+"lon": 20.961952,
+"osm_id": "n13668583474"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "Маршала Тита 72",
+"city": "",
+"lat": 45.57298,
+"lon": 19.637742,
+"osm_id": "n13669946006"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 46.101371,
+"lon": 19.703349,
+"osm_id": "n13675146231"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 45.813656,
+"lon": 19.634076,
+"osm_id": "n13688169468"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 43.969779,
+"lon": 19.566528,
+"osm_id": "n13688169500"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "Николе Пашића 19",
+"city": "",
+"lat": 43.902982,
+"lon": 22.276975,
+"osm_id": "n13699220194"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "Максима Горког 13",
+"city": "",
+"lat": 43.981604,
+"lon": 21.260213,
+"osm_id": "n13720269473"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "Првог српског устанка 2",
+"city": "",
+"lat": 44.36607,
+"lon": 20.957019,
+"osm_id": "n13722765138"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "Кнегиње Милице 16",
+"city": "",
+"lat": 43.978679,
+"lon": 21.260401,
+"osm_id": "n13722765215"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 44.872796,
+"lon": 20.662677,
+"osm_id": "n13727163203"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "Ослобођења 17",
+"city": "",
+"lat": 44.877006,
+"lon": 20.653086,
+"osm_id": "n13727163234"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 44.807235,
+"lon": 20.705611,
+"osm_id": "n13728235980"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 45.831559,
+"lon": 20.467537,
+"osm_id": "n13728452443"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "Главна 31",
+"city": "",
+"lat": 44.844566,
+"lon": 20.41102,
+"osm_id": "n13751729362"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 42.918503,
+"lon": 21.738132,
+"osm_id": "n13759018981"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 44.791877,
+"lon": 20.269402,
+"osm_id": "n13759085264"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 45.831595,
+"lon": 20.453438,
+"osm_id": "n13760573967"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 44.029271,
+"lon": 20.911615,
+"osm_id": "n13761148633"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "Прерадовићева 124",
+"city": "",
+"lat": 45.239351,
+"lon": 19.885212,
+"osm_id": "n13784717399"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 45.508204,
+"lon": 19.259783,
+"osm_id": "n13789640785"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 44.812172,
+"lon": 20.397759,
+"osm_id": "n13843644402"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 44.807284,
+"lon": 20.424034,
+"osm_id": "n13850421928"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "Јужноморавских бригада 2",
+"city": "",
+"lat": 42.994722,
+"lon": 21.943555,
+"osm_id": "n13853994408"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "Босанска 23",
+"city": "",
+"lat": 44.777499,
+"lon": 20.520426,
+"osm_id": "n13859908238"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 44.785817,
+"lon": 20.514716,
+"osm_id": "n13866264484"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "ЈНА 2",
+"city": "",
+"lat": 44.22932,
+"lon": 22.531154,
+"osm_id": "n13918036647"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "Трг слободе",
+"city": "",
+"lat": 45.079761,
+"lon": 20.967636,
+"osm_id": "n13919967025"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 45.07878,
+"lon": 20.9666,
+"osm_id": "n13919967056"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "Краља Петра првог 17a",
+"city": "",
+"lat": 44.300487,
+"lon": 20.572864,
+"osm_id": "n13919967061"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 44.304972,
+"lon": 20.562449,
+"osm_id": "n13919967068"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "Књаза Милоша 219",
+"city": "",
+"lat": 44.305533,
+"lon": 20.56291,
+"osm_id": "n13919967069"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 44.300473,
+"lon": 20.574456,
+"osm_id": "n13919967070"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 43.754959,
+"lon": 20.094749,
+"osm_id": "n13919967074"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "7. јули 1",
+"city": "",
+"lat": 43.065956,
+"lon": 22.412945,
+"osm_id": "n13920051373"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 45.822276,
+"lon": 19.633003,
+"osm_id": "n13920294850"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "Главна 7",
+"city": "",
+"lat": 45.813229,
+"lon": 19.631531,
+"osm_id": "n13920294851"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "Омладинска 1",
+"city": "",
+"lat": 45.814067,
+"lon": 19.636073,
+"osm_id": "n13920294852"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "Главна 21a",
+"city": "",
+"lat": 45.813555,
+"lon": 19.633488,
+"osm_id": "n13920294853"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 45.358099,
+"lon": 19.592601,
+"osm_id": "n13920294854"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "Народне револуције 13",
+"city": "",
+"lat": 45.360084,
+"lon": 19.5943,
+"osm_id": "n13920294855"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "Југословенске народне армије 1",
+"city": "",
+"lat": 45.96758,
+"lon": 19.423407,
+"osm_id": "n13920294856"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 45.777846,
+"lon": 19.583746,
+"osm_id": "n13920294860"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "Немањина 62",
+"city": "",
+"lat": 45.050935,
+"lon": 21.015635,
+"osm_id": "n13920294876"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "Маршала Тита 52",
+"city": "",
+"lat": 44.987951,
+"lon": 20.781461,
+"osm_id": "n13920294889"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "Маршала Тита 126g",
+"city": "",
+"lat": 44.515166,
+"lon": 19.152692,
+"osm_id": "n13920324703"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "Војвођанска 53",
+"city": "",
+"lat": 45.643256,
+"lon": 20.415971,
+"osm_id": "n13922519315"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 44.896302,
+"lon": 20.292831,
+"osm_id": "n13922519325"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 44.906895,
+"lon": 20.275623,
+"osm_id": "n13922519339"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 44.90081,
+"lon": 20.287342,
+"osm_id": "n13922519340"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 44.818113,
+"lon": 20.875179,
+"osm_id": "n13922519350"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 44.900894,
+"lon": 21.424031,
+"osm_id": "n13922850283"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 43.786718,
+"lon": 21.14531,
+"osm_id": "n13922850294"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 44.812817,
+"lon": 20.42516,
+"osm_id": "n13922850295"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 44.792414,
+"lon": 20.478249,
+"osm_id": "n13922850296"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 44.783587,
+"lon": 20.416651,
+"osm_id": "n13922850297"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 44.802378,
+"lon": 20.458955,
+"osm_id": "n13923212422"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "Миријевски булевар 86a",
+"city": "",
+"lat": 44.801275,
+"lon": 20.52676,
+"osm_id": "n13923212423"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 44.823791,
+"lon": 20.406312,
+"osm_id": "n13923212424"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 44.772303,
+"lon": 20.482083,
+"osm_id": "n13923212425"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "Пожешка 45",
+"city": "",
+"lat": 44.781783,
+"lon": 20.418142,
+"osm_id": "n13923343654"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 44.845385,
+"lon": 20.413587,
+"osm_id": "n13923343655"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 44.886595,
+"lon": 20.46165,
+"osm_id": "n13923343656"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 44.830472,
+"lon": 20.413551,
+"osm_id": "n13923343657"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 44.828543,
+"lon": 20.412369,
+"osm_id": "n13925620972"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 44.87235,
+"lon": 20.324498,
+"osm_id": "n13925620998"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 44.594566,
+"lon": 20.309523,
+"osm_id": "n13925871487"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 44.767318,
+"lon": 20.513662,
+"osm_id": "n13925916509"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 44.759081,
+"lon": 20.419204,
+"osm_id": "n13925916510"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 44.822452,
+"lon": 20.419373,
+"osm_id": "n13925916511"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "Косте Нађа 10e",
+"city": "",
+"lat": 44.79346,
+"lon": 20.536715,
+"osm_id": "n13925916512"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 44.842505,
+"lon": 20.488055,
+"osm_id": "n13925916513"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 44.823622,
+"lon": 20.486142,
+"osm_id": "n13925916525"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "Живка Давидовића 81",
+"city": "",
+"lat": 44.787765,
+"lon": 20.514769,
+"osm_id": "n13928617265"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 44.241149,
+"lon": 21.269516,
+"osm_id": "n13928617280"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 44.076819,
+"lon": 22.101462,
+"osm_id": "n13928617292"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 45.279861,
+"lon": 19.993732,
+"osm_id": "n13928617294"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "Милоша Обилића 2a",
+"city": "",
+"lat": 43.889652,
+"lon": 20.350393,
+"osm_id": "n13928617296"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "Бате Јанковића 47",
+"city": "",
+"lat": 43.895555,
+"lon": 20.350217,
+"osm_id": "n13928617298"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "Булевар Вука Караџића 39b",
+"city": "",
+"lat": 43.883246,
+"lon": 20.331826,
+"osm_id": "n13928617300"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 43.878618,
+"lon": 20.356132,
+"osm_id": "n13928642201"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 45.368345,
+"lon": 19.801964,
+"osm_id": "n13928642214"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "Миодрага Новаковића 91",
+"city": "",
+"lat": 43.940939,
+"lon": 21.373741,
+"osm_id": "n13928642228"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 43.92508,
+"lon": 21.37178,
+"osm_id": "n13928642235"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 43.925471,
+"lon": 21.373133,
+"osm_id": "n13928642236"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 44.093072,
+"lon": 21.441324,
+"osm_id": "n13928642237"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 44.094104,
+"lon": 21.442679,
+"osm_id": "n13928642242"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "Велики Поповић 142",
+"city": "",
+"lat": 44.117879,
+"lon": 21.356829,
+"osm_id": "n13929082927"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 43.200215,
+"lon": 21.832023,
+"osm_id": "n13929082949"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 44.899629,
+"lon": 20.876479,
+"osm_id": "n13929082970"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 45.237982,
+"lon": 19.701525,
+"osm_id": "n13929082999"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 44.650187,
+"lon": 21.629579,
+"osm_id": "n13929090730"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 44.02573,
+"lon": 20.461588,
+"osm_id": "n13929332360"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "Народног хероја Драгомира Дражевића 10d",
+"city": "",
+"lat": 44.020896,
+"lon": 20.458589,
+"osm_id": "n13929332365"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "Републике 65",
+"city": "",
+"lat": 43.77697,
+"lon": 20.226163,
+"osm_id": "n13929332366"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 45.761879,
+"lon": 19.825444,
+"osm_id": "n13929332367"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 45.16927,
+"lon": 20.919984,
+"osm_id": "n13929332377"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 45.048733,
+"lon": 20.079993,
+"osm_id": "n13929334102"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 45.047297,
+"lon": 20.079684,
+"osm_id": "n13929334103"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "Николе Тесле 1",
+"city": "",
+"lat": 45.099307,
+"lon": 19.860695,
+"osm_id": "n13929334104"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 43.587599,
+"lon": 20.225618,
+"osm_id": "n13929334128"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "Трг Бориса Кидрича 7",
+"city": "",
+"lat": 44.946316,
+"lon": 20.595011,
+"osm_id": "n13930624891"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 43.981962,
+"lon": 21.255586,
+"osm_id": "n13930759123"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "Сретена Аџића 2",
+"city": "",
+"lat": 43.977589,
+"lon": 21.256801,
+"osm_id": "n13930759135"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 43.971445,
+"lon": 21.270685,
+"osm_id": "n13930759151"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 43.994126,
+"lon": 21.266163,
+"osm_id": "n13930759198"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 44.754776,
+"lon": 20.259718,
+"osm_id": "n13930806328"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 44.965161,
+"lon": 20.699327,
+"osm_id": "n13931006374"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 46.064033,
+"lon": 20.054156,
+"osm_id": "n13931006375"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "Трг пијачни 23a",
+"city": "",
+"lat": 46.061813,
+"lon": 20.055009,
+"osm_id": "n13931006376"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 45.827831,
+"lon": 20.461272,
+"osm_id": "n13931006398"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 45.356247,
+"lon": 19.731937,
+"osm_id": "n13931024304"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 45.348429,
+"lon": 19.726147,
+"osm_id": "n13931024316"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 45.112195,
+"lon": 20.618094,
+"osm_id": "n13931265208"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 45.228371,
+"lon": 20.022401,
+"osm_id": "n13931265218"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 44.742573,
+"lon": 20.977724,
+"osm_id": "n13931265222"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "Атинска 81",
+"city": "",
+"lat": 44.028957,
+"lon": 20.902875,
+"osm_id": "n13931265239"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "Кнеза Милоша 1g",
+"city": "",
+"lat": 44.013181,
+"lon": 20.912876,
+"osm_id": "n13931265240"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 44.022222,
+"lon": 20.946582,
+"osm_id": "n13931265246"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 44.003387,
+"lon": 20.929112,
+"osm_id": "n13931265248"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "Краља Петра првог 32",
+"city": "",
+"lat": 44.010228,
+"lon": 20.918881,
+"osm_id": "n13931265284"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 43.986156,
+"lon": 20.891676,
+"osm_id": "n13931265285"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 44.028617,
+"lon": 20.910962,
+"osm_id": "n13931265289"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 43.726228,
+"lon": 20.717717,
+"osm_id": "n13932029217"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 43.717407,
+"lon": 20.689379,
+"osm_id": "n13932029241"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "Омладинска 53",
+"city": "",
+"lat": 43.724502,
+"lon": 20.684868,
+"osm_id": "n13932029242"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "Доситејева 34",
+"city": "",
+"lat": 43.725227,
+"lon": 20.698836,
+"osm_id": "n13932029245"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "Трг краља Петра првог Ослободиоца 8",
+"city": "",
+"lat": 43.721582,
+"lon": 20.690949,
+"osm_id": "n13932029251"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 43.722499,
+"lon": 20.693994,
+"osm_id": "n13932029256"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "Трг Српских ратника 5",
+"city": "",
+"lat": 43.72416,
+"lon": 20.688011,
+"osm_id": "n13932029264"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 43.739286,
+"lon": 20.664457,
+"osm_id": "n13932029272"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "Косовска 16",
+"city": "",
+"lat": 43.581578,
+"lon": 21.321135,
+"osm_id": "n13932029726"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 43.585602,
+"lon": 21.316067,
+"osm_id": "n13932029729"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 43.567978,
+"lon": 21.336188,
+"osm_id": "n13932029756"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "Душанова 60",
+"city": "",
+"lat": 43.5781,
+"lon": 21.335617,
+"osm_id": "n13932029757"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "Цара Лазара 136",
+"city": "",
+"lat": 43.583937,
+"lon": 21.317205,
+"osm_id": "n13932029758"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 43.558416,
+"lon": 21.341387,
+"osm_id": "n13932029772"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 43.582384,
+"lon": 21.327237,
+"osm_id": "n13932029783"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 43.5706,
+"lon": 21.343678,
+"osm_id": "n13932029788"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 43.574644,
+"lon": 21.331329,
+"osm_id": "n13932029795"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 45.60865,
+"lon": 19.531091,
+"osm_id": "n13932092121"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 44.289161,
+"lon": 21.210684,
+"osm_id": "n13932092122"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 44.99075,
+"lon": 19.573693,
+"osm_id": "n13932092133"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 44.389257,
+"lon": 20.23978,
+"osm_id": "n13932092135"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 42.921176,
+"lon": 21.740561,
+"osm_id": "n13932092160"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 45.209815,
+"lon": 19.805037,
+"osm_id": "n13932092161"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "Станоја Главаша 34l",
+"city": "",
+"lat": 42.990469,
+"lon": 21.927172,
+"osm_id": "n13935351986"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 42.993079,
+"lon": 21.953664,
+"osm_id": "n13935483956"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 42.998737,
+"lon": 21.972492,
+"osm_id": "n13935642986"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 42.993917,
+"lon": 21.956892,
+"osm_id": "n13935642989"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 44.53036,
+"lon": 19.222593,
+"osm_id": "n13936443679"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 43.28348,
+"lon": 21.721285,
+"osm_id": "n13936584120"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "Кнеза Милоша 2",
+"city": "",
+"lat": 43.955751,
+"lon": 21.331273,
+"osm_id": "n13936584125"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 44.436191,
+"lon": 20.700063,
+"osm_id": "n13936584132"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 44.446227,
+"lon": 20.686514,
+"osm_id": "n13936584145"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "Краља Петра првог 2",
+"city": "",
+"lat": 42.690908,
+"lon": 22.171916,
+"osm_id": "n13943388725"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 42.554495,
+"lon": 21.900914,
+"osm_id": "n13943933966"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 42.552503,
+"lon": 21.903394,
+"osm_id": "n13943933970"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "Булевар Светог Пантелејмона 70",
+"city": "",
+"lat": 43.335044,
+"lon": 21.921735,
+"osm_id": "n13958590330"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "Војводе Гојка 48a",
+"city": "",
+"lat": 43.312202,
+"lon": 21.890358,
+"osm_id": "n13958590331"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 43.323979,
+"lon": 21.893199,
+"osm_id": "n13958590346"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "Булевар др Зорана Ђинђића 10",
+"city": "",
+"lat": 43.318867,
+"lon": 21.908019,
+"osm_id": "n13958590351"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 43.31883,
+"lon": 21.921293,
+"osm_id": "n13958590352"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "Књажевачка 118a",
+"city": "",
+"lat": 43.329295,
+"lon": 21.927171,
+"osm_id": "n13958590360"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "Матејевачки пут 2c",
+"city": "",
+"lat": 43.330019,
+"lon": 21.937546,
+"osm_id": "n13958590361"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "Књажевачка 118c",
+"city": "",
+"lat": 43.328998,
+"lon": 21.927218,
+"osm_id": "n13958590362"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 43.315886,
+"lon": 21.881365,
+"osm_id": "n13958590363"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 45.258287,
+"lon": 19.801222,
+"osm_id": "n13970306007"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 45.249232,
+"lon": 19.874852,
+"osm_id": "n13970306054"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "Браће Поповић 3d",
+"city": "",
+"lat": 45.258448,
+"lon": 19.820571,
+"osm_id": "n13970884203"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 45.245031,
+"lon": 19.808827,
+"osm_id": "n13970884219"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 45.289107,
+"lon": 19.823835,
+"osm_id": "n13970884220"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 45.258516,
+"lon": 19.838634,
+"osm_id": "n13971341216"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "Трг младенаца 7",
+"city": "",
+"lat": 45.252144,
+"lon": 19.842617,
+"osm_id": "n13971341218"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 45.24945,
+"lon": 19.874212,
+"osm_id": "n13971341239"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 45.23795,
+"lon": 19.704222,
+"osm_id": "n13971341240"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 45.272301,
+"lon": 19.873406,
+"osm_id": "n13971341241"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 45.251219,
+"lon": 19.804992,
+"osm_id": "n13971341245"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 45.250125,
+"lon": 19.824644,
+"osm_id": "n13971341246"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "Кнеза Михаила 4",
+"city": "",
+"lat": 44.654192,
+"lon": 20.199569,
+"osm_id": "n13972034664"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 44.655763,
+"lon": 20.204106,
+"osm_id": "n13972108988"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 44.760478,
+"lon": 20.735345,
+"osm_id": "n13972262831"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 45.052909,
+"lon": 20.424197,
+"osm_id": "n13972262832"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 45.898898,
+"lon": 19.442202,
+"osm_id": "n13972262835"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 45.117973,
+"lon": 20.727955,
+"osm_id": "n13972262841"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 46.102636,
+"lon": 19.758825,
+"osm_id": "n13972262853"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 44.872478,
+"lon": 20.647097,
+"osm_id": "n13973033640"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 43.859532,
+"lon": 21.411741,
+"osm_id": "n13983117602"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 44.380792,
+"lon": 21.419172,
+"osm_id": "n13983117611"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 44.37858,
+"lon": 21.416568,
+"osm_id": "n13983117681"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 43.149412,
+"lon": 22.586297,
+"osm_id": "n13983117682"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 43.163105,
+"lon": 22.593409,
+"osm_id": "n13983117699"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 43.153421,
+"lon": 22.587639,
+"osm_id": "n13983117700"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 43.154918,
+"lon": 22.580081,
+"osm_id": "n13983123009"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "Драгошева 5",
+"city": "",
+"lat": 43.158006,
+"lon": 22.587041,
+"osm_id": "n13983123058"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "Максима Горког 18",
+"city": "",
+"lat": 43.155482,
+"lon": 22.596944,
+"osm_id": "n13983123064"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "Трг републике 50",
+"city": "",
+"lat": 43.160418,
+"lon": 22.590328,
+"osm_id": "n13983123090"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 45.468286,
+"lon": 19.457708,
+"osm_id": "n13983552582"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 45.22974,
+"lon": 21.119591,
+"osm_id": "n13983552595"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 44.142689,
+"lon": 21.41066,
+"osm_id": "n13983552597"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 44.620755,
+"lon": 21.184859,
+"osm_id": "n13983552598"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 44.619273,
+"lon": 21.184389,
+"osm_id": "n13983552599"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 44.624354,
+"lon": 21.188641,
+"osm_id": "n13983557602"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "Владимира Перића Валтера 64a",
+"city": "",
+"lat": 43.388597,
+"lon": 19.64657,
+"osm_id": "n13983557619"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "Југ Богданова 59",
+"city": "",
+"lat": 43.232755,
+"lon": 21.58502,
+"osm_id": "n13983557620"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "Ратка Павловића Ћићка 15",
+"city": "",
+"lat": 43.235374,
+"lon": 21.588255,
+"osm_id": "n13983557621"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "Ратка Павловића Ћићка 105",
+"city": "",
+"lat": 43.237014,
+"lon": 21.592553,
+"osm_id": "n13983557622"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "3. августа 4",
+"city": "",
+"lat": 43.242337,
+"lon": 21.60068,
+"osm_id": "n13983557623"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 44.992961,
+"lon": 19.971024,
+"osm_id": "n13983557640"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 43.285458,
+"lon": 20.614863,
+"osm_id": "n13983557641"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 43.863785,
+"lon": 21.092419,
+"osm_id": "n13983557642"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 44.03885,
+"lon": 21.581088,
+"osm_id": "n13983557681"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 44.638968,
+"lon": 20.519852,
+"osm_id": "n13983800472"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 45.004641,
+"lon": 19.830889,
+"osm_id": "n13983800473"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "Главна 142",
+"city": "",
+"lat": 45.007924,
+"lon": 19.818505,
+"osm_id": "n13983800474"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 45.292425,
+"lon": 19.743191,
+"osm_id": "n13983800479"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 45.291397,
+"lon": 19.745691,
+"osm_id": "n13983800480"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 44.681217,
+"lon": 20.443871,
+"osm_id": "n13983800481"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 44.749711,
+"lon": 19.70558,
+"osm_id": "n13983828301"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 44.745576,
+"lon": 19.681909,
+"osm_id": "n13983828347"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 44.199088,
+"lon": 21.292428,
+"osm_id": "n13983828446"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 44.874443,
+"lon": 20.088491,
+"osm_id": "n13983828455"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 43.273414,
+"lon": 20.000392,
+"osm_id": "n13983828474"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 43.275339,
+"lon": 19.99399,
+"osm_id": "n13983828505"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "Кнеза Михаила 39",
+"city": "",
+"lat": 44.661709,
+"lon": 20.926226,
+"osm_id": "n13987603022"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 44.664198,
+"lon": 20.92013,
+"osm_id": "n13998325692"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "Слободе 19",
+"city": "",
+"lat": 44.663756,
+"lon": 20.929245,
+"osm_id": "n13998325693"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "16. октобра 64",
+"city": "",
+"lat": 44.657652,
+"lon": 20.936356,
+"osm_id": "n13998325694"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 44.668668,
+"lon": 20.936476,
+"osm_id": "n13998336201"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 44.675082,
+"lon": 20.946118,
+"osm_id": "n13998336202"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 44.364594,
+"lon": 20.962357,
+"osm_id": "n13998336215"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 45.77211,
+"lon": 19.114752,
+"osm_id": "n13998336234"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 44.677394,
+"lon": 20.389921,
+"osm_id": "n13998336286"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 45.223842,
+"lon": 19.844129,
+"osm_id": "n13998336302"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 44.969512,
+"lon": 19.627048,
+"osm_id": "n14000722048"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 45.204096,
+"lon": 19.931504,
+"osm_id": "n14000972629"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 45.86855,
+"lon": 19.466853,
+"osm_id": "n14000972688"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 44.086582,
+"lon": 21.533396,
+"osm_id": "n14003299493"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "Блашка Рајића 11a",
+"city": "",
+"lat": 46.08961,
+"lon": 19.671436,
+"osm_id": "n14003498524"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 46.113103,
+"lon": 19.685139,
+"osm_id": "n14003498556"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 46.098906,
+"lon": 19.663905,
+"osm_id": "n14003498594"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 46.102609,
+"lon": 19.659714,
+"osm_id": "n14003498595"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 46.101011,
+"lon": 19.661287,
+"osm_id": "n14003498597"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 46.090564,
+"lon": 19.647485,
+"osm_id": "n14004345559"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 46.100433,
+"lon": 19.666008,
+"osm_id": "n14004345564"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 44.229347,
+"lon": 21.196094,
+"osm_id": "n14004345571"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 44.233372,
+"lon": 21.194759,
+"osm_id": "n14004345595"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "Устаничка 12",
+"city": "",
+"lat": 44.234046,
+"lon": 21.194836,
+"osm_id": "n14004357901"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "Светог Саве 87",
+"city": "",
+"lat": 44.231157,
+"lon": 21.197354,
+"osm_id": "n14004357902"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 45.408631,
+"lon": 19.892257,
+"osm_id": "n14004426994"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 45.408265,
+"lon": 19.887809,
+"osm_id": "n14004426996"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 44.875458,
+"lon": 20.18732,
+"osm_id": "n14004582660"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 44.897725,
+"lon": 20.228966,
+"osm_id": "n14004589915"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 44.27116,
+"lon": 19.889,
+"osm_id": "n14004589918"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "Јове Курсуле 34",
+"city": "",
+"lat": 43.724747,
+"lon": 21.367947,
+"osm_id": "n14004589919"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 44.328091,
+"lon": 21.070778,
+"osm_id": "n14004589922"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 42.476093,
+"lon": 21.74121,
+"osm_id": "n14004743873"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 44.764392,
+"lon": 21.517045,
+"osm_id": "n14004743874"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 45.250533,
+"lon": 19.757234,
+"osm_id": "n14004743875"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 42.707725,
+"lon": 22.059369,
+"osm_id": "n14004743878"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 42.706182,
+"lon": 22.06447,
+"osm_id": "n14004743898"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 45.034198,
+"lon": 20.868,
+"osm_id": "n14004772108"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 42.547536,
+"lon": 21.908094,
+"osm_id": "n14004772116"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 42.542973,
+"lon": 21.901691,
+"osm_id": "n14004772117"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "Краља Стефана Првовенчаног 143",
+"city": "",
+"lat": 42.549225,
+"lon": 21.899291,
+"osm_id": "n14004772118"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 42.550663,
+"lon": 21.901589,
+"osm_id": "n14004772120"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "Краља Стефана Првовенчаног 57",
+"city": "",
+"lat": 42.551384,
+"lon": 21.899023,
+"osm_id": "n14004772121"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "Пере Мачкатовца 100",
+"city": "",
+"lat": 42.537832,
+"lon": 21.90291,
+"osm_id": "n14004772123"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 42.546771,
+"lon": 22.002158,
+"osm_id": "n14004772129"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "Народног фронта 51",
+"city": "",
+"lat": 45.573665,
+"lon": 19.642013,
+"osm_id": "n14004979600"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 43.624162,
+"lon": 20.894449,
+"osm_id": "n14005003617"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 45.110502,
+"lon": 21.298184,
+"osm_id": "n14005003633"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 45.121741,
+"lon": 21.306776,
+"osm_id": "n14005003642"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 43.18899,
+"lon": 21.713595,
+"osm_id": "n14005003646"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 43.725849,
+"lon": 19.698955,
+"osm_id": "n14005003647"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "Народног фронта 10",
+"city": "",
+"lat": 45.242005,
+"lon": 19.843127,
+"osm_id": "w146346439"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 45.238674,
+"lon": 19.833176,
+"osm_id": "w418550646"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 44.802151,
+"lon": 20.443963,
+"osm_id": "w1150649484"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 45.376987,
+"lon": 20.353796,
+"osm_id": "w1150736507"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "Хајдук Вељкова 48a",
+"city": "",
+"lat": 43.313554,
+"lon": 21.898484,
+"osm_id": "w1190502885"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 44.008873,
+"lon": 20.896929,
+"osm_id": "w1303522721"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 44.869472,
+"lon": 20.661232,
+"osm_id": "w1392981417"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "",
+"city": "",
+"lat": 43.325099,
+"lon": 21.911353,
+"osm_id": "w1457622916"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu Apoteka",
+"address": "Патријарха Арсенија Чарнојевића 19a",
+"city": "",
+"lat": 45.725858,
+"lon": 20.690133,
+"osm_id": "n13324986201"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Benu",
+"address": "Булевар краља Александра 142d",
+"city": "Београд",
+"lat": 44.802958,
+"lon": 20.480789,
+"osm_id": "n14156146684"
+},
+{
 "chain": "aroma",
 "format": null,
 "name": "Aroma",
@@ -2198,6 +6828,1356 @@
 "lat": 44.796199,
 "lon": 20.477262,
 "osm_id": "n13017602664"
+},
+{
+"chain": "bb-trade",
+"format": null,
+"name": "PerSu",
+"address": "",
+"city": "",
+"lat": 45.362575,
+"lon": 20.406886,
+"osm_id": "n2037151671"
+},
+{
+"chain": "bb-trade",
+"format": null,
+"name": "PerSu",
+"address": "",
+"city": "",
+"lat": 45.336453,
+"lon": 20.496239,
+"osm_id": "n3099817161"
+},
+{
+"chain": "bb-trade",
+"format": null,
+"name": "PerSu",
+"address": "",
+"city": "",
+"lat": 45.515537,
+"lon": 20.317034,
+"osm_id": "n4557084372"
+},
+{
+"chain": "bb-trade",
+"format": null,
+"name": "PerSu",
+"address": "",
+"city": "",
+"lat": 45.523674,
+"lon": 20.314477,
+"osm_id": "n4585128544"
+},
+{
+"chain": "bb-trade",
+"format": null,
+"name": "PerSu",
+"address": "",
+"city": "",
+"lat": 45.267691,
+"lon": 20.620601,
+"osm_id": "n5109621822"
+},
+{
+"chain": "bb-trade",
+"format": null,
+"name": "PerSu",
+"address": "",
+"city": "",
+"lat": 45.111516,
+"lon": 20.384872,
+"osm_id": "n6461895288"
+},
+{
+"chain": "bb-trade",
+"format": null,
+"name": "PerSu",
+"address": "",
+"city": "",
+"lat": 45.441969,
+"lon": 20.852213,
+"osm_id": "n6485723706"
+},
+{
+"chain": "bb-trade",
+"format": null,
+"name": "PerSu",
+"address": "",
+"city": "",
+"lat": 45.387912,
+"lon": 20.537116,
+"osm_id": "n6485723840"
+},
+{
+"chain": "bb-trade",
+"format": null,
+"name": "PerSu",
+"address": "",
+"city": "",
+"lat": 45.364576,
+"lon": 20.661023,
+"osm_id": "n7861518799"
+},
+{
+"chain": "bb-trade",
+"format": null,
+"name": "PerSu",
+"address": "",
+"city": "",
+"lat": 45.668832,
+"lon": 18.989187,
+"osm_id": "n7923661531"
+},
+{
+"chain": "bb-trade",
+"format": null,
+"name": "PerSu",
+"address": "",
+"city": "",
+"lat": 45.685436,
+"lon": 18.981179,
+"osm_id": "n7981143966"
+},
+{
+"chain": "bb-trade",
+"format": null,
+"name": "PerSu",
+"address": "",
+"city": "",
+"lat": 45.242748,
+"lon": 20.581803,
+"osm_id": "n8167072363"
+},
+{
+"chain": "bb-trade",
+"format": null,
+"name": "PerSu",
+"address": "",
+"city": "",
+"lat": 45.10582,
+"lon": 20.389692,
+"osm_id": "n8649879546"
+},
+{
+"chain": "bb-trade",
+"format": null,
+"name": "PerSu",
+"address": "",
+"city": "",
+"lat": 45.368949,
+"lon": 20.77265,
+"osm_id": "n8733168460"
+},
+{
+"chain": "bb-trade",
+"format": null,
+"name": "PerSu",
+"address": "",
+"city": "",
+"lat": 45.204387,
+"lon": 20.307512,
+"osm_id": "n8761092967"
+},
+{
+"chain": "bb-trade",
+"format": null,
+"name": "PerSu",
+"address": "",
+"city": "",
+"lat": 45.445751,
+"lon": 20.680257,
+"osm_id": "n8875351344"
+},
+{
+"chain": "bb-trade",
+"format": null,
+"name": "PerSu",
+"address": "",
+"city": "",
+"lat": 45.370114,
+"lon": 20.398214,
+"osm_id": "n9556350744"
+},
+{
+"chain": "bb-trade",
+"format": null,
+"name": "PerSu",
+"address": "Душана Даниловића 14",
+"city": "",
+"lat": 45.251685,
+"lon": 19.793669,
+"osm_id": "n9999670518"
+},
+{
+"chain": "bb-trade",
+"format": null,
+"name": "PerSu",
+"address": "",
+"city": "",
+"lat": 45.386507,
+"lon": 20.391303,
+"osm_id": "n10055519991"
+},
+{
+"chain": "bb-trade",
+"format": null,
+"name": "PerSu",
+"address": "",
+"city": "",
+"lat": 45.382764,
+"lon": 20.377492,
+"osm_id": "n10109968301"
+},
+{
+"chain": "bb-trade",
+"format": null,
+"name": "PerSu",
+"address": "",
+"city": "",
+"lat": 45.377523,
+"lon": 20.398069,
+"osm_id": "n10239824821"
+},
+{
+"chain": "bb-trade",
+"format": null,
+"name": "PerSu",
+"address": "",
+"city": "",
+"lat": 45.381789,
+"lon": 20.394409,
+"osm_id": "n10576965725"
+},
+{
+"chain": "bb-trade",
+"format": null,
+"name": "PerSu",
+"address": "",
+"city": "",
+"lat": 45.216015,
+"lon": 20.207573,
+"osm_id": "n10615648861"
+},
+{
+"chain": "bb-trade",
+"format": null,
+"name": "PerSu",
+"address": "",
+"city": "",
+"lat": 45.189046,
+"lon": 20.317269,
+"osm_id": "n10673969734"
+},
+{
+"chain": "bb-trade",
+"format": null,
+"name": "PerSu",
+"address": "",
+"city": "",
+"lat": 45.374053,
+"lon": 20.403252,
+"osm_id": "n10771644091"
+},
+{
+"chain": "bb-trade",
+"format": null,
+"name": "PerSu",
+"address": "",
+"city": "",
+"lat": 45.375,
+"lon": 20.375304,
+"osm_id": "n10771701942"
+},
+{
+"chain": "bb-trade",
+"format": null,
+"name": "PerSu",
+"address": "",
+"city": "",
+"lat": 45.386582,
+"lon": 20.578583,
+"osm_id": "n11074963481"
+},
+{
+"chain": "bb-trade",
+"format": null,
+"name": "PerSu",
+"address": "",
+"city": "",
+"lat": 45.665407,
+"lon": 19.69969,
+"osm_id": "n11118591338"
+},
+{
+"chain": "bb-trade",
+"format": null,
+"name": "PerSu",
+"address": "",
+"city": "",
+"lat": 45.82318,
+"lon": 20.460409,
+"osm_id": "n11229162724"
+},
+{
+"chain": "bb-trade",
+"format": null,
+"name": "PerSu",
+"address": "",
+"city": "",
+"lat": 45.259318,
+"lon": 19.823925,
+"osm_id": "n11356151054"
+},
+{
+"chain": "bb-trade",
+"format": null,
+"name": "PerSu",
+"address": "",
+"city": "",
+"lat": 45.348632,
+"lon": 20.403881,
+"osm_id": "n11685223236"
+},
+{
+"chain": "bb-trade",
+"format": null,
+"name": "PerSu",
+"address": "",
+"city": "",
+"lat": 45.275513,
+"lon": 20.373386,
+"osm_id": "n11810359865"
+},
+{
+"chain": "bb-trade",
+"format": null,
+"name": "PerSu",
+"address": "",
+"city": "",
+"lat": 44.993772,
+"lon": 19.570358,
+"osm_id": "n11851032469"
+},
+{
+"chain": "bb-trade",
+"format": null,
+"name": "PerSu",
+"address": "",
+"city": "",
+"lat": 45.263241,
+"lon": 19.840687,
+"osm_id": "n12188408725"
+},
+{
+"chain": "bb-trade",
+"format": null,
+"name": "PerSu",
+"address": "",
+"city": "",
+"lat": 44.8781,
+"lon": 20.656778,
+"osm_id": "n12207808170"
+},
+{
+"chain": "bb-trade",
+"format": null,
+"name": "PerSu",
+"address": "",
+"city": "",
+"lat": 45.20215,
+"lon": 19.934498,
+"osm_id": "n12532128960"
+},
+{
+"chain": "bb-trade",
+"format": null,
+"name": "PerSu",
+"address": "",
+"city": "",
+"lat": 44.783578,
+"lon": 20.470523,
+"osm_id": "n12720335718"
+},
+{
+"chain": "bb-trade",
+"format": null,
+"name": "PerSu",
+"address": "",
+"city": "",
+"lat": 45.393214,
+"lon": 20.372567,
+"osm_id": "n12811626450"
+},
+{
+"chain": "bb-trade",
+"format": null,
+"name": "PerSu",
+"address": "",
+"city": "",
+"lat": 45.123377,
+"lon": 21.295948,
+"osm_id": "n13060871898"
+},
+{
+"chain": "bb-trade",
+"format": null,
+"name": "PerSu",
+"address": "",
+"city": "",
+"lat": 45.519457,
+"lon": 19.584933,
+"osm_id": "n13205099588"
+},
+{
+"chain": "bb-trade",
+"format": null,
+"name": "PerSu",
+"address": "Југословенске народне армије 3",
+"city": "",
+"lat": 45.96808,
+"lon": 19.42298,
+"osm_id": "n13206994301"
+},
+{
+"chain": "bb-trade",
+"format": null,
+"name": "PerSu",
+"address": "",
+"city": "",
+"lat": 44.805033,
+"lon": 20.495028,
+"osm_id": "n13241375051"
+},
+{
+"chain": "bb-trade",
+"format": null,
+"name": "PerSu",
+"address": "",
+"city": "",
+"lat": 45.120353,
+"lon": 21.301047,
+"osm_id": "n13413552410"
+},
+{
+"chain": "bb-trade",
+"format": null,
+"name": "PerSu",
+"address": "Милана Станивуковића 53",
+"city": "",
+"lat": 45.379138,
+"lon": 20.374491,
+"osm_id": "n13424644505"
+},
+{
+"chain": "bb-trade",
+"format": null,
+"name": "PerSu",
+"address": "",
+"city": "",
+"lat": 44.791498,
+"lon": 20.545396,
+"osm_id": "n13634682138"
+},
+{
+"chain": "bb-trade",
+"format": null,
+"name": "PerSu",
+"address": "",
+"city": "",
+"lat": 45.773106,
+"lon": 19.274059,
+"osm_id": "n13653146875"
+},
+{
+"chain": "bb-trade",
+"format": null,
+"name": "PerSu",
+"address": "Милована Јелића 196",
+"city": "",
+"lat": 45.706184,
+"lon": 19.381312,
+"osm_id": "n13666590173"
+},
+{
+"chain": "bb-trade",
+"format": null,
+"name": "PerSu",
+"address": "",
+"city": "",
+"lat": 45.465729,
+"lon": 20.045506,
+"osm_id": "n13672071076"
+},
+{
+"chain": "bb-trade",
+"format": null,
+"name": "PerSu",
+"address": "",
+"city": "",
+"lat": 45.401951,
+"lon": 19.986057,
+"osm_id": "n13672107032"
+},
+{
+"chain": "bb-trade",
+"format": null,
+"name": "PerSu",
+"address": "",
+"city": "",
+"lat": 45.399433,
+"lon": 19.983782,
+"osm_id": "n13672107033"
+},
+{
+"chain": "bb-trade",
+"format": null,
+"name": "PerSu",
+"address": "",
+"city": "",
+"lat": 45.321042,
+"lon": 20.443814,
+"osm_id": "n13759341684"
+},
+{
+"chain": "bb-trade",
+"format": null,
+"name": "PerSu",
+"address": "",
+"city": "",
+"lat": 45.313587,
+"lon": 20.44548,
+"osm_id": "n13759341700"
+},
+{
+"chain": "bb-trade",
+"format": null,
+"name": "PerSu",
+"address": "",
+"city": "",
+"lat": 45.208647,
+"lon": 20.374753,
+"osm_id": "n13787377595"
+},
+{
+"chain": "bb-trade",
+"format": null,
+"name": "PerSu",
+"address": "",
+"city": "",
+"lat": 45.205548,
+"lon": 20.382429,
+"osm_id": "n13787377609"
+},
+{
+"chain": "bb-trade",
+"format": null,
+"name": "PerSu",
+"address": "",
+"city": "",
+"lat": 45.29254,
+"lon": 20.456709,
+"osm_id": "n13787377611"
+},
+{
+"chain": "bb-trade",
+"format": null,
+"name": "PerSu",
+"address": "",
+"city": "",
+"lat": 45.296324,
+"lon": 20.462344,
+"osm_id": "n13787377612"
+},
+{
+"chain": "bb-trade",
+"format": null,
+"name": "PerSu",
+"address": "",
+"city": "",
+"lat": 45.77064,
+"lon": 20.280408,
+"osm_id": "n13811375658"
+},
+{
+"chain": "bb-trade",
+"format": null,
+"name": "PerSu",
+"address": "",
+"city": "",
+"lat": 45.325592,
+"lon": 20.072374,
+"osm_id": "n13811822644"
+},
+{
+"chain": "bb-trade",
+"format": null,
+"name": "PerSu",
+"address": "",
+"city": "",
+"lat": 45.675417,
+"lon": 19.087252,
+"osm_id": "n13858788232"
+},
+{
+"chain": "bb-trade",
+"format": null,
+"name": "PerSu",
+"address": "",
+"city": "",
+"lat": 45.649926,
+"lon": 19.062189,
+"osm_id": "n13858788299"
+},
+{
+"chain": "bb-trade",
+"format": null,
+"name": "PerSu",
+"address": "",
+"city": "",
+"lat": 45.707673,
+"lon": 19.664691,
+"osm_id": "n13867801592"
+},
+{
+"chain": "bb-trade",
+"format": null,
+"name": "PerSu",
+"address": "",
+"city": "",
+"lat": 45.758911,
+"lon": 19.12041,
+"osm_id": "n13872285495"
+},
+{
+"chain": "bb-trade",
+"format": null,
+"name": "PerSu",
+"address": "",
+"city": "",
+"lat": 45.767886,
+"lon": 19.275669,
+"osm_id": "n13872323433"
+},
+{
+"chain": "bb-trade",
+"format": null,
+"name": "PerSu",
+"address": "",
+"city": "",
+"lat": 45.768886,
+"lon": 19.283844,
+"osm_id": "n13872323443"
+},
+{
+"chain": "bb-trade",
+"format": null,
+"name": "PerSu",
+"address": "",
+"city": "",
+"lat": 45.933693,
+"lon": 19.166409,
+"osm_id": "n13873189028"
+},
+{
+"chain": "bb-trade",
+"format": null,
+"name": "PerSu",
+"address": "Николе Тесле 31",
+"city": "",
+"lat": 45.2724,
+"lon": 20.089103,
+"osm_id": "n13895360503"
+},
+{
+"chain": "bb-trade",
+"format": null,
+"name": "PerSu",
+"address": "",
+"city": "",
+"lat": 44.82148,
+"lon": 20.535899,
+"osm_id": "n13898525959"
+},
+{
+"chain": "bb-trade",
+"format": null,
+"name": "PerSu",
+"address": "",
+"city": "",
+"lat": 45.114464,
+"lon": 21.295415,
+"osm_id": "n13904283998"
+},
+{
+"chain": "bb-trade",
+"format": null,
+"name": "PerSu",
+"address": "",
+"city": "",
+"lat": 45.185916,
+"lon": 21.043952,
+"osm_id": "n13904284000"
+},
+{
+"chain": "bb-trade",
+"format": null,
+"name": "PerSu",
+"address": "",
+"city": "",
+"lat": 45.152025,
+"lon": 21.029875,
+"osm_id": "n13904286606"
+},
+{
+"chain": "bb-trade",
+"format": null,
+"name": "PerSu",
+"address": "",
+"city": "",
+"lat": 45.232671,
+"lon": 21.123756,
+"osm_id": "n13904286650"
+},
+{
+"chain": "bb-trade",
+"format": null,
+"name": "PerSu",
+"address": "",
+"city": "",
+"lat": 45.641285,
+"lon": 20.413826,
+"osm_id": "n13922519317"
+},
+{
+"chain": "bb-trade",
+"format": null,
+"name": "PerSu",
+"address": "",
+"city": "",
+"lat": 44.947685,
+"lon": 20.599778,
+"osm_id": "n13930634233"
+},
+{
+"chain": "bb-trade",
+"format": null,
+"name": "PerSu",
+"address": "Светосавска 21",
+"city": "",
+"lat": 45.208737,
+"lon": 20.374676,
+"osm_id": "n14145451701"
+},
+{
+"chain": "bb-trade",
+"format": null,
+"name": "PerSu",
+"address": "Пере Сегединца 1",
+"city": "",
+"lat": 45.555369,
+"lon": 19.802716,
+"osm_id": "w231907545"
+},
+{
+"chain": "bb-trade",
+"format": null,
+"name": "PerSu",
+"address": "Стражиловска 39b",
+"city": "",
+"lat": 45.38185,
+"lon": 20.368664,
+"osm_id": "w565773214"
+},
+{
+"chain": "bb-trade",
+"format": null,
+"name": "PerSu",
+"address": "Жабаљска 48a",
+"city": "",
+"lat": 45.377206,
+"lon": 20.367561,
+"osm_id": "w567352195"
+},
+{
+"chain": "bb-trade",
+"format": null,
+"name": "PerSu",
+"address": "Жарка Туринског 1a",
+"city": "",
+"lat": 45.397582,
+"lon": 20.393249,
+"osm_id": "w573200490"
+},
+{
+"chain": "bb-trade",
+"format": null,
+"name": "PerSu",
+"address": "Царинска 26",
+"city": "",
+"lat": 45.373973,
+"lon": 20.425105,
+"osm_id": "w578536541"
+},
+{
+"chain": "bb-trade",
+"format": null,
+"name": "PerSu",
+"address": "Црногорска 53",
+"city": "",
+"lat": 45.382153,
+"lon": 20.421067,
+"osm_id": "w588946118"
+},
+{
+"chain": "bb-trade",
+"format": null,
+"name": "PerSu",
+"address": "Мађарске комуне 58a",
+"city": "",
+"lat": 45.34164,
+"lon": 20.409909,
+"osm_id": "w1091812620"
+},
+{
+"chain": "bb-trade",
+"format": null,
+"name": "PerSu",
+"address": "Николе Тесле 128",
+"city": "",
+"lat": 45.363766,
+"lon": 20.064386,
+"osm_id": "w1408650252"
+},
+{
+"chain": "bb-trade",
+"format": null,
+"name": "PerSu market",
+"address": "ЈНА 3",
+"city": "",
+"lat": 45.537478,
+"lon": 20.80528,
+"osm_id": "n14524130201"
+},
+{
+"chain": "bb-trade",
+"format": null,
+"name": "PerSu supermarket",
+"address": "",
+"city": "",
+"lat": 45.484953,
+"lon": 20.550805,
+"osm_id": "n14415522979"
+},
+{
+"chain": "bb-trade",
+"format": null,
+"name": "Persu",
+"address": "",
+"city": "",
+"lat": 45.584856,
+"lon": 20.45843,
+"osm_id": "n3207465609"
+},
+{
+"chain": "bb-trade",
+"format": null,
+"name": "ПерСу",
+"address": "",
+"city": "",
+"lat": 45.453346,
+"lon": 20.728249,
+"osm_id": "n6461441810"
+},
+{
+"chain": "bb-trade",
+"format": null,
+"name": "Персу",
+"address": "Братства јединства 45",
+"city": "",
+"lat": 45.510933,
+"lon": 20.614473,
+"osm_id": "w840879009"
+},
+{
+"chain": "bb-trade",
+"format": null,
+"name": "Персу",
+"address": "Маршала Тита 61",
+"city": "",
+"lat": 45.503608,
+"lon": 20.596186,
+"osm_id": "w850374010"
+},
+{
+"chain": "bb-trade",
+"format": null,
+"name": "PerSu",
+"address": "Здравка Миросављева 33g",
+"city": "Melenci",
+"lat": 45.511405,
+"lon": 20.310996,
+"osm_id": "w1507516650"
+},
+{
+"chain": "bb-trade",
+"format": null,
+"name": "PerSu",
+"address": "",
+"city": "Novi Sad",
+"lat": 45.24891,
+"lon": 19.800356,
+"osm_id": "n6948728102"
+},
+{
+"chain": "bb-trade",
+"format": null,
+"name": "PerSu",
+"address": "Маршала Тита 104a",
+"city": "Novo Miloševo",
+"lat": 45.707019,
+"lon": 20.296251,
+"osm_id": "n3675021259"
+},
+{
+"chain": "bb-trade",
+"format": null,
+"name": "Персу",
+"address": "Трг палих хероја 1",
+"city": "Novo Miloševo",
+"lat": 45.721205,
+"lon": 20.304603,
+"osm_id": "w1434159889"
+},
+{
+"chain": "bb-trade",
+"format": null,
+"name": "PerSu",
+"address": "Саве Ковачевића 146",
+"city": "Клек",
+"lat": 45.424609,
+"lon": 20.48422,
+"osm_id": "w1008908101"
+},
+{
+"chain": "bb-trade",
+"format": null,
+"name": "PerSu",
+"address": "Саве Ковачевића 54",
+"city": "Клек",
+"lat": 45.41703,
+"lon": 20.475053,
+"osm_id": "w1009049486"
+},
+{
+"chain": "bb-trade",
+"format": null,
+"name": "PerSu",
+"address": "Светог Василија Острошког 46",
+"city": "Равни Тополовац",
+"lat": 45.46018,
+"lon": 20.567916,
+"osm_id": "w607935661"
+},
+{
+"chain": "bb-trade",
+"format": null,
+"name": "Persu",
+"address": "Братства јединства 4",
+"city": "Торак",
+"lat": 45.508804,
+"lon": 20.608033,
+"osm_id": "w840863428"
+},
+{
+"chain": "beltorg",
+"format": null,
+"name": "Svetofor",
+"address": "",
+"city": "",
+"lat": 44.385403,
+"lon": 21.415821,
+"osm_id": "n11221841727"
+},
+{
+"chain": "beltorg",
+"format": null,
+"name": "Svetofor",
+"address": "",
+"city": "",
+"lat": 45.305225,
+"lon": 19.834657,
+"osm_id": "n12828505458"
+},
+{
+"chain": "beltorg",
+"format": null,
+"name": "Svetofor",
+"address": "Лошињска 16a",
+"city": "",
+"lat": 46.092085,
+"lon": 19.688146,
+"osm_id": "n13112347690"
+},
+{
+"chain": "beltorg",
+"format": null,
+"name": "Svetofor",
+"address": "Оље Ивањицки 13",
+"city": "",
+"lat": 45.255108,
+"lon": 19.785981,
+"osm_id": "n13658584635"
+},
+{
+"chain": "beltorg",
+"format": null,
+"name": "Svetofor",
+"address": "",
+"city": "",
+"lat": 44.609693,
+"lon": 21.169097,
+"osm_id": "n13664517798"
+},
+{
+"chain": "beltorg",
+"format": null,
+"name": "Svetofor",
+"address": "",
+"city": "",
+"lat": 45.124566,
+"lon": 19.232449,
+"osm_id": "n13666568055"
+},
+{
+"chain": "beltorg",
+"format": null,
+"name": "Svetofor",
+"address": "",
+"city": "",
+"lat": 44.677454,
+"lon": 20.947059,
+"osm_id": "n13668556108"
+},
+{
+"chain": "beltorg",
+"format": null,
+"name": "Svetofor",
+"address": "",
+"city": "",
+"lat": 42.964175,
+"lon": 22.118236,
+"osm_id": "n13669822697"
+},
+{
+"chain": "beltorg",
+"format": null,
+"name": "Svetofor",
+"address": "Кнеза Милоша 173",
+"city": "",
+"lat": 43.910194,
+"lon": 21.378048,
+"osm_id": "n13721287365"
+},
+{
+"chain": "beltorg",
+"format": null,
+"name": "Svetofor",
+"address": "",
+"city": "",
+"lat": 44.33508,
+"lon": 21.074881,
+"osm_id": "n13723735576"
+},
+{
+"chain": "beltorg",
+"format": null,
+"name": "Svetofor",
+"address": "",
+"city": "",
+"lat": 43.600755,
+"lon": 19.493192,
+"osm_id": "n13764202702"
+},
+{
+"chain": "beltorg",
+"format": null,
+"name": "Svetofor",
+"address": "",
+"city": "",
+"lat": 44.96999,
+"lon": 19.635113,
+"osm_id": "n14000733203"
+},
+{
+"chain": "beltorg",
+"format": null,
+"name": "Svetofor",
+"address": "",
+"city": "",
+"lat": 44.773795,
+"lon": 20.552042,
+"osm_id": "n14067588490"
+},
+{
+"chain": "beltorg",
+"format": null,
+"name": "Svetofor",
+"address": "",
+"city": "",
+"lat": 44.388587,
+"lon": 21.41004,
+"osm_id": "n14201474731"
+},
+{
+"chain": "beltorg",
+"format": null,
+"name": "Svetofor",
+"address": "Вука Караџића 3",
+"city": "",
+"lat": 45.237328,
+"lon": 19.727001,
+"osm_id": "w1150002582"
+},
+{
+"chain": "beltorg",
+"format": null,
+"name": "Svetofor 4",
+"address": "Едвина Здовца 4",
+"city": "",
+"lat": 46.110405,
+"lon": 19.637787,
+"osm_id": "n13432341586"
+},
+{
+"chain": "beltorg",
+"format": null,
+"name": "Светофор",
+"address": "",
+"city": "",
+"lat": 45.844766,
+"lon": 20.479762,
+"osm_id": "n10046225902"
+},
+{
+"chain": "beltorg",
+"format": null,
+"name": "Светофор",
+"address": "",
+"city": "",
+"lat": 44.822796,
+"lon": 20.381112,
+"osm_id": "n11111237487"
+},
+{
+"chain": "beltorg",
+"format": null,
+"name": "Светофор",
+"address": "",
+"city": "",
+"lat": 45.401167,
+"lon": 20.393517,
+"osm_id": "n11341042728"
+},
+{
+"chain": "beltorg",
+"format": null,
+"name": "Светофор",
+"address": "",
+"city": "",
+"lat": 44.765932,
+"lon": 20.485685,
+"osm_id": "n11489127108"
+},
+{
+"chain": "beltorg",
+"format": null,
+"name": "Светофор",
+"address": "",
+"city": "",
+"lat": 45.370063,
+"lon": 20.409172,
+"osm_id": "n13257972201"
+},
+{
+"chain": "beltorg",
+"format": null,
+"name": "Светофор",
+"address": "",
+"city": "",
+"lat": 43.975832,
+"lon": 19.547023,
+"osm_id": "n13533004495"
+},
+{
+"chain": "beltorg",
+"format": null,
+"name": "Светофор",
+"address": "",
+"city": "",
+"lat": 44.819858,
+"lon": 20.486126,
+"osm_id": "n13545452301"
+},
+{
+"chain": "beltorg",
+"format": null,
+"name": "Светофор",
+"address": "",
+"city": "",
+"lat": 44.733258,
+"lon": 20.590068,
+"osm_id": "n13615051737"
+},
+{
+"chain": "beltorg",
+"format": null,
+"name": "Светофор",
+"address": "",
+"city": "",
+"lat": 43.578493,
+"lon": 21.351502,
+"osm_id": "n14335936264"
+},
+{
+"chain": "beltorg",
+"format": null,
+"name": "Светофор",
+"address": "",
+"city": "",
+"lat": 43.58669,
+"lon": 21.25089,
+"osm_id": "n14335936265"
+},
+{
+"chain": "beltorg",
+"format": null,
+"name": "Светофор",
+"address": "",
+"city": "",
+"lat": 43.629632,
+"lon": 20.99895,
+"osm_id": "n14335936266"
+},
+{
+"chain": "beltorg",
+"format": null,
+"name": "Светофор",
+"address": "",
+"city": "",
+"lat": 44.026819,
+"lon": 20.91894,
+"osm_id": "n14335936267"
+},
+{
+"chain": "beltorg",
+"format": null,
+"name": "Светофор",
+"address": "",
+"city": "",
+"lat": 43.989023,
+"lon": 20.847899,
+"osm_id": "n14335936268"
+},
+{
+"chain": "beltorg",
+"format": null,
+"name": "Светофор",
+"address": "",
+"city": "",
+"lat": 44.004922,
+"lon": 20.91618,
+"osm_id": "n14335936269"
+},
+{
+"chain": "beltorg",
+"format": null,
+"name": "Светофор",
+"address": "",
+"city": "",
+"lat": 44.539863,
+"lon": 19.227398,
+"osm_id": "n14516617902"
+},
+{
+"chain": "beltorg",
+"format": null,
+"name": "Светофор",
+"address": "Српских владара 330",
+"city": "",
+"lat": 43.140563,
+"lon": 22.600638,
+"osm_id": "w1222225504"
+},
+{
+"chain": "beltorg",
+"format": null,
+"name": "Светофор Неготин",
+"address": "",
+"city": "",
+"lat": 44.231611,
+"lon": 22.536732,
+"osm_id": "n11563420452"
+},
+{
+"chain": "beltorg",
+"format": null,
+"name": "Светофор Сомбор",
+"address": "",
+"city": "",
+"lat": 45.753803,
+"lon": 19.129016,
+"osm_id": "n13525652954"
+},
+{
+"chain": "beltorg",
+"format": null,
+"name": "Светофор Сомбор 2",
+"address": "",
+"city": "",
+"lat": 45.76793,
+"lon": 19.140606,
+"osm_id": "n13525652955"
+},
+{
+"chain": "beltorg",
+"format": null,
+"name": "Svetofor",
+"address": "Јована Микића 6",
+"city": "Subotica",
+"lat": 46.100667,
+"lon": 19.673947,
+"osm_id": "n13112347689"
+},
+{
+"chain": "beltorg",
+"format": null,
+"name": "Svetofor",
+"address": "Маршала Тита 41",
+"city": "Vrbas",
+"lat": 45.575217,
+"lon": 19.634944,
+"osm_id": "n13434178070"
+},
+{
+"chain": "beltorg",
+"format": null,
+"name": "Светофор",
+"address": "Војводе Путника 54",
+"city": "Алексинац",
+"lat": 43.524803,
+"lon": 21.709332,
+"osm_id": "w887860005"
+},
+{
+"chain": "beltorg",
+"format": null,
+"name": "Светофор",
+"address": "Саве Ковачевића 31",
+"city": "Бор",
+"lat": 44.046621,
+"lon": 22.11784,
+"osm_id": "w513627685"
 },
 {
 "chain": "cutura",
@@ -3598,6 +9578,146 @@
 "lat": 44.869285,
 "lon": 20.659521,
 "osm_id": "w1392981420"
+},
+{
+"chain": "europrom",
+"format": null,
+"name": "EUROPROM",
+"address": "",
+"city": "",
+"lat": 44.347378,
+"lon": 19.903471,
+"osm_id": "w1578843924"
+},
+{
+"chain": "europrom",
+"format": null,
+"name": "Europrom",
+"address": "",
+"city": "",
+"lat": 44.00179,
+"lon": 19.908413,
+"osm_id": "n5873889460"
+},
+{
+"chain": "europrom",
+"format": null,
+"name": "Еуропром",
+"address": "",
+"city": "",
+"lat": 44.274665,
+"lon": 19.889715,
+"osm_id": "n3088067270"
+},
+{
+"chain": "europrom",
+"format": null,
+"name": "Еуропром",
+"address": "",
+"city": "",
+"lat": 44.2768,
+"lon": 19.884119,
+"osm_id": "n3088067272"
+},
+{
+"chain": "europrom",
+"format": null,
+"name": "Еуропром",
+"address": "",
+"city": "",
+"lat": 44.271515,
+"lon": 19.896439,
+"osm_id": "n4552752871"
+},
+{
+"chain": "europrom",
+"format": null,
+"name": "Еуропром",
+"address": "Село Поћута bb",
+"city": "",
+"lat": 44.208962,
+"lon": 19.728613,
+"osm_id": "n8962027126"
+},
+{
+"chain": "europrom",
+"format": null,
+"name": "Еуропром",
+"address": "",
+"city": "",
+"lat": 44.30176,
+"lon": 20.032024,
+"osm_id": "n9869594717"
+},
+{
+"chain": "europrom",
+"format": null,
+"name": "Еуропром",
+"address": "",
+"city": "",
+"lat": 44.207258,
+"lon": 19.90497,
+"osm_id": "n12545777432"
+},
+{
+"chain": "europrom",
+"format": null,
+"name": "Еуропром",
+"address": "Ужичка 95",
+"city": "",
+"lat": 44.249723,
+"lon": 19.901181,
+"osm_id": "n14038517842"
+},
+{
+"chain": "europrom",
+"format": null,
+"name": "Еуропром",
+"address": "Карађорђева 19",
+"city": "",
+"lat": 44.27077,
+"lon": 19.880343,
+"osm_id": "w348156950"
+},
+{
+"chain": "europrom",
+"format": null,
+"name": "Еуропром",
+"address": "",
+"city": "",
+"lat": 44.263047,
+"lon": 19.893328,
+"osm_id": "w456447452"
+},
+{
+"chain": "europrom",
+"format": null,
+"name": "Еуропром",
+"address": "Ратарска 1",
+"city": "",
+"lat": 44.535318,
+"lon": 19.251978,
+"osm_id": "w839134682"
+},
+{
+"chain": "europrom",
+"format": null,
+"name": "Еуропром",
+"address": "Ваљевска 191",
+"city": "",
+"lat": 44.272776,
+"lon": 20.020773,
+"osm_id": "w1059059053"
+},
+{
+"chain": "europrom",
+"format": null,
+"name": "Europrom Osečina",
+"address": "Пере Јовановића Комирићанца 25",
+"city": "Osečina",
+"lat": 44.372891,
+"lon": 19.593076,
+"osm_id": "w926583396"
 },
 {
 "chain": "gigatron",
@@ -9140,6 +15260,96 @@
 "osm_id": "w1392981414"
 },
 {
+"chain": "leon-conditors",
+"format": null,
+"name": "Леон ДТЛ",
+"address": "Драгише Цветковића 93",
+"city": "Ниш",
+"lat": 43.318742,
+"lon": 21.918783,
+"osm_id": "n4946187722"
+},
+{
+"chain": "leon-conditors",
+"format": null,
+"name": "Леон ДТЛ",
+"address": "Византијски булевар",
+"city": "Ниш",
+"lat": 43.323472,
+"lon": 21.92774,
+"osm_id": "n11341673596"
+},
+{
+"chain": "leon-conditors",
+"format": null,
+"name": "Леон ДТЛ",
+"address": "Димитрија Туцовића 63",
+"city": "Ниш",
+"lat": 43.315026,
+"lon": 21.866175,
+"osm_id": "n11987109618"
+},
+{
+"chain": "leon-conditors",
+"format": null,
+"name": "Леон ДТЛ",
+"address": "Чарнојевића 10Б",
+"city": "Ниш",
+"lat": 43.311652,
+"lon": 21.888036,
+"osm_id": "n11987109620"
+},
+{
+"chain": "leon-conditors",
+"format": null,
+"name": "Леон ДТЛ",
+"address": "29. новембра 4a",
+"city": "Ниш",
+"lat": 43.308091,
+"lon": 21.965577,
+"osm_id": "n11987109622"
+},
+{
+"chain": "leon-conditors",
+"format": null,
+"name": "Леон ДТЛ",
+"address": "Његошева 21",
+"city": "Ниш",
+"lat": 43.310189,
+"lon": 21.893169,
+"osm_id": "w406950707"
+},
+{
+"chain": "leon-conditors",
+"format": null,
+"name": "Леон ДТЛ",
+"address": "Булевар Светог цара Константина 130",
+"city": "Ниш",
+"lat": 43.302317,
+"lon": 21.982425,
+"osm_id": "w760778679"
+},
+{
+"chain": "leon-conditors",
+"format": null,
+"name": "Леон ДТЛ",
+"address": "Топлички партизански одред 22",
+"city": "Ниш",
+"lat": 43.317333,
+"lon": 21.824217,
+"osm_id": "w1187505301"
+},
+{
+"chain": "leon-conditors",
+"format": null,
+"name": "Леон ДТЛ",
+"address": "Босанска 2",
+"city": "Прокупље",
+"lat": 43.238912,
+"lon": 21.599771,
+"osm_id": "n12729591770"
+},
+{
 "chain": "lidl",
 "format": null,
 "name": "Lidl",
@@ -12008,6 +18218,16 @@
 "lat": 43.32081,
 "lon": 21.917161,
 "osm_id": "n13650654701"
+},
+{
+"chain": "matijevic",
+"format": null,
+"name": "Matijević",
+"address": "Булевар деспота Стефана 128",
+"city": "",
+"lat": 44.81727,
+"lon": 20.485315,
+"osm_id": "n14531509701"
 },
 {
 "chain": "matijevic",
@@ -16503,7 +22723,7 @@
 "chain": "maxi",
 "format": "Mega Maxi",
 "name": "Mega Maxi",
-"address": "",
+"address": "Милоша Обреновића 6",
 "city": "",
 "lat": 43.847709,
 "lon": 19.862892,
@@ -17308,6 +23528,236 @@
 "lat": 44.753724,
 "lon": 19.663901,
 "osm_id": "w1093441949"
+},
+{
+"chain": "medius-nova-pazova",
+"format": null,
+"name": "Medius",
+"address": "",
+"city": "",
+"lat": 44.950663,
+"lon": 20.287746,
+"osm_id": "n5006764240"
+},
+{
+"chain": "medius-nova-pazova",
+"format": null,
+"name": "Medius",
+"address": "",
+"city": "",
+"lat": 44.934443,
+"lon": 20.221531,
+"osm_id": "n9022994059"
+},
+{
+"chain": "medius-nova-pazova",
+"format": null,
+"name": "Medius",
+"address": "",
+"city": "",
+"lat": 45.038987,
+"lon": 20.082798,
+"osm_id": "n11186815065"
+},
+{
+"chain": "medius-nova-pazova",
+"format": null,
+"name": "Medius",
+"address": "",
+"city": "",
+"lat": 44.993398,
+"lon": 19.969377,
+"osm_id": "n12549791417"
+},
+{
+"chain": "medius-nova-pazova",
+"format": null,
+"name": "Medius",
+"address": "",
+"city": "",
+"lat": 45.081193,
+"lon": 20.176604,
+"osm_id": "n13045866526"
+},
+{
+"chain": "medius-nova-pazova",
+"format": null,
+"name": "Medius",
+"address": "Kneza Miloša 16",
+"city": "",
+"lat": 45.129382,
+"lon": 20.069534,
+"osm_id": "n13806638834"
+},
+{
+"chain": "medius-nova-pazova",
+"format": null,
+"name": "Medius",
+"address": "",
+"city": "",
+"lat": 44.90989,
+"lon": 20.28738,
+"osm_id": "n13982658678"
+},
+{
+"chain": "medius-nova-pazova",
+"format": null,
+"name": "Medius",
+"address": "Кратка 6",
+"city": "",
+"lat": 44.969352,
+"lon": 20.278762,
+"osm_id": "w513324864"
+},
+{
+"chain": "medius-nova-pazova",
+"format": null,
+"name": "Medius Market",
+"address": "",
+"city": "",
+"lat": 44.944478,
+"lon": 20.219479,
+"osm_id": "n7071889201"
+},
+{
+"chain": "medius-nova-pazova",
+"format": null,
+"name": "Medius supermarket",
+"address": "",
+"city": "",
+"lat": 45.053979,
+"lon": 20.077794,
+"osm_id": "n11198151355"
+},
+{
+"chain": "medius-nova-pazova",
+"format": null,
+"name": "Медиус супермаркет",
+"address": "",
+"city": "",
+"lat": 44.986979,
+"lon": 20.161255,
+"osm_id": "n6838686846"
+},
+{
+"chain": "medius-nova-pazova",
+"format": null,
+"name": "Медиус супермаркет",
+"address": "",
+"city": "",
+"lat": 44.983771,
+"lon": 20.064164,
+"osm_id": "n6838686854"
+},
+{
+"chain": "medius-nova-pazova",
+"format": null,
+"name": "Медиус супермаркет",
+"address": "",
+"city": "",
+"lat": 44.991095,
+"lon": 20.141298,
+"osm_id": "n6838686872"
+},
+{
+"chain": "medius-nova-pazova",
+"format": null,
+"name": "Медиус супермаркет",
+"address": "",
+"city": "",
+"lat": 44.97988,
+"lon": 20.150376,
+"osm_id": "n6925690265"
+},
+{
+"chain": "medius-nova-pazova",
+"format": null,
+"name": "Медиус супермаркет",
+"address": "",
+"city": "",
+"lat": 44.989397,
+"lon": 20.175562,
+"osm_id": "w730011867"
+},
+{
+"chain": "medius-nova-pazova",
+"format": null,
+"name": "Медиус супермаркет",
+"address": "Здравка Јекића 47a",
+"city": "",
+"lat": 44.983269,
+"lon": 20.273633,
+"osm_id": "w799474730"
+},
+{
+"chain": "medius-nova-pazova",
+"format": null,
+"name": "Medius",
+"address": "Четврта индустријска 12",
+"city": "Nova Pazova",
+"lat": 44.950152,
+"lon": 20.205749,
+"osm_id": "n9006729946"
+},
+{
+"chain": "medius-nova-pazova",
+"format": null,
+"name": "Медиус супермаркет",
+"address": "Николе Момчиловића 37",
+"city": "Stara Pazova",
+"lat": 44.982714,
+"lon": 20.1713,
+"osm_id": "w730011870"
+},
+{
+"chain": "medius-nova-pazova",
+"format": null,
+"name": "Медиус супермаркет",
+"address": "Цара Душана 2a",
+"city": "Војка",
+"lat": 44.936134,
+"lon": 20.151922,
+"osm_id": "n6838686862"
+},
+{
+"chain": "medius-nova-pazova",
+"format": null,
+"name": "Медиус супермаркет",
+"address": "Карађорђева 17-19",
+"city": "Војка",
+"lat": 44.933514,
+"lon": 20.151846,
+"osm_id": "n6838686869"
+},
+{
+"chain": "medius-nova-pazova",
+"format": null,
+"name": "MEDIUS",
+"address": "",
+"city": "Стара Пазова",
+"lat": 44.983728,
+"lon": 20.143091,
+"osm_id": "n14131356553"
+},
+{
+"chain": "medius-nova-pazova",
+"format": null,
+"name": "Medius",
+"address": "Ћирила и Методија 27-29",
+"city": "Стара Пазова",
+"lat": 44.983517,
+"lon": 20.155345,
+"osm_id": "n11379434658"
+},
+{
+"chain": "medius-nova-pazova",
+"format": null,
+"name": "Medius",
+"address": "Грчка 30",
+"city": "Стари Бановци",
+"lat": 44.984699,
+"lon": 20.285564,
+"osm_id": "n866279887"
 },
 {
 "chain": "metro",
@@ -19410,6 +25860,246 @@
 "osm_id": "n11149742096"
 },
 {
+"chain": "podunavlje",
+"format": null,
+"name": "Podunavlje",
+"address": "",
+"city": "",
+"lat": 44.805508,
+"lon": 20.707344,
+"osm_id": "n3306434300"
+},
+{
+"chain": "podunavlje",
+"format": null,
+"name": "Podunavlje",
+"address": "",
+"city": "",
+"lat": 44.882328,
+"lon": 20.96733,
+"osm_id": "n3743083227"
+},
+{
+"chain": "podunavlje",
+"format": null,
+"name": "Podunavlje",
+"address": "",
+"city": "",
+"lat": 45.457573,
+"lon": 19.352213,
+"osm_id": "n5782845656"
+},
+{
+"chain": "podunavlje",
+"format": null,
+"name": "Podunavlje",
+"address": "",
+"city": "",
+"lat": 45.45556,
+"lon": 19.337318,
+"osm_id": "n8150917737"
+},
+{
+"chain": "podunavlje",
+"format": null,
+"name": "Podunavlje",
+"address": "",
+"city": "",
+"lat": 44.899718,
+"lon": 20.876046,
+"osm_id": "n8402538360"
+},
+{
+"chain": "podunavlje",
+"format": null,
+"name": "Podunavlje",
+"address": "",
+"city": "",
+"lat": 44.728109,
+"lon": 20.809221,
+"osm_id": "n9885570343"
+},
+{
+"chain": "podunavlje",
+"format": null,
+"name": "Podunavlje",
+"address": "",
+"city": "",
+"lat": 45.301249,
+"lon": 19.259714,
+"osm_id": "n12004434869"
+},
+{
+"chain": "podunavlje",
+"format": null,
+"name": "Podunavlje",
+"address": "",
+"city": "",
+"lat": 44.865114,
+"lon": 20.644387,
+"osm_id": "n12362040501"
+},
+{
+"chain": "podunavlje",
+"format": null,
+"name": "Podunavlje",
+"address": "",
+"city": "",
+"lat": 44.817015,
+"lon": 20.875407,
+"osm_id": "n13922519366"
+},
+{
+"chain": "podunavlje",
+"format": null,
+"name": "Podunavlje",
+"address": "",
+"city": "",
+"lat": 45.238504,
+"lon": 19.622862,
+"osm_id": "n13922850269"
+},
+{
+"chain": "podunavlje",
+"format": null,
+"name": "Podunavlje",
+"address": "",
+"city": "",
+"lat": 44.988398,
+"lon": 20.522678,
+"osm_id": "n13929090724"
+},
+{
+"chain": "podunavlje",
+"format": null,
+"name": "Podunavlje",
+"address": "",
+"city": "",
+"lat": 44.946457,
+"lon": 20.593937,
+"osm_id": "n13930624898"
+},
+{
+"chain": "podunavlje",
+"format": null,
+"name": "Podunavlje",
+"address": "",
+"city": "",
+"lat": 44.951322,
+"lon": 20.600496,
+"osm_id": "n13930634271"
+},
+{
+"chain": "podunavlje",
+"format": null,
+"name": "Podunavlje",
+"address": "Партизанска 7",
+"city": "",
+"lat": 45.240924,
+"lon": 19.627567,
+"osm_id": "w795709728"
+},
+{
+"chain": "podunavlje",
+"format": null,
+"name": "Podunavlje Anita",
+"address": "",
+"city": "",
+"lat": 45.409272,
+"lon": 19.297327,
+"osm_id": "n3010091031"
+},
+{
+"chain": "podunavlje",
+"format": null,
+"name": "Војвођанка",
+"address": "",
+"city": "",
+"lat": 45.354651,
+"lon": 19.323103,
+"osm_id": "n5783064453"
+},
+{
+"chain": "podunavlje",
+"format": null,
+"name": "Парожанка",
+"address": "",
+"city": "",
+"lat": 45.415719,
+"lon": 19.402598,
+"osm_id": "n5782846159"
+},
+{
+"chain": "podunavlje",
+"format": null,
+"name": "Подунавље",
+"address": "",
+"city": "",
+"lat": 45.238917,
+"lon": 19.693215,
+"osm_id": "n2585764333"
+},
+{
+"chain": "podunavlje",
+"format": null,
+"name": "Подунавље",
+"address": "",
+"city": "",
+"lat": 44.874012,
+"lon": 20.636987,
+"osm_id": "n3358987394"
+},
+{
+"chain": "podunavlje",
+"format": null,
+"name": "Подунавље",
+"address": "Краља Петра првог 81",
+"city": "",
+"lat": 45.394324,
+"lon": 19.460752,
+"osm_id": "n5782846457"
+},
+{
+"chain": "podunavlje",
+"format": null,
+"name": "Подунавље",
+"address": "",
+"city": "",
+"lat": 45.274819,
+"lon": 19.531356,
+"osm_id": "n10148209307"
+},
+{
+"chain": "podunavlje",
+"format": null,
+"name": "Подунавље",
+"address": "Словачка 29",
+"city": "",
+"lat": 45.274816,
+"lon": 19.531358,
+"osm_id": "w1109117668"
+},
+{
+"chain": "podunavlje",
+"format": null,
+"name": "Подунавље",
+"address": "Маршала Тита 95",
+"city": "Pivice",
+"lat": 45.468373,
+"lon": 19.457674,
+"osm_id": "w671926548"
+},
+{
+"chain": "podunavlje",
+"format": null,
+"name": "Подунавље",
+"address": "Вељка Влаховића 11v",
+"city": "Панчево",
+"lat": 44.863308,
+"lon": 20.668814,
+"osm_id": "w765427003"
+},
+{
 "chain": "proleter",
 "format": null,
 "name": "Proleter prodavnica br. 18- Ljig",
@@ -19900,6 +26590,26 @@
 "osm_id": null
 },
 {
+"chain": "qvattro-company",
+"format": null,
+"name": "Prodavnica Sunce",
+"address": "",
+"city": "",
+"lat": 44.785924,
+"lon": 20.48083,
+"osm_id": "n473882316"
+},
+{
+"chain": "qvattro-company",
+"format": null,
+"name": "Prodavnica Sunce",
+"address": "",
+"city": "",
+"lat": 44.818283,
+"lon": 20.37509,
+"osm_id": "n7114419642"
+},
+{
 "chain": "ric",
 "format": null,
 "name": "Рич",
@@ -19938,6 +26648,516 @@
 "lat": 43.223006,
 "lon": 21.719364,
 "osm_id": "n12881571375"
+},
+{
+"chain": "ros-produkt-servis",
+"format": null,
+"name": "MERE",
+"address": "",
+"city": "",
+"lat": 44.705942,
+"lon": 20.44759,
+"osm_id": "n13763298125"
+},
+{
+"chain": "ros-produkt-servis",
+"format": null,
+"name": "MERE Market",
+"address": "",
+"city": "",
+"lat": 45.368022,
+"lon": 19.881431,
+"osm_id": "w1352051208"
+},
+{
+"chain": "ros-produkt-servis",
+"format": null,
+"name": "MERE Market",
+"address": "",
+"city": "",
+"lat": 44.801727,
+"lon": 20.25715,
+"osm_id": "w1595781523"
+},
+{
+"chain": "ros-produkt-servis",
+"format": null,
+"name": "Mere",
+"address": "",
+"city": "",
+"lat": 44.852081,
+"lon": 20.529268,
+"osm_id": "n13124183209"
+},
+{
+"chain": "ros-produkt-servis",
+"format": null,
+"name": "Mere",
+"address": "",
+"city": "",
+"lat": 43.847243,
+"lon": 19.853474,
+"osm_id": "n13668897369"
+},
+{
+"chain": "ros-produkt-servis",
+"format": null,
+"name": "Mere",
+"address": "",
+"city": "",
+"lat": 44.631024,
+"lon": 20.910129,
+"osm_id": "n13987625230"
+},
+{
+"chain": "ros-produkt-servis",
+"format": null,
+"name": "Mere",
+"address": "Батајнички друм 9. део 7b",
+"city": "",
+"lat": 44.871444,
+"lon": 20.346473,
+"osm_id": "n13988127031"
+},
+{
+"chain": "ros-produkt-servis",
+"format": null,
+"name": "Mere",
+"address": "",
+"city": "",
+"lat": 45.274562,
+"lon": 19.814256,
+"osm_id": "n14027369467"
+},
+{
+"chain": "ros-produkt-servis",
+"format": null,
+"name": "Mere",
+"address": "",
+"city": "",
+"lat": 45.268659,
+"lon": 19.848951,
+"osm_id": "w1340477075"
+},
+{
+"chain": "ros-produkt-servis",
+"format": null,
+"name": "МЕРЕ Железник",
+"address": "Савска 28",
+"city": "",
+"lat": 44.734955,
+"lon": 20.369734,
+"osm_id": "n11819380205"
+},
+{
+"chain": "ros-produkt-servis",
+"format": null,
+"name": "МЕРЕ Земун",
+"address": "",
+"city": "",
+"lat": 44.835797,
+"lon": 20.387266,
+"osm_id": "n11489171787"
+},
+{
+"chain": "ros-produkt-servis",
+"format": null,
+"name": "Мере",
+"address": "Новосадска 196",
+"city": "",
+"lat": 45.600042,
+"lon": 20.0296,
+"osm_id": "w1293024793"
+},
+{
+"chain": "ros-produkt-servis",
+"format": null,
+"name": "Мере Јагодина",
+"address": "Краљевића Марка 6",
+"city": "",
+"lat": 43.981927,
+"lon": 21.275707,
+"osm_id": "w1134342268"
+},
+{
+"chain": "ros-produkt-servis",
+"format": null,
+"name": "Мере Алтина",
+"address": "Сервантесова 19a",
+"city": "",
+"lat": 44.849111,
+"lon": 20.361092,
+"osm_id": "w478486802"
+},
+{
+"chain": "ros-produkt-servis",
+"format": null,
+"name": "Мере Батајница",
+"address": "Пуковника Миленка Павловића 138v",
+"city": "",
+"lat": 44.913417,
+"lon": 20.262479,
+"osm_id": "w937443088"
+},
+{
+"chain": "ros-produkt-servis",
+"format": null,
+"name": "Мере Борча",
+"address": "",
+"city": "",
+"lat": 44.884085,
+"lon": 20.502434,
+"osm_id": "w1193520177"
+},
+{
+"chain": "ros-produkt-servis",
+"format": null,
+"name": "Мере Врање",
+"address": "",
+"city": "",
+"lat": 42.529023,
+"lon": 21.891765,
+"osm_id": "w1339003529"
+},
+{
+"chain": "ros-produkt-servis",
+"format": null,
+"name": "Мере Вршац",
+"address": "",
+"city": "",
+"lat": 45.10712,
+"lon": 21.281653,
+"osm_id": "w1272520788"
+},
+{
+"chain": "ros-produkt-servis",
+"format": null,
+"name": "Мере Зрењанин",
+"address": "Др Ђорђа Радића 4",
+"city": "",
+"lat": 45.35509,
+"lon": 20.420604,
+"osm_id": "w576595155"
+},
+{
+"chain": "ros-produkt-servis",
+"format": null,
+"name": "Мере Краљево",
+"address": "Адранска 109",
+"city": "",
+"lat": 43.73919,
+"lon": 20.665942,
+"osm_id": "w996249939"
+},
+{
+"chain": "ros-produkt-servis",
+"format": null,
+"name": "Мере Крушевац",
+"address": "Јасички пут 43",
+"city": "",
+"lat": 43.597183,
+"lon": 21.312506,
+"osm_id": "w1273494368"
+},
+{
+"chain": "ros-produkt-servis",
+"format": null,
+"name": "Мере Кула",
+"address": "",
+"city": "",
+"lat": 45.626562,
+"lon": 19.532312,
+"osm_id": "w1272552363"
+},
+{
+"chain": "ros-produkt-servis",
+"format": null,
+"name": "Мере Ледине",
+"address": "Берачка 38",
+"city": "",
+"lat": 44.806978,
+"lon": 20.33826,
+"osm_id": "w900932139"
+},
+{
+"chain": "ros-produkt-servis",
+"format": null,
+"name": "Мере Лозница",
+"address": "Бањски пут 2",
+"city": "",
+"lat": 44.529474,
+"lon": 19.198066,
+"osm_id": "w1208486643"
+},
+{
+"chain": "ros-produkt-servis",
+"format": null,
+"name": "Мере Ниш",
+"address": "",
+"city": "",
+"lat": 43.318605,
+"lon": 21.877836,
+"osm_id": "w1007123415"
+},
+{
+"chain": "ros-produkt-servis",
+"format": null,
+"name": "Мере Ниш 2",
+"address": "",
+"city": "",
+"lat": 43.330599,
+"lon": 21.89617,
+"osm_id": "n11816640284"
+},
+{
+"chain": "ros-produkt-servis",
+"format": null,
+"name": "Мере Обреновац",
+"address": "",
+"city": "",
+"lat": 44.659981,
+"lon": 20.160016,
+"osm_id": "w1272516697"
+},
+{
+"chain": "ros-produkt-servis",
+"format": null,
+"name": "Мере Панчево",
+"address": "Новосељански пут 37",
+"city": "",
+"lat": 44.885058,
+"lon": 20.661451,
+"osm_id": "w764142497"
+},
+{
+"chain": "ros-produkt-servis",
+"format": null,
+"name": "Мере Панчево 2",
+"address": "Утве Златокриле 7",
+"city": "",
+"lat": 44.855404,
+"lon": 20.658725,
+"osm_id": "w759000854"
+},
+{
+"chain": "ros-produkt-servis",
+"format": null,
+"name": "Мере Прокупље",
+"address": "Авалска 17",
+"city": "",
+"lat": 43.243931,
+"lon": 21.61209,
+"osm_id": "w1117236538"
+},
+{
+"chain": "ros-produkt-servis",
+"format": null,
+"name": "Мере Рума",
+"address": "Индустријска 84",
+"city": "",
+"lat": 44.995567,
+"lon": 19.801202,
+"osm_id": "w1272523907"
+},
+{
+"chain": "ros-produkt-servis",
+"format": null,
+"name": "Мере Стара Пазова",
+"address": "Карађорђева 150",
+"city": "",
+"lat": 44.97103,
+"lon": 20.173927,
+"osm_id": "w1114713732"
+},
+{
+"chain": "ros-produkt-servis",
+"format": null,
+"name": "Mere",
+"address": "Трг Владике Николаја Велимировића 10",
+"city": "srbobran",
+"lat": 45.541976,
+"lon": 19.79094,
+"osm_id": "w1524359580"
+},
+{
+"chain": "ros-produkt-servis",
+"format": null,
+"name": "Мере Аранђеловац",
+"address": "",
+"city": "Аранђеловац",
+"lat": 44.30164,
+"lon": 20.588779,
+"osm_id": "w1272519921"
+},
+{
+"chain": "ros-produkt-servis",
+"format": null,
+"name": "Мере Вождовац",
+"address": "Војводе Степе 414g",
+"city": "Београд",
+"lat": 44.754007,
+"lon": 20.489584,
+"osm_id": "w611668274"
+},
+{
+"chain": "ros-produkt-servis",
+"format": null,
+"name": "Мере Шабац",
+"address": "Карађорђева 1",
+"city": "Мајур",
+"lat": 44.766917,
+"lon": 19.66307,
+"osm_id": "w1091711937"
+},
+{
+"chain": "ros-produkt-servis",
+"format": null,
+"name": "Мере Ниш 3",
+"address": "Игманска 2a",
+"city": "Ниш",
+"lat": 43.30971,
+"lon": 21.912195,
+"osm_id": "w473547069"
+},
+{
+"chain": "senta",
+"format": null,
+"name": "SP Market",
+"address": "",
+"city": "",
+"lat": 45.607472,
+"lon": 20.035401,
+"osm_id": "n3487194283"
+},
+{
+"chain": "senta",
+"format": null,
+"name": "SP Market",
+"address": "",
+"city": "",
+"lat": 45.612797,
+"lon": 20.039386,
+"osm_id": "n3487194285"
+},
+{
+"chain": "senta",
+"format": null,
+"name": "SP Market",
+"address": "Хуњади Јаноша 20a",
+"city": "",
+"lat": 45.62779,
+"lon": 20.027347,
+"osm_id": "n11349351605"
+},
+{
+"chain": "senta",
+"format": null,
+"name": "SP Market",
+"address": "Петровоселски пут 14",
+"city": "",
+"lat": 45.623509,
+"lon": 20.036537,
+"osm_id": "n14410885201"
+},
+{
+"chain": "senta",
+"format": null,
+"name": "SP market",
+"address": "",
+"city": "",
+"lat": 45.618601,
+"lon": 20.047341,
+"osm_id": "n3519865196"
+},
+{
+"chain": "senta",
+"format": null,
+"name": "SP Market",
+"address": "Маршала Тита 56",
+"city": "Čantavir",
+"lat": 45.923109,
+"lon": 19.763392,
+"osm_id": "w463948500"
+},
+{
+"chain": "soulfood-beograd",
+"format": null,
+"name": "SoulFood",
+"address": "",
+"city": "",
+"lat": 44.817143,
+"lon": 20.54144,
+"osm_id": "n3737457549"
+},
+{
+"chain": "soulfood-beograd",
+"format": null,
+"name": "Soulfood",
+"address": "",
+"city": "",
+"lat": 44.880899,
+"lon": 20.648213,
+"osm_id": "n7110489493"
+},
+{
+"chain": "soulfood-beograd",
+"format": null,
+"name": "soulfood",
+"address": "",
+"city": "",
+"lat": 44.819571,
+"lon": 20.421041,
+"osm_id": "n4895745076"
+},
+{
+"chain": "soulfood-beograd",
+"format": null,
+"name": "SoulFood",
+"address": "Николе Мараковића 20",
+"city": "Београд",
+"lat": 44.745649,
+"lon": 20.460639,
+"osm_id": "w391970403"
+},
+{
+"chain": "soulfood-beograd",
+"format": null,
+"name": "Soulfood M-58",
+"address": "Николаја Хартвига 32",
+"city": "Београд",
+"lat": 44.79596,
+"lon": 20.4774,
+"osm_id": "n6788244886"
+},
+{
+"chain": "soulfood-beograd",
+"format": null,
+"name": "Super Mini",
+"address": "Светог Саве 26",
+"city": "Београд",
+"lat": 44.800069,
+"lon": 20.467813,
+"osm_id": "n6772465991"
+},
+{
+"chain": "soulfood-beograd",
+"format": null,
+"name": "Super Mini",
+"address": "Мачванска 15",
+"city": "Београд",
+"lat": 44.797556,
+"lon": 20.472798,
+"osm_id": "n13003612534"
+},
+{
+"chain": "soulfood-beograd",
+"format": null,
+"name": "Super Mini",
+"address": "Ивана Ђаје 11",
+"city": "Београд",
+"lat": 44.798993,
+"lon": 20.474401,
+"osm_id": "n13021436685"
 },
 {
 "chain": "sumadija",
@@ -23020,6 +30240,16 @@
 "osm_id": "w468559881"
 },
 {
+"chain": "vp-dima",
+"format": null,
+"name": "VP Dima",
+"address": "Краља Петра првог 18",
+"city": "Доња Шаторња",
+"lat": 44.194984,
+"lon": 20.606771,
+"osm_id": "n13138060693"
+},
+{
 "chain": "vum",
 "format": null,
 "name": "Вум продавница „Лав”",
@@ -23038,6 +30268,256 @@
 "lat": 44.767383,
 "lon": 19.658114,
 "osm_id": "w1109780678"
+},
+{
+"chain": "yuhor",
+"format": null,
+"name": "Yuhor",
+"address": "",
+"city": "",
+"lat": 44.069007,
+"lon": 22.09871,
+"osm_id": "n7644453913"
+},
+{
+"chain": "yuhor",
+"format": null,
+"name": "Yuhor",
+"address": "",
+"city": "",
+"lat": 43.540544,
+"lon": 21.710181,
+"osm_id": "n8923632087"
+},
+{
+"chain": "yuhor",
+"format": null,
+"name": "Yuhor",
+"address": "",
+"city": "",
+"lat": 46.098707,
+"lon": 19.66413,
+"osm_id": "n9368681372"
+},
+{
+"chain": "yuhor",
+"format": null,
+"name": "Yuhor",
+"address": "",
+"city": "",
+"lat": 45.381694,
+"lon": 20.37073,
+"osm_id": "n10584262889"
+},
+{
+"chain": "yuhor",
+"format": null,
+"name": "Yuhor",
+"address": "",
+"city": "",
+"lat": 44.333398,
+"lon": 21.077037,
+"osm_id": "n11069746705"
+},
+{
+"chain": "yuhor",
+"format": null,
+"name": "Yuhor",
+"address": "",
+"city": "",
+"lat": 43.619712,
+"lon": 21.000251,
+"osm_id": "n11435542097"
+},
+{
+"chain": "yuhor",
+"format": null,
+"name": "Yuhor",
+"address": "",
+"city": "",
+"lat": 43.57751,
+"lon": 21.335921,
+"osm_id": "n12556781176"
+},
+{
+"chain": "yuhor",
+"format": null,
+"name": "Yuhor",
+"address": "",
+"city": "",
+"lat": 43.578232,
+"lon": 21.336715,
+"osm_id": "n12556781177"
+},
+{
+"chain": "yuhor",
+"format": null,
+"name": "Yuhor",
+"address": "",
+"city": "",
+"lat": 44.808814,
+"lon": 20.522578,
+"osm_id": "n12556794879"
+},
+{
+"chain": "yuhor",
+"format": null,
+"name": "Yuhor",
+"address": "",
+"city": "",
+"lat": 42.996264,
+"lon": 21.953162,
+"osm_id": "n12556807499"
+},
+{
+"chain": "yuhor",
+"format": null,
+"name": "Yuhor",
+"address": "",
+"city": "",
+"lat": 43.571107,
+"lon": 21.329542,
+"osm_id": "n12556824177"
+},
+{
+"chain": "yuhor",
+"format": null,
+"name": "Yuhor",
+"address": "",
+"city": "",
+"lat": 44.815374,
+"lon": 20.373642,
+"osm_id": "n12556826627"
+},
+{
+"chain": "yuhor",
+"format": null,
+"name": "Yuhor",
+"address": "",
+"city": "",
+"lat": 42.54354,
+"lon": 21.898725,
+"osm_id": "n12556829659"
+},
+{
+"chain": "yuhor",
+"format": null,
+"name": "Yuhor",
+"address": "",
+"city": "",
+"lat": 45.830953,
+"lon": 20.463051,
+"osm_id": "n12556833756"
+},
+{
+"chain": "yuhor",
+"format": null,
+"name": "Yuhor",
+"address": "",
+"city": "",
+"lat": 44.764463,
+"lon": 20.493423,
+"osm_id": "n12556861689"
+},
+{
+"chain": "yuhor",
+"format": null,
+"name": "Yuhor",
+"address": "",
+"city": "",
+"lat": 44.788951,
+"lon": 20.532197,
+"osm_id": "n12556861690"
+},
+{
+"chain": "yuhor",
+"format": null,
+"name": "Yuhor",
+"address": "",
+"city": "",
+"lat": 44.740526,
+"lon": 20.421903,
+"osm_id": "n12556861691"
+},
+{
+"chain": "yuhor",
+"format": null,
+"name": "Yuhor",
+"address": "",
+"city": "",
+"lat": 44.759548,
+"lon": 20.414573,
+"osm_id": "n12556863256"
+},
+{
+"chain": "yuhor",
+"format": null,
+"name": "Yuhor",
+"address": "",
+"city": "",
+"lat": 44.882915,
+"lon": 20.454891,
+"osm_id": "n12556867220"
+},
+{
+"chain": "yuhor",
+"format": null,
+"name": "Yuhor",
+"address": "",
+"city": "",
+"lat": 43.854585,
+"lon": 19.845692,
+"osm_id": "w196930534"
+},
+{
+"chain": "yuhor",
+"format": null,
+"name": "Yuhor Dućan",
+"address": "Војводе Мишића 89",
+"city": "",
+"lat": 43.319807,
+"lon": 21.906196,
+"osm_id": "n13641122306"
+},
+{
+"chain": "yuhor",
+"format": null,
+"name": "Yuhor Dućan",
+"address": "Булевар краља Александра",
+"city": "Topola",
+"lat": 44.254755,
+"lon": 20.67928,
+"osm_id": "n10656236881"
+},
+{
+"chain": "yuhor",
+"format": null,
+"name": "Yuhor",
+"address": "Војислава Илића 15",
+"city": "Београд",
+"lat": 44.795085,
+"lon": 20.4912,
+"osm_id": "n7872958778"
+},
+{
+"chain": "yuhor",
+"format": null,
+"name": "Yuhor",
+"address": "Устаничка 220a",
+"city": "Београд",
+"lat": 44.782059,
+"lon": 20.510948,
+"osm_id": "n8870345071"
+},
+{
+"chain": "yuhor",
+"format": null,
+"name": "Yuhor",
+"address": "Др Миленка Хаџића 1",
+"city": "Ниш",
+"lat": 43.312419,
+"lon": 21.928047,
+"osm_id": "n13136508700"
 },
 {
 "chain": "zam",

@@ -27,7 +27,8 @@ SHOPS = ("supermarket|convenience|electronics|computer|mobile_phone|chemist|doit
 
 QUERY = f"""[out:json][timeout:300];
 area["ISO3166-1"="RS"][admin_level=2]->.rs;
-nwr["shop"~"^({SHOPS})$"](area.rs);
+(nwr["shop"~"^({SHOPS})$"](area.rs);
+nwr["amenity"="pharmacy"]["name"~"benu",i](area.rs););
 out center tags;"""
 
 # format se prepoznaje po nazivu radnje; redosled: specifičnije pre opštijeg
