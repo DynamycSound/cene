@@ -56,6 +56,12 @@ jobs:
         continue-on-error: true
         run: python -m cene.stores_osm -o data/stores.json
 
+      - name: Radnje sa zvaničnih spiskova lanaca
+        if: steps.weekly.outputs.refresh == 'true'
+        # OSM ne zna sve radnje (Proleter u Čačku); ako sajt lanca ne radi, ostaju radnje iz OSM-a
+        continue-on-error: true
+        run: python -m cene.stores_official -s data/stores.json
+
       - name: Slike sa maxi.rs
         if: steps.weekly.outputs.refresh == 'true'
         # kad maxi.rs promeni API, ostaju prošlonedeljne slike (vidi se u logu)

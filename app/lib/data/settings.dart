@@ -87,9 +87,16 @@ class AppSettings extends ChangeNotifier {
     notifyListeners();
   }
 
+  bool get customDbUrl => dbUrl != defaultDbUrl;
+
+  /// prazno = podrazumevana adresa; ona se ne pamti, pa važi i kad se u novoj verziji aplikacije promeni
   Future<void> setDbUrl(String v) async {
     dbUrl = v.trim().isEmpty ? defaultDbUrl : v.trim();
-    await _p.setString('db_url', dbUrl);
+    if (customDbUrl) {
+      await _p.setString('db_url', dbUrl);
+    } else {
+      await _p.remove('db_url');
+    }
     notifyListeners();
   }
 }

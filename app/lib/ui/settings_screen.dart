@@ -14,7 +14,6 @@ class SettingsScreen extends StatefulWidget {
 class _SettingsScreenState extends State<SettingsScreen> {
   final _key = TextEditingController();
   final _model = TextEditingController();
-  final _dbUrl = TextEditingController();
   bool _showKey = false;
   List<FreeModel>? _models;
   String? _modelsError;
@@ -25,14 +24,12 @@ class _SettingsScreenState extends State<SettingsScreen> {
     super.initState();
     _key.text = app.settings.apiKey ?? '';
     _model.text = app.settings.modelId;
-    _dbUrl.text = app.settings.dbUrl;
   }
 
   @override
   void dispose() {
     _key.dispose();
     _model.dispose();
-    _dbUrl.dispose();
     super.dispose();
   }
 
@@ -182,6 +179,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
 
   Widget _dbSection(BuildContext context) {
     final st = app.store;
+    final s = app.settings;
     final db = st.db;
     final t = Theme.of(context);
     final built = DateTime.tryParse(db?.builtAt ?? '')?.toLocal();
@@ -216,18 +214,21 @@ class _SettingsScreenState extends State<SettingsScreen> {
           padding: const EdgeInsets.all(16),
           child: Text(st.error!, style: TextStyle(color: t.colorScheme.error)),
         ),
-      ExpansionTile(
-        title: const Text('Napredno'),
-        children: [
-          Padding(
-            padding: const EdgeInsets.all(16),
-            child: TextField(
-              controller: _dbUrl,
-              decoration: const InputDecoration(labelText: 'Adresa baze (cene.sqlite.gz)', border: OutlineInputBorder()),
-              onSubmitted: app.settings.setDbUrl,
-            ),
-          ),
-        ],
+      // druga adresa baze (npr. za testiranje) se vidi odmah i vraća jednim dugmetom
+      ListTile(
+        leading: Icon(Icons.link, color: s.customDbUrl ? t.colorScheme.error : null),
+        title: Text(s.customDbUrl ? 'Koristi se druga adresa baze' : 'Adresa baze: podrazumevana (GitHub)'),
+        subtitle: s.customDbUrl ? Text(s.dbUrl) : null,
+        trailing: s.customDbUrl
+            ? FilledButton.tonal(
+                onPressed: () async {
+                  await s.setDbUrl('');
+                  if (await st.download(s.dbUrl)) _snack('Vraćena podrazumevana adresa, cene su osvežene.');
+                },
+                child: const Text('Vrati'),
+              )
+            : null,
+        onTap: () => editDbUrl(context),
       ),
     ]);
   }

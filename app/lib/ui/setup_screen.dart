@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../app_state.dart';
+import 'widgets.dart';
 
 /// Prvo pokretanje: preuzimanje baze cena.
 class SetupScreen extends StatelessWidget {
@@ -48,7 +49,7 @@ class SetupScreen extends StatelessWidget {
                 ],
                 if (s.progress == null) ...[
                   const SizedBox(height: 8),
-                  TextButton(onPressed: () => _editUrl(context), child: const Text('Druga adresa baze…')),
+                  TextButton(onPressed: () => editDbUrl(context), child: const Text('Druga adresa baze…')),
                 ],
               ],
             ),
@@ -57,40 +58,4 @@ class SetupScreen extends StatelessWidget {
       ),
     );
   }
-
-  Future<void> _editUrl(BuildContext context) async {
-    final v = await showDialog<String>(context: context, builder: (_) => const _UrlDialog());
-    if (v != null) await app.settings.setDbUrl(v);
-  }
-}
-
-/// Dijalog drži svoj kontroler, pa ga uništava tek kad se dijalog zaista ukloni (posle animacije).
-class _UrlDialog extends StatefulWidget {
-  const _UrlDialog();
-  @override
-  State<_UrlDialog> createState() => _UrlDialogState();
-}
-
-class _UrlDialogState extends State<_UrlDialog> {
-  late final _c = TextEditingController(text: app.settings.dbUrl);
-
-  @override
-  void dispose() {
-    _c.dispose();
-    super.dispose();
-  }
-
-  @override
-  Widget build(BuildContext context) => AlertDialog(
-        title: const Text('Adresa baze'),
-        content: TextField(
-          controller: _c,
-          keyboardType: TextInputType.url,
-          decoration: const InputDecoration(helperText: 'Prazno = podrazumevana (GitHub Release)'),
-        ),
-        actions: [
-          TextButton(onPressed: () => Navigator.pop(context), child: const Text('Otkaži')),
-          FilledButton(onPressed: () => Navigator.pop(context, _c.text), child: const Text('Sačuvaj')),
-        ],
-      );
 }

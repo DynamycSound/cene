@@ -145,3 +145,23 @@ def test_clean_names():
     choco = ["MILKA NOISSET 80G27#", "ČOKOLADA MLEČNA NOISETTE MILKA 80G", "Cokolada noisette Milka 80g",
              "ČOKOLADA MILKA NOISETTE 80G", "Milka noisette cokolada 80g"]
     assert clean_name(choco, "Milka") == "Čokolada noisette 80 g"
+
+
+def test_proleter_official_stores():
+    from cene.stores_official import merge, parse_proleter
+    # isečak stranice mojproleter.rs/prodajna-mesta (Elementor harmonika)
+    page = """<a class="elementor-accordion-title" href="">Prodavnica br. 97 - Čačak</a></div>
+<div class="elementor-tab-content"><p><b>Cenovnik koji se primenjuje</b>: Metalac Proleter a.d.<br /><br />Adresa: Bulevar Tanaska Rajića 28/a, Ljubić</p>
+<iframe loading="lazy" class="maps" src="about:blank" data-lazy-src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2874.75!2d20.366934551316415!3d43.90227644420359!2m3!1f0"></iframe>
+<a class="elementor-accordion-title" href="">Prodavnica br. 5 - Gornji Milanovac</a></div>
+<div><p>Adresa: Nikole Lunjevice br. 3</p><p>bez mape</p>
+<a class="elementor-accordion-title" href="">Prodavnica br. 7 - Gornji Milanovac</a></div>
+<div><p>Adresa: Kneza Aleksandra br. 80</p><iframe src="https://www.google.com/maps/embed?pb=!1m18!2d20.46194557738024!3d44.028053628104104!2m3"></iframe>"""
+    s = parse_proleter(page)
+    assert [x["name"] for x in s] == ["Proleter prodavnica br. 97", "Proleter prodavnica br. 7"]
+    assert s[0] == {"chain": "proleter", "format": None, "name": "Proleter prodavnica br. 97",
+                    "address": "Bulevar Tanaska Rajića 28/a, Ljubić", "city": "Čačak",
+                    "lat": 43.902276, "lon": 20.366935, "osm_id": None}
+    osm = [{"chain": "proleter", "city": "", "name": "LM"}, {"chain": "maxi", "city": "", "name": "Maxi"}]
+    assert [x["name"] for x in merge(osm, "proleter", s)] == ["Maxi", "Proleter prodavnica br. 7",
+                                                               "Proleter prodavnica br. 97"]

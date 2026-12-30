@@ -2,8 +2,10 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import '../app_state.dart';
 import '../data/images.dart';
 import '../data/models.dart';
+import '../data/settings.dart';
 import '../data/web_shops.dart';
 
 /// Slika proizvoda: iz baze/sajta, inače Open Food Facts po barkodu, inače ikonica.
@@ -243,5 +245,45 @@ class EmptyHint extends StatelessWidget {
             if (action != null) ...[const SizedBox(height: 12), action!],
           ]),
         ),
+      );
+}
+
+/// Promena adrese baze cena; „Podrazumevana“ vraća GitHub Release adresu.
+Future<void> editDbUrl(BuildContext context) async {
+  final v = await showDialog<String>(context: context, builder: (_) => const _UrlDialog());
+  if (v != null) await app.settings.setDbUrl(v);
+}
+
+/// Dijalog drži svoj kontroler, pa ga uništava tek kad se dijalog zaista ukloni (posle animacije).
+class _UrlDialog extends StatefulWidget {
+  const _UrlDialog();
+  @override
+  State<_UrlDialog> createState() => _UrlDialogState();
+}
+
+class _UrlDialogState extends State<_UrlDialog> {
+  late final _c = TextEditingController(text: app.settings.dbUrl);
+
+  @override
+  void dispose() {
+    _c.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => AlertDialog(
+        title: const Text('Adresa baze'),
+        content: TextField(
+          controller: _c,
+          keyboardType: TextInputType.url,
+          maxLines: 3,
+          minLines: 1,
+          decoration: const InputDecoration(helperText: 'Prazno = podrazumevana (GitHub)'),
+        ),
+        actions: [
+          TextButton(onPressed: () => Navigator.pop(context, defaultDbUrl), child: const Text('Podrazumevana')),
+          TextButton(onPressed: () => Navigator.pop(context), child: const Text('Otkaži')),
+          FilledButton(onPressed: () => Navigator.pop(context, _c.text), child: const Text('Sačuvaj')),
+        ],
       );
 }
