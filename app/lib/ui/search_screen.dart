@@ -3,14 +3,22 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 
 import '../app_state.dart';
+import '../data/categories.dart';
 import '../data/models.dart';
 import '../data/web_shops.dart';
 import '../main.dart';
 import 'agent_screen.dart';
+import 'category_screen.dart';
 import 'product_screen.dart';
+import 'settings_screen.dart';
+import 'theme.dart';
 import 'web_product_screen.dart';
 import 'widgets.dart';
 
+Future<void> openProduct(BuildContext context, int id) =>
+    Navigator.push(context, MaterialPageRoute(builder: (_) => ProductScreen(productId: id)));
+
+/// Početni ekran: pretraga, kategorije i sniženja. Dok u polju ima teksta, ispod su rezultati.
 class SearchScreen extends StatefulWidget {
   const SearchScreen({super.key});
   @override
@@ -18,77 +26,76 @@ class SearchScreen extends StatefulWidget {
 }
 
 class _SearchScreenState extends State<SearchScreen> {
-  bool _aiMode = true;
-
-  @override
-  Widget build(BuildContext context) {
-    return ListenableBuilder(
-      listenable: app.settings,
-      builder: (context, _) {
-        final ai = app.settings.aiReady && _aiMode;
-        return Scaffold(
-          appBar: AppBar(
-            title: const Text('Cene'),
-            actions: [
-              if (app.settings.aiReady)
-                Padding(
-                  padding: const EdgeInsets.only(right: 8),
-                  child: SegmentedButton<bool>(
-                    showSelectedIcon: false,
-                    segments: const [
-                      ButtonSegment(value: false, icon: Icon(Icons.search), label: Text('Pretraga')),
-                      ButtonSegment(value: true, icon: Icon(Icons.auto_awesome), label: Text('AI')),
-                    ],
-                    selected: {_aiMode},
-                    onSelectionChanged: (s) => setState(() => _aiMode = s.first),
-                  ),
-                ),
-            ],
-          ),
-          body: ai ? const AgentView() : const ClassicSearch(),
-        );
-      },
-    );
-  }
-}
-
-class ClassicSearch extends StatefulWidget {
-  const ClassicSearch({super.key});
-  @override
-  State<ClassicSearch> createState() => _ClassicSearchState();
-}
-
-class _ClassicSearchState extends State<ClassicSearch> {
-  final _q = TextEditingController();
-  Timer? _debounce;
+  final _focus = FocusNode();
+  final _scroll = ScrollController();
+  Timer? _debounce, _webTimer;
+  String _shown = ''; // upit čiji su rezultati prikazani
   List<ProductHit> _hits = [];
+  List<ProductHit> _deals = [];
   List<WebProduct> _web = [];
   List<WebShopError> _webErrors = [];
   bool _webLoading = false;
   String _webQuery = '';
   int _seq = 0;
+  String _last = '';
 
   @override
   void initState() {
     super.initState();
-    // promena izabranih radnji ili nova baza -> osveži rezultate
+    searchText.addListener(_onText);
     app.settings.addListener(_refresh);
     app.store.addListener(_refresh);
-  }
-
-  void _refresh() {
-    if (!mounted) return;
-    setState(() {}); // baner „Izaberi radnje“, Tehnomanija link…
-    if (_q.text.trim().isNotEmpty && app.store.db != null) _searchLocal(_q.text);
+    _loadDeals();
   }
 
   @override
   void dispose() {
+    searchText.removeListener(_onText);
     app.settings.removeListener(_refresh);
     app.store.removeListener(_refresh);
     _debounce?.cancel();
-    _q.dispose();
+    _webTimer?.cancel();
+    _focus.dispose();
+    _scroll.dispose();
     super.dispose();
+  }
+
+  String _dealsFor = '';
+
+  /// promenjen izbor radnji ili nova baza
+  void _refresh() {
+    if (!mounted || app.store.db == null) return;
+    setState(() {});
+    final key = '${app.store.db!.builtAt}${app.settings.selected.toList()..sort()}';
+    if (key == _dealsFor) return; // napredak preuzimanja javlja promenu stotinu puta
+    _loadDeals();
+    if (searchText.text.trim().isNotEmpty) _searchLocal();
+  }
+
+  Future<void> _loadDeals() async {
+    final db = app.store.db;
+    if (db == null) return;
+    final key = _dealsFor = '${db.builtAt}${app.settings.selected.toList()..sort()}';
+    final d = await db.deals(app.settings.selectedFormatIds(db));
+    if (mounted && key == _dealsFor) setState(() => _deals = d);
+  }
+
+  void _onText() {
+    if (searchText.text == _last) return; // samo pomeren kursor
+    _last = searchText.text;
+    _debounce?.cancel();
+    _webTimer?.cancel();
+    setState(() {
+      if (_last.trim().isEmpty) {
+        _shown = _webQuery = '';
+        _hits = [];
+        _web = [];
+        _webErrors = [];
+        _webLoading = false;
+        _seq++;
+      }
+    });
+    if (_last.trim().isNotEmpty) _debounce = Timer(const Duration(milliseconds: 220), _searchLocal);
   }
 
   Set<String> get _webShops => {
@@ -96,130 +103,281 @@ class _ClassicSearchState extends State<ClassicSearch> {
           if (app.settings.isSelected(s)) s,
       };
 
-  void _onChanged(String v) {
-    _debounce?.cancel();
-    _debounce = Timer(const Duration(milliseconds: 250), () => _searchLocal(v));
-  }
-
-  Future<void> _searchLocal(String v) async {
+  Future<void> _searchLocal() async {
     final db = app.store.db!;
+    final q = searchText.text.trim();
     final seq = ++_seq;
-    final hits = await db.search(v, app.settings.selectedFormatIds(db));
-    if (mounted && seq == _seq) setState(() => _hits = hits);
+    final hits = await db.search(q, app.settings.selectedFormatIds(db));
+    if (!mounted || seq != _seq) return;
+    if (_scroll.hasClients && q != _shown) _scroll.jumpTo(0);
+    setState(() {
+      _hits = hits;
+      _shown = q;
+    });
+    // nema ga u tvojim marketima, pa je verovatno tehnika: pitaj sajtove čim korisnik stane sa kucanjem
+    if (hits.every((h) => h.best == null) && q.length >= 3) _webTimer = Timer(const Duration(milliseconds: 700), () => _searchWeb(q));
   }
 
-  /// tehnika se traži tek na „Traži“ (Enter), da ne šaljemo upit sajtu za svako slovo
-  Future<void> _searchWeb(String v) async {
-    final q = v.trim();
-    if (q.length < 2 || _webShops.isEmpty) return;
+  /// inače se tehnika traži tek na „Traži“ sa tastature, da se sajtu ne šalje upit za svako slovo
+  Future<void> _searchWeb(String q) async {
+    if (q.length < 2 || _webShops.isEmpty || (_webQuery == q && _webErrors.isEmpty)) return;
     setState(() {
       _webLoading = true;
       _webQuery = q;
+      _web = [];
+      _webErrors = [];
     });
     final (res, errs) = await searchWeb(q, _webShops);
-    res.sort((a, b) => (a.price ?? double.infinity).compareTo(b.price ?? double.infinity));
-    if (mounted && _webQuery == q) {
-      setState(() {
-        _web = res;
-        _webErrors = errs;
-        _webLoading = false;
-      });
+    sortWeb(res, q);
+    if (!mounted || _webQuery != q) return;
+    for (final e in errs) {
+      debugPrint('tehnika: $e');
     }
+    setState(() {
+      _web = res;
+      _webErrors = errs;
+      _webLoading = false;
+    });
+  }
+
+  void _submit(String v) {
+    final q = v.trim();
+    if (q.isEmpty) return;
+    app.settings.addRecent(q);
+    _searchLocal();
+    _searchWeb(q);
+  }
+
+  void _use(String q) {
+    searchText.value = TextEditingValue(text: q, selection: TextSelection.collapsed(offset: q.length));
+    _submit(q);
+    _focus.unfocus();
+  }
+
+  Future<void> _open(ProductHit h) async {
+    _focus.unfocus();
+    await app.settings.addRecent(searchText.text);
+    if (mounted) await openProduct(context, h.id);
   }
 
   @override
   Widget build(BuildContext context) {
-    final db = app.store.db!;
-    final t = Theme.of(context);
-    final noStores = app.settings.selected.isEmpty;
-    final tehno = db.chainBySlug('tehnomanija');
-    final q = _q.text.trim();
-    return Column(children: [
-      Padding(
-        padding: const EdgeInsets.fromLTRB(16, 4, 16, 8),
-        child: SearchBar(
-          controller: _q,
-          hintText: 'Šta tražiš? npr. mleko, kafa, laptop…',
-          leading: const Icon(Icons.search),
-          trailing: [
-            if (_q.text.isNotEmpty)
+    final empty = searchText.text.trim().isEmpty;
+    return Scaffold(
+      body: SafeArea(
+        bottom: false,
+        child: Column(children: [
+          Padding(
+            padding: const EdgeInsets.fromLTRB(side, 8, 4, 8),
+            child: Row(children: [
+              Expanded(
+                child: TextField(
+                  controller: searchText,
+                  focusNode: _focus,
+                  textInputAction: TextInputAction.search,
+                  // engleska tastatura bi inače „jogurt“ na „Traži“ pretvorila u „yogurt“
+                  autocorrect: false,
+                  enableSuggestions: false,
+                  onSubmitted: _submit,
+                  decoration: InputDecoration(
+                    hintText: 'Traži mleko, kafu, laptop…',
+                    prefixIcon: const Icon(Icons.search),
+                    suffixIcon: empty
+                        ? null
+                        : IconButton(
+                            tooltip: 'Obriši',
+                            icon: const Icon(Icons.close),
+                            onPressed: () {
+                              searchText.clear();
+                              _focus.requestFocus();
+                            }),
+                  ),
+                ),
+              ),
+              if (app.settings.aiReady)
+                IconButton(
+                  tooltip: 'Pitaj AI',
+                  icon: const Icon(Icons.auto_awesome_outlined),
+                  onPressed: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const AgentScreen())),
+                ),
               IconButton(
-                  icon: const Icon(Icons.clear),
-                  onPressed: () {
-                    _q.clear();
-                    setState(() {
-                      _hits = [];
-                      _web = [];
-                      _webQuery = '';
-                    });
-                  }),
-          ],
-          onChanged: (v) {
-            setState(() {});
-            _onChanged(v);
-          },
-          onSubmitted: (v) {
-            _searchLocal(v);
-            _searchWeb(v);
-          },
-          textInputAction: TextInputAction.search,
-        ),
+                tooltip: 'Opcije',
+                icon: const Icon(Icons.settings_outlined),
+                onPressed: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const SettingsScreen())),
+              ),
+            ]),
+          ),
+          Expanded(child: empty ? _home(context) : _results(context)),
+        ]),
       ),
-      if (noStores)
-        MaterialBanner(
-          content: const Text('Izaberi radnje u kojima kupuješ da bi video poređenje.'),
-          actions: [TextButton(onPressed: () => currentTab.value = 3, child: const Text('Izaberi'))],
-        ),
-      Expanded(
-        child: q.isEmpty
-            ? const EmptyHint(Icons.manage_search,
-                'Ukucaj proizvod. Rezultati iz cenovnika se pojavljuju dok kucaš, a tehnika (Gigatron, Uspon) kad pritisneš Traži.')
-            : ListView(children: [
-                for (final h in _hits)
-                  ProductTile(h,
-                      onTap: () => Navigator.push(
-                          context, MaterialPageRoute(builder: (_) => ProductScreen(productId: h.id)))),
-                if (_hits.isEmpty && _web.isEmpty && !_webLoading)
-                  Padding(
-                    padding: const EdgeInsets.all(24),
-                    child: Text('Nema proizvoda za „$q“ u cenovnicima.', textAlign: TextAlign.center),
-                  ),
-                if (_webShops.isNotEmpty || tehno != null && app.settings.isSelected('tehnomanija')) ...[
-                  const Divider(),
-                  ListTile(
-                    title: Text('Tehnika (uživo sa sajtova)', style: t.textTheme.titleSmall),
-                    trailing: _webLoading
-                        ? const SizedBox(width: 20, height: 20, child: CircularProgressIndicator(strokeWidth: 2))
-                        : (_webShops.isNotEmpty && _webQuery != q
-                            ? TextButton.icon(
-                                icon: const Icon(Icons.travel_explore),
-                                label: const Text('Traži'),
-                                onPressed: () => _searchWeb(q))
-                            : null),
-                  ),
-                  for (final e in _webErrors)
-                    ListTile(
-                        dense: true,
-                        leading: Icon(Icons.error_outline, color: t.colorScheme.error),
-                        title: Text(e.toString())),
-                  for (final w in _web)
-                    WebProductTile(w,
-                        chain: db.chainBySlug(w.shop),
-                        shopName: db.chainBySlug(w.shop)?.name ?? w.shop,
-                        onTap: () => Navigator.push(
-                            context, MaterialPageRoute(builder: (_) => WebProductScreen(product: w)))),
-                  if (tehno != null && app.settings.isSelected('tehnomanija') && tehno.searchUrl != null)
-                    ListTile(
-                      leading: ChainLogo(tehno, size: 40),
-                      title: const Text('Pretraži na Tehnomaniji'),
-                      subtitle: const Text('otvara njihov sajt'),
-                      trailing: const Icon(Icons.open_in_new),
-                      onTap: () => openUrl(context, tehno.searchUrl!.replaceAll('{q}', Uri.encodeComponent(q))),
-                    ),
-                ],
-                const SizedBox(height: 24),
-              ]),
-      ),
-    ]);
+    );
   }
+
+  Widget _home(BuildContext context) {
+    final recent = app.settings.recent;
+    return ListView(
+      key: const PageStorageKey('home'),
+      padding: const EdgeInsets.only(bottom: 24),
+      keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
+      children: [
+        const PricesAge(),
+        if (app.settings.selected.isEmpty)
+          Padding(
+            padding: const EdgeInsets.fromLTRB(side, 8, side, 8),
+            child: FilledButton(onPressed: () => currentTab.value = 3, child: const Text('Izaberi radnje u kojima kupuješ')),
+          ),
+        if (recent.isNotEmpty)
+          SizedBox(
+            height: 48 * MediaQuery.textScalerOf(context).scale(1).clamp(1, 1.4),
+            child: ListView.separated(
+              scrollDirection: Axis.horizontal,
+              padding: const EdgeInsets.symmetric(horizontal: side),
+              itemCount: recent.length,
+              separatorBuilder: (_, _) => gapS,
+              itemBuilder: (_, i) => Center(child: ActionChip(label: Text(recent[i]), onPressed: () => _use(recent[i]))),
+            ),
+          ),
+        Padding(
+          padding: const EdgeInsets.fromLTRB(side, 8, side, 0),
+          child: GridView.count(
+            crossAxisCount: 3,
+            mainAxisSpacing: 8,
+            crossAxisSpacing: 8,
+            childAspectRatio: 1.05,
+            shrinkWrap: true,
+            physics: const NeverScrollableScrollPhysics(),
+            children: [
+              for (final g in categoryGroups)
+                CategoryTile(g,
+                    onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => CategoryScreen(group: g)))),
+            ],
+          ),
+        ),
+        if (_deals.isNotEmpty) const SectionTitle('Najveća sniženja u tvojim radnjama'),
+        for (final (i, h) in _deals.indexed) ...[
+          if (i > 0) const RowLine(),
+          ProductTile(h, onTap: () => openProduct(context, h.id)),
+        ],
+      ],
+    );
+  }
+
+  Widget _results(BuildContext context) {
+    final db = app.store.db!;
+    final q = searchText.text.trim();
+    final tehno = db.chainBySlug('tehnomanija');
+    final showTehno = tehno?.searchUrl != null && app.settings.isSelected('tehnomanija');
+    final searching = _shown != q;
+    final nothing = !searching && _hits.isEmpty && !_webLoading && _web.isEmpty;
+    final mine = _hits.where((h) => h.best != null).toList(), other = _hits.where((h) => h.best == null).toList();
+    final names = [for (final s in _webShops) db.chainBySlug(s)?.name ?? s].join(' i ');
+    return ListView(
+      controller: _scroll,
+      padding: const EdgeInsets.only(bottom: 24),
+      keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
+      children: [
+        for (final (i, h) in mine.indexed) ...[
+          if (i > 0) const RowLine(),
+          ProductTile(h, onTap: () => _open(h)),
+        ],
+        if (nothing)
+          Padding(
+            padding: const EdgeInsets.fromLTRB(32, 48, 32, 16),
+            child: Column(children: [
+              Text('Nema rezultata za „$q“', textAlign: TextAlign.center, style: context.txt.titleLarge),
+              gapS,
+              Text(
+                  _webShops.isEmpty && !showTehno
+                      ? 'Probaj kraću reč. Za tehniku izaberi Gigatron ili Uspon u Radnjama.'
+                      : 'Probaj kraću reč ili drugi naziv.',
+                  textAlign: TextAlign.center,
+                  style: context.txt.bodyMedium?.copyWith(color: context.boje.muted)),
+            ]),
+          ),
+        if (_webLoading || _web.isNotEmpty || _webErrors.isNotEmpty) const SectionTitle('Tehnika'),
+        if (_webLoading)
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: side, vertical: 12),
+            child: Row(children: [
+              const SizedBox(width: 20, height: 20, child: CircularProgressIndicator(strokeWidth: 2)),
+              const SizedBox(width: 12),
+              Expanded(child: Text('Tražim na sajtu $names')),
+            ]),
+          ),
+        for (final (i, w) in _web.indexed) ...[
+          if (i > 0) const RowLine(),
+          WebProductTile(w,
+              chain: db.chainBySlug(w.shop),
+              shopName: db.chainBySlug(w.shop)?.name ?? w.shop,
+              onTap: () =>
+                  Navigator.push(context, MaterialPageRoute(builder: (_) => WebProductScreen(product: w)))),
+        ],
+        for (final e in _webErrors)
+          e.blocked
+              ? _More('Otvori na sajtu ${db.chainBySlug(e.shop)?.name ?? e.shop}', Icons.open_in_new,
+                  () => openUrl(context, shopSearchUrl(e.shop, q)))
+              : ErrorLine('${db.chainBySlug(e.shop)?.name ?? e.shop} trenutno ne odgovara.', retry: () => _searchWeb(q)),
+        if (!searching && _webShops.isNotEmpty && _webQuery != q && mine.isNotEmpty)
+          _More('Traži i na sajtu $names', Icons.search, () => _searchWeb(q)),
+        if (showTehno && !searching)
+          _More('Otvori na sajtu Tehnomanija', Icons.open_in_new,
+              () => openUrl(context, tehno!.searchUrl!.replaceAll('{q}', Uri.encodeComponent(q)))),
+        if (other.isNotEmpty) const SectionTitle('U ostalim radnjama'),
+        for (final (i, h) in other.indexed) ...[
+          if (i > 0) const RowLine(),
+          ProductTile(h, onTap: () => _open(h)),
+        ],
+      ],
+    );
+  }
+}
+
+class _More extends StatelessWidget {
+  final String text;
+  final IconData icon;
+  final VoidCallback onTap;
+  const _More(this.text, this.icon, this.onTap);
+  @override
+  Widget build(BuildContext context) => ListTile(
+        contentPadding: const EdgeInsets.symmetric(horizontal: side),
+        title: Text(text, style: context.txt.titleSmall?.copyWith(color: context.cs.primary)),
+        trailing: Icon(icon, size: 20, color: context.cs.primary),
+        onTap: onTap,
+      );
+}
+
+/// Od kada su cene; tu se vidi i preuzimanje novih, a na mobilnom internetu dugme sa veličinom.
+class PricesAge extends StatelessWidget {
+  const PricesAge({super.key});
+
+  @override
+  Widget build(BuildContext context) => ListenableBuilder(
+        listenable: app.store,
+        builder: (context, _) {
+          final s = app.store;
+          final built = s.builtAt;
+          if (built == null) return const SizedBox.shrink();
+          final style = context.txt.bodyMedium?.copyWith(color: context.boje.muted);
+          final busy = s.progress != null;
+          final old = DateTime.now().difference(built).inDays >= 3;
+          final text = busy
+              ? 'Preuzimam nove cene, ${(s.progress! * 100).round()}%'
+              : 'Cene od ${shortDate(built)}'.replaceFirst('od danas', 'su današnje').replaceFirst('od juče', 'su jučerašnje');
+          return Padding(
+            padding: const EdgeInsets.fromLTRB(side, 0, 4, 0),
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(minHeight: 36),
+              child: Row(children: [
+                Expanded(
+                    child: Text(text, style: old && !busy ? style?.copyWith(color: context.cs.error) : style)),
+                if (!busy && s.updateAvailable)
+                  TextButton(
+                    onPressed: () => s.download(app.settings.dbUrl),
+                    child: Text(s.remoteMb == null ? 'Preuzmi nove' : 'Preuzmi nove (${s.remoteMb!.round()} MB)'),
+                  ),
+              ]),
+            ),
+          );
+        },
+      );
 }

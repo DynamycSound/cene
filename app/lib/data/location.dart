@@ -14,26 +14,32 @@ class LocationResult {
 class Locator {
   static LatLng? last;
 
-  static Future<LocationResult> current() async {
+  /// [ask] = sme da iskoči pitanje za dozvolu. Pri povratku u aplikaciju ne sme: „Ne“ bi odmah ponovo pitalo, u krug.
+  static Future<LocationResult> current({bool ask = true}) async {
     if (!await Geolocator.isLocationServiceEnabled()) {
       return LocationResult(last, 'Lokacija (GPS) je isključena na telefonu.', Geolocator.openLocationSettings);
     }
     var perm = await Geolocator.checkPermission();
-    if (perm == LocationPermission.denied) perm = await Geolocator.requestPermission();
+    if (perm == LocationPermission.denied && ask) perm = await Geolocator.requestPermission();
     if (perm == LocationPermission.deniedForever) {
       return LocationResult(last, 'Aplikacija nema dozvolu za lokaciju.', Geolocator.openAppSettings);
     }
     if (perm == LocationPermission.denied) return LocationResult(last, 'Aplikacija nema dozvolu za lokaciju.');
-    final known = await Geolocator.getLastKnownPosition();
-    if (known != null) last = LatLng(known.latitude, known.longitude);
+    final known = await Geolocator.getLastKnownPosition(forceAndroidLocationManager: true);
+    if (known != null) {
+      last = LatLng(known.latitude, known.longitude);
+      // za udaljenost do radnje dovoljno sveže, a ne čeka se GPS
+      if (DateTime.now().difference(known.timestamp) < const Duration(minutes: 10)) return LocationResult(last);
+    }
     try {
       final p = await Geolocator.getCurrentPosition(
-          locationSettings: const LocationSettings(
-              accuracy: LocationAccuracy.medium, timeLimit: Duration(seconds: 15)));
+          // sam GPS telefona: Google-ov provajder bi prvo tražio da se uključi „Location Accuracy“
+          locationSettings: AndroidSettings(
+              accuracy: LocationAccuracy.medium, forceLocationManager: true, timeLimit: const Duration(seconds: 15)));
       last = LatLng(p.latitude, p.longitude);
       return LocationResult(last);
     } catch (e) {
-      return LocationResult(last, last == null ? 'Lokacija nije dobijena: $e' : null);
+      return LocationResult(last, last == null ? 'Telefon još nema signal za lokaciju.' : null);
     }
   }
 

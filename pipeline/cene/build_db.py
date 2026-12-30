@@ -37,6 +37,7 @@ CREATE TABLE stores(id INTEGER PRIMARY KEY, chain_id INTEGER, format_id INTEGER,
                     address TEXT, city TEXT, lat REAL, lon REAL, osm_id TEXT);
 CREATE INDEX prices_format ON prices(format_id);
 CREATE INDEX products_ean ON products(ean);
+CREATE INDEX products_category ON products(category_id, n_chains);
 CREATE INDEX stores_chain ON stores(chain_id);
 """
 

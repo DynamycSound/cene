@@ -19,6 +19,8 @@ class AppSettings extends ChangeNotifier {
   String? apiKey;
   double radiusKm = 0; // 0 = cela Srbija
   String dbUrl = defaultDbUrl;
+  /// poslednje pretrage, najnovija prva
+  List<String> recent = [];
 
   Future<void> load() async {
     _p = await SharedPreferences.getInstance();
@@ -28,10 +30,34 @@ class AppSettings extends ChangeNotifier {
     modelId = _p.getString('model') ?? defaultModel;
     radiusKm = _p.getDouble('radius') ?? 0;
     dbUrl = _p.getString('db_url') ?? defaultDbUrl;
+    if (isLocalUrl(dbUrl)) {
+      // adresa sa testiranja preko kabla: na telefonu tamo nema ničega, pa se cene nikad ne bi osvežile
+      dbUrl = defaultDbUrl;
+      await _p.remove('db_url');
+    }
+    recent = _p.getStringList('recent') ?? [];
     apiKey = await _secure.read(key: 'openrouter_key');
   }
 
   bool get aiReady => aiEnabled && (apiKey?.isNotEmpty ?? false);
+
+  static bool isLocalUrl(String url) {
+    final h = Uri.tryParse(url)?.host ?? '';
+    return h.isEmpty || h == 'localhost' || h.startsWith('127.') || h == '10.0.2.2';
+  }
+
+  Future<void> addRecent(String q) async {
+    final v = q.trim();
+    if (v.length < 2) return;
+    recent = [v, ...recent.where((r) => r.toLowerCase() != v.toLowerCase())].take(8).toList();
+    await _p.setStringList('recent', recent);
+  }
+
+  Future<void> clearRecent() async {
+    recent = [];
+    await _p.remove('recent');
+    notifyListeners();
+  }
 
   static String key(String slug) => '$slug|';
 

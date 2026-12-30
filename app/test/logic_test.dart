@@ -3,7 +3,9 @@ import 'dart:io';
 
 import 'package:cene/data/db.dart';
 import 'package:cene/data/images.dart';
+import 'package:cene/data/categories.dart';
 import 'package:cene/data/models.dart';
+import 'package:cene/data/settings.dart';
 import 'package:cene/data/shopping_list.dart';
 import 'package:cene/data/web_shops.dart';
 import 'package:cene/util/fold.dart';
@@ -26,15 +28,57 @@ void main() {
     expect(searchTokens('  '), isEmpty);
   });
 
+  test('adrese na ćirilici se prikazuju latinicom', () {
+    expect(toLatin('Градско шеталиште 9, Чачак'), 'Gradsko šetalište 9, Čačak');
+    expect(toLatin('Љубић, Džona Kenedija'), 'Ljubić, Džona Kenedija');
+  });
+
   test('cena i datum za prikaz', () {
-    expect(fmtPrice(1299.9), '1.299,90 din');
-    expect(fmtPrice(57.99), '57,99 din');
-    expect(fmtPrice(13999), '13.999 din');
+    expect(fmtPrice(1299.9), '1.299,90\u00A0din');
+    expect(fmtPrice(57.99), '57,99\u00A0din');
+    expect(fmtPrice(13999), '13.999\u00A0din');
     expect(fmtDateInt(20261015), '15.10.2026.');
     expect([1, 3, 5, 11, 12, 21, 22, 25].map((n) => plural(n, 'lancu', 'lanca', 'lanaca')),
         ['1 lancu', '3 lanca', '5 lanaca', '11 lanaca', '12 lanaca', '21 lancu', '22 lanca', '25 lanaca']);
     expect(['MERCATOR', 'UNIVEREXPORT - M', 'Maxi Online'].map(PriceDb.prettyName),
         ['Mercator', 'Univerexport - M', 'Maxi Online']);
+  });
+
+  test('cena po kilogramu i litru iz naziva', () {
+    expect(perUnit('Kafa mlevena 200 g', 260), '1.300\u00A0din/kg');
+    expect(perUnit('Jogurt 2x200g', 40), '100\u00A0din/kg');
+    expect(perUnit('Sok 0,5 l', 45.5), '91\u00A0din/l');
+    expect(perUnit('Mleko 2,8% 1 l', 150), isNull); // već je litar
+    expect(perUnit('Toalet papir 10 rolni', 300), isNull);
+    expect(packSize('Set 200 g + 1 l'), isNull); // ne zna se na šta se cena odnosi
+  });
+
+  test('akcija važi samo dok traje i samo ako je zaista niža', () {
+    final c = _c(1, 'Maxi');
+    expect(_o(1, 1, c, 150, sale: 120).effective, 120);
+    expect(_o(1, 1, c, 150, sale: 150).onSale, isFalse);
+    expect(_o(1, 1, c, 150, sale: 180).effective, 150);
+    final past = Offer(productId: 1, formatId: 1, chain: c, price: 150, salePrice: 120, saleFrom: 20200101, saleTo: 20200110);
+    expect(past.effective, 150);
+  });
+
+  test('adresa sa testiranja preko kabla ne ostaje na telefonu', () {
+    expect(AppSettings.isLocalUrl('http://localhost:8765/cene.sqlite.gz'), isTrue);
+    expect(AppSettings.isLocalUrl('http://127.0.0.1/x'), isTrue);
+    expect(AppSettings.isLocalUrl('http://10.0.2.2:8000/x'), isTrue);
+    expect(AppSettings.isLocalUrl(defaultDbUrl), isFalse);
+    expect(AppSettings.isLocalUrl('http://192.168.1.5/cene.sqlite.gz'), isFalse); // namerno na kućnoj mreži
+  });
+
+  test('zvanične kategorije se prepoznaju i velikim slovima i bez kvačica', () {
+    for (final g in categoryGroups) {
+      for (final c in g.categories) {
+        expect(officialCategory(c), c);
+        expect(officialCategory(c.toUpperCase()), c);
+        expect(officialCategory(fold(c)), c);
+      }
+    }
+    expect(officialCategory('nešto treće'), isNull);
   });
 
   test('Gigatron: proizvodi iz RSC payload-a prave stranice pretrage', () {
@@ -57,6 +101,23 @@ void main() {
     expect(p.url, 'https://www.uspon.rs/artikal/airfryer-ufesa-jacana-10-l-8-programa-crna');
     expect(p.image, 'https://www.uspon.rs/images/products/big/136734.webp');
     expect(r.every((p) => p.price != null && p.price! > 0), isTrue);
+  });
+
+  test('Gigatron: provera „da li si čovek“ se ne zaobilazi, nudi se otvaranje sajta', () async {
+    final c = MockClient((_) async => http.Response('<title>Just a moment...</title>', 403));
+    await expectLater(searchGigatron('laptop', client: c),
+        throwsA(isA<WebShopError>().having((e) => e.blocked, 'blocked', isTrue)));
+    expect(shopSearchUrl('gigatron', 'laptop lenovo'), 'https://gigatron.rs/pretraga?q=laptop+lenovo');
+    final down = MockClient((_) async => http.Response('', 500));
+    await expectLater(searchGigatron('laptop', client: down),
+        throwsA(isA<WebShopError>().having((e) => e.blocked, 'blocked', isFalse)));
+  });
+
+  test('tehnika: traženi proizvod ide pre dodataka za njega, pa po ceni', () {
+    WebProduct w(String n, double p) => WebProduct(shop: 'uspon', name: n, url: '', price: p);
+    final l = [w('Torba za Laptop 15.6', 1872), w('Laptop Lenovo V15', 88990), w('Punjač za laptop', 3990), w('Laptop Lenovo Slim', 66990)];
+    sortWeb(l, 'laptop lenovo');
+    expect(l.map((p) => p.price), [66990, 88990, 1872, 3990]);
   });
 
   test('sličnost naziva tehnike', () {
@@ -126,8 +187,14 @@ void main() {
     ]);
     expect(g.map((c) => c.chain.name), ['Maxi', 'Lidl']);
     expect(g.first.best.effective, 199.99);
-    expect(g.first.formatNote, 'ova cena: Shop and Go, Mega Maxi · drugde do 209,99 din');
+    expect(g.first.formatNote, 'Samo Shop and Go, Mega Maxi, drugde do 209,99\u00A0din');
     expect(g.last.formatNote, isNull);
+    final many = groupByChain([
+      for (var i = 1; i < 6; i++) _o(1, i, maxi, i < 5 ? 99 : 120, format: 'F$i'),
+    ]);
+    expect(many.single.formatNote, 'U nekim radnjama do 120\u00A0din');
+    expect(keepUnits('Mleko 2,8% 1 l Imlek'), 'Mleko 2,8% 1\u00A0l Imlek');
+    expect(keepUnits('Set 3 lonca'), 'Set 3 lonca');
     final same = groupByChain([_o(1, 1, maxi, 99, format: 'Maxi'), _o(1, 4, maxi, 99, format: 'Mega Maxi')]);
     expect(same.single.varies, isFalse);
     expect(same.single.formatNote, isNull);

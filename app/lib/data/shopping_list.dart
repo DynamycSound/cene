@@ -10,10 +10,11 @@ class ListItem {
   final String ean;
   String name; // prikazni naziv; osvežava se iz nove baze (čišći nazivi)
   int qty;
-  ListItem(this.ean, this.name, [this.qty = 1]);
-  Map<String, dynamic> toJson() => {'ean': ean, 'name': name, 'qty': qty};
+  bool done; // već u korpi
+  ListItem(this.ean, this.name, [this.qty = 1, this.done = false]);
+  Map<String, dynamic> toJson() => {'ean': ean, 'name': name, 'qty': qty, if (done) 'done': true};
   factory ListItem.fromJson(Map<String, dynamic> j) =>
-      ListItem(j['ean'] as String, j['name'] as String, (j['qty'] ?? 1) as int);
+      ListItem(j['ean'] as String, j['name'] as String, (j['qty'] ?? 1) as int, (j['done'] ?? false) as bool);
 }
 
 class ShoppingList extends ChangeNotifier {
@@ -63,6 +64,26 @@ class ShoppingList extends ChangeNotifier {
     } else {
       it.qty = qty;
     }
+    await _save();
+  }
+
+  int qtyOf(String ean) => items.where((i) => i.ean == ean).fold(0, (s, i) => s + i.qty);
+
+  Future<void> setDone(ListItem it, bool v) async {
+    it.done = v;
+    await _save();
+  }
+
+  /// vraća izbačenu stavku na isto mesto („Vrati“)
+  Future<void> restore(ListItem it, int at) async {
+    items.insert(at.clamp(0, items.length), it);
+    await _save();
+  }
+
+  Future<void> restoreAll(List<ListItem> old) async {
+    items
+      ..clear()
+      ..addAll(old);
     await _save();
   }
 

@@ -8,6 +8,7 @@ import '../util/fold.dart';
 /// Tehnika: Gigatron i Uspon nemaju zvanične cenovnike, pa se njihova javna pretraga poziva
 /// uživo sa telefona, samo kad korisnik nešto traži (isto kao da je otvorio sajt).
 /// Tehnomanija je iza Cloudflare zaštite – za nju se samo otvara njihova pretraga u browseru.
+/// Isto važi za Gigatron kad njegova zaštita odbije zahtev aplikacije ([WebShopError.blocked]).
 class WebProduct {
   final String shop; // slug lanca
   final String name, url;
@@ -23,15 +24,25 @@ const _ua = 'Mozilla/5.0 (Linux; Android 14; Mobile) AppleWebKit/537.36 (KHTML, 
 
 class WebShopError implements Exception {
   final String shop, message;
-  WebShopError(this.shop, this.message);
+  /// sajt traži proveru da si čovek: aplikacija to ne zaobilazi, nego nudi da se sajt otvori
+  final bool blocked;
+  WebShopError(this.shop, this.message, {this.blocked = false});
   @override
   String toString() => '$shop: $message';
 }
 
+/// pretraga na sajtu, za otvaranje u pregledaču
+String shopSearchUrl(String shop, String q) => switch (shop) {
+      'gigatron' => Uri.https('gigatron.rs', '/pretraga', {'q': q}).toString(),
+      _ => 'https://www.uspon.rs/search/${Uri.encodeComponent(q)}',
+    };
+
 Future<String> _get(String shop, Uri url, http.Client c) async {
   final r = await c.get(url, headers: {'User-Agent': _ua, 'Accept-Language': 'sr-RS,sr;q=0.9'})
       .timeout(const Duration(seconds: 20));
-  if (r.statusCode != 200) throw WebShopError(shop, 'HTTP ${r.statusCode}');
+  if (r.statusCode != 200) {
+    throw WebShopError(shop, 'HTTP ${r.statusCode}', blocked: r.statusCode == 403 || r.statusCode == 429);
+  }
   return utf8.decode(r.bodyBytes, allowMalformed: true);
 }
 
@@ -160,6 +171,17 @@ Future<(List<WebProduct>, List<WebShopError>)> searchWeb(String q, Set<String> s
   if (shops.contains('uspon')) jobs.add(guard('uspon', searchUspon(q)));
   final res = (await Future.wait(jobs)).expand((e) => e).toList();
   return (res, errors);
+}
+
+/// Od najjeftinijeg, ali „laptop“ prvo daje laptopove, pa tek onda torbe i punjače za laptop.
+void sortWeb(List<WebProduct> list, String q) {
+  final first = _nameWords(q).firstOrNull ?? '';
+  bool other(WebProduct p) => !_nameWords(p.name).take(1).any((w) => w.startsWith(first) || first.startsWith(w));
+  list.sort((a, b) {
+    final x = other(a), y = other(b);
+    if (x != y) return x ? 1 : -1;
+    return (a.price ?? double.infinity).compareTo(b.price ?? double.infinity);
+  });
 }
 
 /// Koliko su dva naziva tehnike slična (udeo zajedničkih reči; brojevi/modeli nose više).

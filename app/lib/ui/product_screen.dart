@@ -5,6 +5,7 @@ import '../app_state.dart';
 import '../data/location.dart';
 import '../data/models.dart';
 import 'map_screen.dart';
+import 'theme.dart';
 import 'widgets.dart';
 
 /// Poređenje: gde je proizvod najjeftiniji u izabranim radnjama.
@@ -20,131 +21,99 @@ class _ProductScreenState extends State<ProductScreen> {
   List<Offer> _offers = [];
   Map<int, double> _nearestKm = {}; // chain_id -> km do najbliže radnje
   bool _showOthers = false;
-  LocationResult? _loc;
-  // posle povratka iz podešavanja lokacije pokušaj ponovo
-  late final AppLifecycleListener _lifecycle;
 
   @override
   void initState() {
     super.initState();
-    _lifecycle = AppLifecycleListener(onResume: () {
-      if (_loc?.pos == null) _locate();
-    });
     _load();
-  }
-
-  @override
-  void dispose() {
-    _lifecycle.dispose();
-    super.dispose();
   }
 
   Future<void> _load() async {
     final db = app.store.db!;
-    final sel = app.settings.selectedFormatIds(db);
-    final p = await db.product(widget.productId, sel);
+    final p = await db.product(widget.productId, app.settings.selectedFormatIds(db));
     final offers = await db.offers(widget.productId);
+    if (!mounted) return;
     setState(() {
       _p = p;
       _offers = offers;
     });
-    await _locate();
-  }
-
-  Future<void> _locate() async {
-    final loc = await Locator.current();
-    if (!mounted) return;
-    setState(() => _loc = loc);
-    if (loc.pos == null) return;
-    final stores = await app.store.db!.stores({for (final o in _offers) o.chain.id});
-    if (mounted) setState(() => _nearestKm = nearestByChain(stores, loc.pos!));
+    // udaljenost se samo dopiše ako je dozvola već data; ovaj ekran za nju ne pita
+    final loc = Locator.last ?? (await Locator.current(ask: false)).pos;
+    if (loc == null || !mounted) return; // baza se posle zatvaranja ekrana može zameniti novom
+    final stores = await db.stores({for (final o in offers) o.chain.id});
+    if (mounted) setState(() => _nearestKm = nearestByChain(stores, loc));
   }
 
   @override
   Widget build(BuildContext context) {
-    final t = Theme.of(context);
     final p = _p;
     if (p == null) return Scaffold(appBar: AppBar(), body: const Center(child: CircularProgressIndicator()));
     final sel = app.settings.selectedFormatIds(app.store.db!);
     final mine = groupByChain(_offers.where((o) => sel.contains(o.formatId)));
     final others = groupByChain(_offers.where((o) => !sel.contains(o.formatId)));
-    final best = mine.isEmpty ? null : mine.first;
-    final saving = mine.length > 1 ? mine.last.best.effective - best!.best.effective : 0.0;
+    final open = _showOthers || mine.isEmpty;
     return Scaffold(
-      appBar: AppBar(actions: [
-        IconButton(
-          tooltip: 'Na mapi',
-          icon: const Icon(Icons.map_outlined),
-          onPressed: () => Navigator.push(
-              context, MaterialPageRoute(builder: (_) => MapScreen(productId: p.id, title: p.name))),
-        ),
-      ]),
-      floatingActionButton: ListenableBuilder(
-        listenable: app.list,
-        builder: (context, _) => FloatingActionButton.extended(
-          icon: Icon(app.list.contains(p.ean) ? Icons.playlist_add_check : Icons.playlist_add),
-          label: Text(app.list.contains(p.ean) ? 'Dodaj još 1' : 'Na spisak'),
-          onPressed: () async {
-            await app.list.add(p.ean, p.name);
-            if (context.mounted) {
-              ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('Dodato: ${p.name}')));
-            }
-          },
-        ),
-      ),
-      body: ListView(padding: const EdgeInsets.only(bottom: 96), children: [
+      appBar: AppBar(),
+      bottomNavigationBar: _AddBar(p),
+      body: ListView(padding: const EdgeInsets.only(bottom: 24), children: [
         // slika gore na sredini, ispod naziv, pa proizvođač
-        Center(child: ProductImage(url: p.imageBig ?? p.image, ean: p.ean, size: 200)),
+        Center(child: ProductImage(url: p.imageBig ?? p.image, ean: p.ean, group: p.group, size: 200)),
         Padding(
           padding: const EdgeInsets.fromLTRB(24, 16, 24, 0),
-          child: Text(p.name, textAlign: TextAlign.center, style: t.textTheme.titleLarge),
+          child: Text(keepUnits(p.name), textAlign: TextAlign.center, style: context.txt.headlineSmall),
         ),
         if (p.brand.isNotEmpty)
           Padding(
-            padding: const EdgeInsets.only(top: 4),
+            padding: const EdgeInsets.fromLTRB(24, 4, 24, 0),
             child: Text(p.brand,
-                textAlign: TextAlign.center,
-                style: t.textTheme.titleSmall?.copyWith(color: t.colorScheme.onSurfaceVariant)),
+                textAlign: TextAlign.center, style: context.txt.bodyLarge?.copyWith(color: context.boje.muted)),
           ),
-        Padding(
-          padding: const EdgeInsets.only(top: 4, bottom: 12),
-          child: Text('barkod ${p.ean}', textAlign: TextAlign.center, style: t.textTheme.bodySmall),
-        ),
-        if (best != null)
-          Card(
-            margin: const EdgeInsets.symmetric(horizontal: 16),
-            color: t.colorScheme.primaryContainer,
-            child: ListTile(
-              contentPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
-              leading: ChainLogo(best.chain, size: 44),
-              title: Text('Najjeftinije: ${best.chain.name}'),
-              subtitle: saving >= 0.01
-                  ? Text('${fmtPrice(saving)} jeftinije nego u ${mine.last.chain.name}')
-                  : mine.length == 1
-                      ? const Text('jedini od tvojih lanaca koji ga ima')
-                      : const Text('ista cena u svim tvojim lancima'),
-              trailing: PriceText(best.best),
-            ),
+        const SizedBox(height: 24),
+        if (mine.isEmpty)
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 24),
+            child: Text('Nema ga u tvojim radnjama.', textAlign: TextAlign.center, style: context.txt.titleMedium),
           )
         else
-          const Padding(
-            padding: EdgeInsets.all(16),
-            child: Text('Ovog proizvoda nema u radnjama koje si izabrao. Pogledaj ostale radnje ispod.'),
-          ),
-        if (_loc?.problem != null)
-          Padding(
-            padding: const EdgeInsets.fromLTRB(16, 8, 8, 0),
-            child: LocationNotice(_loc!.problem!, _loc!.fix),
-          ),
-        const SizedBox(height: 8),
-        for (final c in mine) _ChainOfferTile(c, km: _nearestKm[c.chain.id]),
-        if (others.isNotEmpty)
+          _Best(p, mine, km: _nearestKm[mine.first.chain.id]),
+        if (mine.isNotEmpty) ...[
+          const SizedBox(height: 16),
           ListTile(
-            title: Text('Ostali lanci (${others.length})'),
-            trailing: Icon(_showOthers ? Icons.expand_less : Icons.expand_more),
-            onTap: () => setState(() => _showOthers = !_showOthers),
+            contentPadding: const EdgeInsets.symmetric(horizontal: side),
+            title: Text('Radnje na mapi', style: context.txt.titleSmall?.copyWith(color: context.cs.primary)),
+            trailing: Icon(Icons.map_outlined, color: context.cs.primary),
+            onTap: () => Navigator.push(
+                context, MaterialPageRoute(builder: (_) => MapScreen(productId: p.id, title: p.name))),
           ),
-        if (_showOthers) for (final c in others) _ChainOfferTile(c, km: _nearestKm[c.chain.id], dim: true),
+        ],
+        if (mine.length > 1) ...[
+          const Divider(indent: side, endIndent: side),
+          for (final (i, c) in mine.skip(1).indexed) ...[
+            if (i > 0) const RowLine(indent: side + 40 + 12),
+            _ChainRow(c, km: _nearestKm[c.chain.id], than: mine.first.best.effective),
+          ],
+        ],
+        if (others.isNotEmpty) ...[
+          const Divider(indent: side, endIndent: side),
+          if (mine.isNotEmpty)
+            ListTile(
+              contentPadding: const EdgeInsets.symmetric(horizontal: side),
+              title: Text('Ima ga i u još ${plural(others.length, 'lancu', 'lanca', 'lanaca')}', style: context.txt.titleSmall),
+              subtitle: Text('od ${fmtPrice(others.first.best.effective)}', style: context.txt.bodySmall),
+              trailing: Icon(open ? Icons.expand_less : Icons.expand_more),
+              onTap: () => setState(() => _showOthers = !_showOthers),
+            ),
+          if (open)
+            for (final (i, c) in others.indexed) ...[
+              if (i > 0) const RowLine(indent: side + 40 + 12),
+              _ChainRow(c, km: _nearestKm[c.chain.id]),
+            ],
+        ],
+        if (p.hasBarcode)
+          Padding(
+            padding: const EdgeInsets.fromLTRB(side, 24, side, 0),
+            child: Text('Barkod ${p.ean}', style: context.txt.bodySmall),
+          ),
       ]),
     );
   }
@@ -160,30 +129,122 @@ Map<int, double> nearestByChain(List<Store> stores, LatLng pos) {
   return out;
 }
 
-class _ChainOfferTile extends StatelessWidget {
-  final ChainOffer c;
+/// dodatni redovi uz ponudu: vrsta radnje, kraj akcije, stariji cenovnik
+List<String> _notes(ChainOffer c) {
+  final o = c.best;
+  final built = app.store.builtAt;
+  final d = o.date;
+  final age = built == null || d == null
+      ? 0
+      : DateTime(built.year, built.month, built.day).difference(DateTime(d ~/ 10000, (d ~/ 100) % 100, d % 100)).inDays;
+  return [
+    ?c.formatNote,
+    if (o.onSale && o.saleTo != null) 'Akcija do ${fmtDateInt(o.saleTo)}',
+    if (age > 3) 'Cena od ${fmtDateInt(d)}',
+  ];
+}
+
+/// Najbolja cena: etiketa, lanac i koliko se štedi.
+class _Best extends StatelessWidget {
+  final ProductHit p;
+  final List<ChainOffer> mine;
   final double? km;
-  final bool dim;
-  const _ChainOfferTile(this.c, {this.km, this.dim = false});
+  const _Best(this.p, this.mine, {this.km});
 
   @override
   Widget build(BuildContext context) {
-    final o = c.best;
-    final parts = [
-      ?c.formatNote,
-      // lanci prijavljuju cenu po jedinici različito (po kg ili po komadu) – prikaz samo kad nosi informaciju
-      if (o.unitPrice != null && o.unitPrice != o.price) '${fmtPrice(o.unitPrice)}/jed. mere',
-      if (o.onSale && o.saleTo != null) 'akcija do ${fmtDateInt(o.saleTo)}',
-      if (km != null) 'najbliža ${km!.toStringAsFixed(km! < 10 ? 1 : 0)} km',
-    ];
-    return Opacity(
-      opacity: dim ? 0.7 : 1,
-      child: ListTile(
-        leading: ChainLogo(c.chain, size: 40),
-        title: Text(c.chain.name),
-        subtitle: parts.isEmpty ? null : Text(parts.join(' · ')),
-        trailing: PriceText(o),
-      ),
+    final c = mine.first, o = c.best;
+    final saving = mine.length > 1 ? mine.last.best.effective - o.effective : 0.0;
+    final per = perUnit(p.name, o.effective);
+    final muted = context.txt.bodyMedium?.copyWith(color: context.boje.muted);
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 24),
+      child: Column(children: [
+        Wrap(alignment: WrapAlignment.center, crossAxisAlignment: WrapCrossAlignment.center, spacing: 12, runSpacing: 4, children: [
+          PriceTag(o.effective, size: 34),
+          if (o.onSale) Text(fmtPrice(o.price), style: muted?.copyWith(decoration: TextDecoration.lineThrough)),
+        ]),
+        const SizedBox(height: 12),
+        Row(mainAxisAlignment: MainAxisAlignment.center, children: [
+          ChainLogo(c.chain, size: 32),
+          const SizedBox(width: 10),
+          Flexible(child: Text(km == null ? c.chain.name : '${c.chain.name}, ${fmtKm(km!)}', style: context.txt.titleMedium)),
+        ]),
+        const SizedBox(height: 8),
+        if (saving >= 0.01)
+          Text('${fmtPrice(saving)} manje nego u radnji ${mine.last.chain.name}',
+              textAlign: TextAlign.center, style: context.txt.bodyLarge)
+        else if (mine.length > 1)
+          Text('Ista cena u svim tvojim radnjama', textAlign: TextAlign.center, style: context.txt.bodyLarge),
+        for (final n in [?per, ..._notes(c)])
+          Padding(padding: const EdgeInsets.only(top: 2), child: Text(n, textAlign: TextAlign.center, style: muted)),
+      ]),
     );
   }
+}
+
+class _ChainRow extends StatelessWidget {
+  final ChainOffer c;
+  final double? km;
+  final double? than; // najbolja cena, za razliku
+  const _ChainRow(this.c, {this.km, this.than});
+
+  @override
+  Widget build(BuildContext context) {
+    final diff = than == null ? 0.0 : c.best.effective - than!;
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: side, vertical: 10),
+      child: Row(children: [
+        ChainLogo(c.chain, size: 40),
+        const SizedBox(width: 12),
+        Expanded(
+          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Text(km == null ? c.chain.name : '${c.chain.name}, ${fmtKm(km!)}', style: context.txt.bodyLarge),
+            for (final n in _notes(c)) Text(n, style: context.txt.bodySmall),
+          ]),
+        ),
+        const SizedBox(width: 12),
+        Column(crossAxisAlignment: CrossAxisAlignment.end, children: [
+          PriceText(c.best),
+          if (diff >= 0.01) Text('+${fmtPrice(diff)}', style: context.txt.bodySmall),
+        ]),
+      ]),
+    );
+  }
+}
+
+/// Dugme pri dnu: dodavanje na spisak, posle toga količina.
+class _AddBar extends StatelessWidget {
+  final ProductHit p;
+  const _AddBar(this.p);
+
+  @override
+  Widget build(BuildContext context) => DecoratedBox(
+        decoration: BoxDecoration(
+            color: context.cs.surface, border: Border(top: BorderSide(color: context.boje.line))),
+        child: SafeArea(
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: side, vertical: 10),
+            child: ListenableBuilder(
+              listenable: app.list,
+              builder: (context, _) {
+                final it = app.list.items.where((i) => i.ean == p.ean).firstOrNull;
+                if (it == null) {
+                  return SizedBox(
+                    width: double.infinity,
+                    child: FilledButton(onPressed: () => app.list.add(p.ean, p.name), child: const Text('Dodaj na spisak')),
+                  );
+                }
+                return SizedBox(
+                  height: 52,
+                  child: Row(children: [
+                    Expanded(child: Text('Na spisku', style: context.txt.titleMedium)),
+                    QtyStepper(qty: it.qty, onChanged: (n) => app.list.setQty(it, n)),
+                  ]),
+                );
+              },
+            ),
+          ),
+        ),
+      );
 }

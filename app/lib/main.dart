@@ -1,12 +1,13 @@
 import 'package:flutter/material.dart';
 
 import 'app_state.dart';
+import 'data/db_store.dart';
 import 'ui/list_screen.dart';
 import 'ui/map_screen.dart';
 import 'ui/search_screen.dart';
-import 'ui/settings_screen.dart';
 import 'ui/setup_screen.dart';
 import 'ui/stores_screen.dart';
+import 'ui/theme.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -14,30 +15,64 @@ Future<void> main() async {
   runApp(const CeneApp());
 }
 
-/// aktivna kartica – ekrani mogu da prebace korisnika (npr. „Izaberi radnje“)
+/// aktivna kartica – ekrani mogu da prebace korisnika (npr. „Nađi proizvod“ iz praznog spiska)
 final currentTab = ValueNotifier<int>(0);
+
+/// tekst u polju za pretragu; dugme „nazad“ ga prazni pre nego što zatvori aplikaciju
+final searchText = TextEditingController();
+
+/// koliko je ekrana otvoreno preko kartica; nova baza se menja samo kad nema nijednog
+class _Depth extends NavigatorObserver {
+  int open = 0;
+  @override
+  void didPush(Route route, Route? previousRoute) => open++;
+  @override
+  void didPop(Route route, Route? previousRoute) {
+    open--;
+    if (open <= 1) app.store.installPending();
+  }
+
+  @override
+  void didRemove(Route route, Route? previousRoute) => open--;
+}
+
+final _depth = _Depth();
+bool get atRoot => _depth.open <= 1;
 
 class CeneApp extends StatelessWidget {
   const CeneApp({super.key});
 
   @override
-  Widget build(BuildContext context) {
-    ThemeData theme(Brightness b) => ThemeData(
-          colorSchemeSeed: const Color(0xFF2E7D32),
-          brightness: b,
-          useMaterial3: true,
-        );
-    return MaterialApp(
-      title: 'Cene',
-      debugShowCheckedModeBanner: false,
-      theme: theme(Brightness.light),
-      darkTheme: theme(Brightness.dark),
-      home: ListenableBuilder(
+  Widget build(BuildContext context) => MaterialApp(
+        title: 'Cene',
+        debugShowCheckedModeBanner: false,
+        theme: ceneTheme(Brightness.light),
+        darkTheme: ceneTheme(Brightness.dark),
+        navigatorObservers: [_depth],
+        home: const Root(),
+      );
+}
+
+/// Preuzimanje cena → izbor radnji → aplikacija.
+class Root extends StatefulWidget {
+  const Root({super.key});
+  @override
+  State<Root> createState() => _RootState();
+}
+
+class _RootState extends State<Root> {
+  // odlučuje se jednom: poništen izbor svih radnji kasnije ne vraća na početak
+  late bool _picked = app.settings.selected.isNotEmpty;
+
+  @override
+  Widget build(BuildContext context) => ListenableBuilder(
         listenable: app.store,
-        builder: (context, _) => app.store.db == null ? const SetupScreen() : const HomeShell(),
-      ),
-    );
-  }
+        builder: (context, _) {
+          if (app.store.db == null) return const SetupScreen();
+          if (!_picked) return StoresScreen(onDone: () => setState(() => _picked = true));
+          return const HomeShell();
+        },
+      );
 }
 
 class HomeShell extends StatefulWidget {
@@ -47,67 +82,95 @@ class HomeShell extends StatefulWidget {
 }
 
 class _HomeShellState extends State<HomeShell> {
+  late final AppLifecycleListener _lifecycle;
+  DateTime? _checked;
+  // kartica se pravi tek kad se prvi put otvori: mapa inače odmah pita za lokaciju
+  final _opened = {0};
+
   @override
   void initState() {
     super.initState();
-    // prvo pokretanje: bez izabranih radnji nema poređenja
-    if (app.settings.selected.isEmpty) currentTab.value = 3;
-    _checkUpdate();
-  }
-
-  Future<void> _checkUpdate() async {
-    try {
-      await app.store.fetchManifest(app.settings.dbUrl);
-    } catch (e) {
-      // bez interneta aplikacija radi sa postojećom bazom; korisnik vidi razlog
-      if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('Provera novih cena nije uspela: $e')));
-      }
-      return;
-    }
-    if (app.store.updateAvailable && mounted) {
-      ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-        content: const Text('Dostupne su nove cene.'),
-        duration: const Duration(seconds: 10),
-        action: SnackBarAction(label: 'Osveži', onPressed: () => app.store.download(app.settings.dbUrl)),
-      ));
-    }
+    _lifecycle = AppLifecycleListener(onResume: refreshPrices);
+    refreshPrices();
   }
 
   @override
+  void dispose() {
+    _lifecycle.dispose();
+    super.dispose();
+  }
+
+  /// Na Wi-Fi-ju se nove cene preuzimaju same, u pozadini; na mobilnom se samo ponude (traka na početnom ekranu).
+  Future<void> refreshPrices() async {
+    final now = DateTime.now();
+    if (_checked != null && now.difference(_checked!) < const Duration(hours: 1)) return;
+    _checked = now;
+    try {
+      await app.store.fetchManifest(app.settings.dbUrl);
+    } catch (e) {
+      _checked = null; // probaj opet pri sledećem otvaranju; do tada rade sačuvane cene
+      debugPrint('provera novih cena: $e');
+      return;
+    }
+    if (app.store.updateAvailable && !await DbStore.metered()) {
+      await app.store.download(app.settings.dbUrl, install: () => atRoot);
+    }
+  }
+
+  static const _screens = [SearchScreen(), ListScreen(), MapScreen(), StoresScreen()];
+
+  @override
   Widget build(BuildContext context) {
-    return ValueListenableBuilder<int>(
-      valueListenable: currentTab,
-      builder: (context, tab, _) => Scaffold(
-        body: IndexedStack(index: tab, children: const [
-          SearchScreen(),
-          ListScreen(),
-          MapScreen(),
-          StoresScreen(),
-          SettingsScreen(),
-        ]),
-        bottomNavigationBar: NavigationBar(
-          selectedIndex: tab,
-          onDestinationSelected: (i) => currentTab.value = i,
-          destinations: [
-            const NavigationDestination(icon: Icon(Icons.search), label: 'Pretraga'),
-            NavigationDestination(
-              icon: ListenableBuilder(
-                listenable: app.list,
-                builder: (_, _) => Badge(
-                  isLabelVisible: app.list.items.isNotEmpty,
-                  label: Text('${app.list.items.length}'),
-                  child: const Icon(Icons.checklist),
-                ),
+    return ListenableBuilder(
+      listenable: Listenable.merge([currentTab, searchText]),
+      builder: (context, _) {
+        final tab = currentTab.value;
+        _opened.add(tab);
+        return PopScope(
+          canPop: tab == 0 && searchText.text.isEmpty,
+          onPopInvokedWithResult: (didPop, _) {
+            if (didPop) return;
+            if (tab == 0) {
+              FocusManager.instance.primaryFocus?.unfocus();
+              searchText.clear();
+            }
+            currentTab.value = 0;
+          },
+          child: Scaffold(
+            body: IndexedStack(index: tab, children: [
+              for (var i = 0; i < _screens.length; i++) _opened.contains(i) ? _screens[i] : const SizedBox.shrink(),
+            ]),
+            bottomNavigationBar: DecoratedBox(
+              decoration: BoxDecoration(border: Border(top: BorderSide(color: context.boje.line))),
+              child: NavigationBar(
+                selectedIndex: tab,
+                onDestinationSelected: (i) => currentTab.value = i,
+                destinations: [
+                  const NavigationDestination(icon: Icon(Icons.search), label: 'Traži'),
+                  NavigationDestination(
+                    icon: ListenableBuilder(
+                      listenable: app.list,
+                      builder: (context, _) {
+                        final n = app.list.items.where((i) => !i.done).length;
+                        return Badge(
+                          isLabelVisible: n > 0,
+                          backgroundColor: context.cs.primary,
+                          textColor: context.cs.onPrimary,
+                          label: Text('$n'),
+                          child: const Icon(Icons.checklist),
+                        );
+                      },
+                    ),
+                    label: 'Spisak',
+                  ),
+                  const NavigationDestination(icon: Icon(Icons.map_outlined), label: 'Mapa'),
+                  const NavigationDestination(icon: Icon(Icons.storefront_outlined), label: 'Radnje'),
+                ],
               ),
-              label: 'Spisak',
             ),
-            const NavigationDestination(icon: Icon(Icons.map_outlined), label: 'Mapa'),
-            const NavigationDestination(icon: Icon(Icons.storefront_outlined), label: 'Radnje'),
-            const NavigationDestination(icon: Icon(Icons.settings_outlined), label: 'Opcije'),
-          ],
-        ),
-      ),
+          ),
+        );
+      },
     );
   }
 }

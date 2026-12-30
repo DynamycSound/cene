@@ -16,7 +16,46 @@ String fmtPrice(double? p) {
   final whole = p.truncate();
   final dec = ((p - whole) * 100).round();
   final s = whole.toString().replaceAllMapped(RegExp(r'\B(?=(\d{3})+(?!\d))'), (_) => '.');
-  return dec == 0 ? '$s din' : '$s,${dec.toString().padLeft(2, '0')} din';
+  // tvrdi razmak: iznos i „din“ se nikad ne lome u dva reda
+  return dec == 0 ? '$s\u00A0din' : '$s,${dec.toString().padLeft(2, '0')}\u00A0din';
+}
+
+/// „2,8% 1 l“: broj i jedinica se ne razdvajaju u dva reda
+String keepUnits(String name) =>
+    name.replaceAllMapped(RegExp(r'(\d) (g|kg|l|dl|cl|ml|kom|m|cm|w)(?![a-zčćžšđ])', caseSensitive: false), (m) => '${m[1]}\u00A0${m[2]}');
+
+final _amount = RegExp(r'(?<![\d,.x])(?:(\d+)\s?x\s?)?(\d+(?:[.,]\d+)?)\s?(kg|g|l|dl|cl|ml)(?![a-zčćžšđ])', caseSensitive: false);
+
+/// Količina iz naziva („2x200 g“ = 0,4 kg, „1,5 l“ = 1,5 l). Null kad je nema ili kad ih je više različitih.
+///
+/// Cenu po kilogramu/litru računamo sami: lanci to polje popunjavaju različito (po kg, po komadu, po pakovanju).
+({double qty, String unit})? packSize(String name) {
+  ({double qty, String unit})? out;
+  for (final m in _amount.allMatches(name)) {
+    final n = double.tryParse(m.group(2)!.replaceAll(',', '.')) ?? 0;
+    final (unit, f) = switch (m.group(3)!.toLowerCase()) {
+      'kg' => ('kg', 1.0),
+      'g' => ('kg', 0.001),
+      'l' => ('l', 1.0),
+      'dl' => ('l', 0.1),
+      'cl' => ('l', 0.01),
+      _ => ('l', 0.001),
+    };
+    final q = n * f * (int.tryParse(m.group(1) ?? '') ?? 1);
+    if (q < 0.005 || q > 60) continue;
+    if (out != null && (out.unit != unit || (out.qty - q).abs() > 1e-6)) return null;
+    out = (qty: q, unit: unit);
+  }
+  return out;
+}
+
+/// „259,96 din/kg“; null kad količina nije poznata ili je već tačno 1 kg / 1 l
+String? perUnit(String name, double price) {
+  final s = packSize(name);
+  if (s == null || (s.qty - 1).abs() < 1e-6) return null;
+  final v = price / s.qty;
+  // iznad 100 din pare ne znače ništa
+  return '${fmtPrice(v >= 100 ? v.roundToDouble() : v)}/${s.unit}';
 }
 
 Color parseColor(String? hex) {
@@ -49,10 +88,16 @@ class ProductHit {
   /// najniža cena među izabranim radnjama (null = nema ga ni u jednoj izabranoj)
   final double? bestSelected;
   final double bestAll;
+  /// sličica kategorije za proizvod bez fotografije
+  final String? group;
   /// broj izabranih lanaca koji imaju proizvod
   final int offers;
+  /// najpovoljnija ponuda među izabranim radnjama (popunjava [PriceDb.withBest])
+  Offer? best;
+  /// pravi barkod; interne oznake („v:banana“, „x:…“) se ne prikazuju
+  bool get hasBarcode => !ean.contains(':') && ean.length >= 8;
   ProductHit({required this.id, required this.ean, required this.name, required this.brand,
-      required this.unit, this.image, this.imageBig, required this.nChains, this.bestSelected,
+      required this.unit, this.image, this.imageBig, this.group, required this.nChains, this.bestSelected,
       required this.bestAll, required this.offers});
 }
 
@@ -72,7 +117,7 @@ class Offer {
 
   bool get onSale {
     final t = todayInt();
-    return salePrice != null && (saleFrom == null || saleFrom! <= t) && (saleTo == null || saleTo! >= t);
+    return salePrice != null && salePrice! < price && (saleFrom == null || saleFrom! <= t) && (saleTo == null || saleTo! >= t);
   }
 
   double get effective => onSale ? salePrice! : price;
@@ -88,14 +133,15 @@ class ChainOffer {
   Offer get best => offers.first;
   bool get varies => offers.last.effective - offers.first.effective >= 0.01;
 
-  /// „ova cena: Shop and Go · drugde do 209,99 din“ kad cena zavisi od vrste radnje
+  /// „U radnjama Shop and Go. Drugde do 209,99 din“ kad cena zavisi od vrste radnje
   String? get formatNote {
     if (!varies) return null;
     final at = {
       for (final o in offers)
         if (o.effective - best.effective < 0.01 && o.formatName != null) o.formatName!,
     };
-    return '${at.isEmpty ? '' : 'ova cena: ${at.join(', ')} · '}drugde do ${fmtPrice(offers.last.effective)}';
+    final max = fmtPrice(offers.last.effective);
+    return at.isEmpty || at.length > 3 ? 'U nekim radnjama do $max' : 'Samo ${at.join(', ')}, drugde do $max';
   }
 }
 

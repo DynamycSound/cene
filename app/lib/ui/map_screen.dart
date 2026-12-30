@@ -10,6 +10,7 @@ import 'package:vector_tile_renderer/vector_tile_renderer.dart' as vtr;
 import '../app_state.dart';
 import '../data/location.dart';
 import '../data/models.dart';
+import 'theme.dart';
 import 'widgets.dart';
 
 /// Mapa izabranih radnji (vektorska mapa OpenFreeMap, podaci OpenStreetMap). Sa [productId] prikazuje cenu tog proizvoda po radnji.
@@ -27,27 +28,29 @@ class _MapScreenState extends State<MapScreen> {
   List<Store> _stores = [];
   Map<int, Offer> _priceByFormat = {};
   Map<int, Offer> _cheapestByChain = {};
-  LatLng? _me;
+  LatLng? _me = Locator.last;
   String? _problem;
   Future<bool> Function()? _fix;
   late final AppLifecycleListener _lifecycle;
   bool _ready = false;
+  bool _far = true; // udaljen pogled: tačke umesto logotipa
 
   static const _serbia = LatLng(44.2, 20.9);
 
   // svetla, mirna podloga bez kućnih brojeva i oznaka radnji – na njoj se vide samo naše radnje
-  static const _styleUrl = 'https://tiles.openfreemap.org/styles/positron';
-  static Future<Style>? _style;
-  late Future<Style> _styleFuture = _style ??= _loadStyle();
+  static String _styleUrl(bool dark) => 'https://tiles.openfreemap.org/styles/${dark ? 'dark' : 'positron'}';
+  static final _styles = <bool, Future<Style>>{};
+  static const _lift = ColorFilter.matrix([2.1, 0, 0, 0, 4, 0, 2.1, 0, 0, 6, 0, 0, 2.1, 0, 5, 0, 0, 0, 1, 0]);
 
-  void _retryStyle() => setState(() => _styleFuture = _style = _loadStyle());
+  void _retryStyle(bool dark) => setState(() => _styles[dark] = _loadStyle(_styleUrl(dark)));
 
   /// Stil sa nazivima samo latinicom: originalni ispisuje „Čačak Чачак“ (latinica + ćirilica).
-  static Future<Style> _loadStyle() async {
-    final base = await StyleReader(uri: _styleUrl).read();
-    final r = await http.get(Uri.parse(_styleUrl));
-    if (r.statusCode != 200) throw http.ClientException('stil mape: HTTP ${r.statusCode}', Uri.parse(_styleUrl));
+  static Future<Style> _loadStyle(String url) async {
+    final base = await StyleReader(uri: url).read();
+    final r = await http.get(Uri.parse(url));
+    if (r.statusCode != 200) throw http.ClientException('stil mape: HTTP ${r.statusCode}', Uri.parse(url));
     final json = jsonDecode(utf8.decode(r.bodyBytes)) as Map<String, dynamic>;
+    json['id'] = url; // ključ keša pločica: bez njega tamna i svetla mapa dele iste slike
     for (final l in (json['layers'] as List).cast<Map<String, dynamic>>()) {
       final layout = l['layout'] as Map<String, dynamic>?;
       if (layout != null && jsonEncode(layout['text-field']).contains('name:nonlatin')) {
@@ -65,7 +68,7 @@ class _MapScreenState extends State<MapScreen> {
     app.settings.addListener(_load);
     // posle povratka iz podešavanja lokacije pokušaj ponovo
     _lifecycle = AppLifecycleListener(onResume: () {
-      if (_me == null) _locate();
+      if (_me == null) _locate(ask: false);
     });
     _load();
     _locate();
@@ -78,8 +81,8 @@ class _MapScreenState extends State<MapScreen> {
     super.dispose();
   }
 
-  Future<void> _locate() async {
-    final r = await Locator.current();
+  Future<void> _locate({bool ask = true}) async {
+    final r = await Locator.current(ask: ask);
     if (!mounted) return;
     setState(() {
       _me = r.pos;
@@ -124,31 +127,38 @@ class _MapScreenState extends State<MapScreen> {
     final c = db.chains[s.chainId]!;
     final o = _offerFor(s);
     final d = _me == null ? null : Locator.km(_me!, s.lat, s.lon);
-    showModalBottomSheet(
+    final name = s.name.isEmpty ? c.name : s.name;
+    final address = [s.address, s.city].where((x) => x.isNotEmpty).join(', ');
+    showModalBottomSheet<void>(
       context: context,
       builder: (ctx) => SafeArea(
         child: Padding(
-          padding: const EdgeInsets.all(16),
-          child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
+          padding: const EdgeInsets.fromLTRB(side, 0, side, side),
+          child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
             Row(children: [
-              ChainLogo(c, size: 32),
-              const SizedBox(width: 10),
-              Expanded(child: Text(s.name.isEmpty ? c.name : s.name, style: Theme.of(ctx).textTheme.titleLarge)),
+              ChainLogo(c, size: 48),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                  Text(name, style: ctx.txt.titleLarge),
+                  Text([if (d != null) fmtKm(d), if (address.isNotEmpty) address].join(', '),
+                      style: ctx.txt.bodyMedium?.copyWith(color: ctx.boje.muted)),
+                ]),
+              ),
             ]),
-            const SizedBox(height: 4),
-            Text([s.address, s.city].where((x) => x.isNotEmpty).join(', ')),
-            if (d != null) Text('${d.toStringAsFixed(1)} km od tebe'),
-            if (s.formatId != null && db.formatName(s.formatId!) != null) Text('Vrsta radnje: ${db.formatName(s.formatId!)}'),
             if (o != null) ...[
-              const SizedBox(height: 8),
-              Row(children: [Expanded(child: Text(widget.title ?? '')), PriceText(o)]),
+              gapM,
+              Row(children: [
+                Expanded(child: Text(widget.title ?? '', maxLines: 2, overflow: TextOverflow.ellipsis)),
+                const SizedBox(width: 12),
+                PriceText(o),
+              ]),
             ],
-            const SizedBox(height: 12),
-            FilledButton.icon(
-              icon: const Icon(Icons.directions),
-              label: const Text('Navigacija'),
-              onPressed: () => openUrl(ctx,
-                  'geo:${s.lat},${s.lon}?q=${s.lat},${s.lon}(${Uri.encodeComponent(s.name.isEmpty ? c.name : s.name)})'),
+            gapM,
+            FilledButton(
+              onPressed: () =>
+                  openUrl(ctx, 'geo:${s.lat},${s.lon}?q=${s.lat},${s.lon}(${Uri.encodeComponent(name)})'),
+              child: const Text('Vodi me tamo'),
             ),
           ]),
         ),
@@ -156,19 +166,45 @@ class _MapScreenState extends State<MapScreen> {
     );
   }
 
+  static const _radii = [0.0, 2.0, 5.0, 10.0, 25.0];
+
   @override
   Widget build(BuildContext context) {
     final db = app.store.db!;
     final radius = app.settings.radiusKm;
+    final dark = Theme.of(context).brightness == Brightness.dark;
     final visible = (_me != null && radius > 0)
         ? _stores.where((s) => Locator.km(_me!, s.lat, s.lon) <= radius).toList()
-        : _stores;
+        : [..._stores];
     final prices = [for (final s in visible) ?_offerFor(s)?.effective];
+    // najjeftinije se crtaju poslednje, da ih druge oznake ne prekriju
+    visible.sort((a, b) => (_offerFor(b)?.effective ?? 0).compareTo(_offerFor(a)?.effective ?? 0));
     final cheapest = prices.isEmpty ? null : prices.reduce((a, b) => a < b ? a : b);
     return Scaffold(
-      appBar: AppBar(title: Text(widget.title ?? 'Mapa radnji')),
-      floatingActionButton: FloatingActionButton.small(
+      appBar: AppBar(title: Text(widget.title ?? 'Mapa'), actions: [
+        if (_me != null)
+          PopupMenuButton<double>(
+            tooltip: 'Koliko daleko',
+            initialValue: radius,
+            onSelected: app.settings.setRadius,
+            itemBuilder: (_) => [
+              for (final r in _radii) PopupMenuItem(value: r, child: Text(r == 0 ? 'Sve radnje' : 'Do ${r.round()} km')),
+            ],
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: side, vertical: 12),
+              child: Row(mainAxisSize: MainAxisSize.min, children: [
+                Text(radius == 0 ? 'Sve radnje' : 'Do ${radius.round()} km',
+                    style: context.txt.titleSmall?.copyWith(color: context.cs.primary)),
+                Icon(Icons.expand_more, size: 20, color: context.cs.primary),
+              ]),
+            ),
+          ),
+      ]),
+      floatingActionButton: FloatingActionButton(
         tooltip: 'Moja lokacija',
+        elevation: 2,
+        backgroundColor: context.cs.surfaceContainerLow,
+        foregroundColor: context.cs.primary,
         onPressed: _locate,
         child: const Icon(Icons.my_location),
       ),
@@ -178,43 +214,42 @@ class _MapScreenState extends State<MapScreen> {
           options: MapOptions(
             initialCenter: _me ?? Locator.last ?? _serbia,
             initialZoom: (_me ?? Locator.last) != null ? 13 : 7,
-            onMapReady: () => _ready = true,
-            backgroundColor: const Color(0xFFF2F3F0),
+            onMapReady: () {
+              _ready = true;
+              final far = _map.camera.zoom < 11;
+              if (far != _far) setState(() => _far = far);
+            },
+            onPositionChanged: (cam, _) {
+              final far = cam.zoom < 11;
+              if (far != _far) setState(() => _far = far);
+            },
+            backgroundColor: dark ? const Color(0xFF0E0E0E) : const Color(0xFFF2F3F0),
             maxZoom: 19,
             minZoom: 6,
             interactionOptions: const InteractionOptions(flags: InteractiveFlag.all & ~InteractiveFlag.rotate),
           ),
           children: [
             FutureBuilder<Style>(
-              future: _styleFuture,
+              future: _styles[dark] ??= _loadStyle(_styleUrl(dark)),
               builder: (context, snap) {
                 final st = snap.data;
-                if (snap.hasError) {
-                  return Center(
-                    child: Card(
-                      child: Padding(
-                        padding: const EdgeInsets.all(12),
-                        child: Row(mainAxisSize: MainAxisSize.min, children: [
-                          const Flexible(child: Text('Mapa nije učitana (nema interneta?).')),
-                          TextButton(onPressed: _retryStyle, child: const Text('Pokušaj ponovo')),
-                        ]),
-                      ),
-                    ),
-                  );
-                }
                 if (st == null) return const SizedBox.shrink();
-                return VectorTileLayer(theme: st.theme, sprites: st.sprites, tileProviders: st.providers);
+                final layer = VectorTileLayer(theme: st.theme, sprites: st.sprites, tileProviders: st.providers);
+                // tamni stil je skoro crn; ulice se pojačaju da se vide i napolju
+                return dark ? ColorFiltered(colorFilter: _lift, child: layer) : layer;
               },
             ),
             MarkerLayer(markers: [
               for (final s in visible)
                 Marker(
                   point: LatLng(s.lat, s.lon),
-                  width: widget.productId != null ? 104 : 40,
-                  height: 40,
+                  width: _far ? 28 : (widget.productId != null ? 112 : 44),
+                  height: _far ? 28 : 44,
                   child: GestureDetector(
                     onTap: () => _showStore(s),
-                    child: _pin(db.chains[s.chainId]!, _offerFor(s), cheapest),
+                    child: _far
+                        ? _dot(db.chains[s.chainId]!, _offerFor(s), cheapest)
+                        : _pin(db.chains[s.chainId]!, _offerFor(s), cheapest),
                   ),
                 ),
               if (_me != null)
@@ -222,7 +257,8 @@ class _MapScreenState extends State<MapScreen> {
                   point: _me!,
                   width: 44,
                   height: 44,
-                  child: Container(
+                  child: IgnorePointer(
+                      child: Container(
                     alignment: Alignment.center,
                     decoration: BoxDecoration(color: Colors.blue.withValues(alpha: 0.18), shape: BoxShape.circle),
                     child: Container(
@@ -235,13 +271,15 @@ class _MapScreenState extends State<MapScreen> {
                         boxShadow: const [BoxShadow(color: Colors.black26, blurRadius: 4)],
                       ),
                     ),
-                  ),
+                  )),
                 ),
             ]),
             // licenca traži navođenje izvora: sklopljeno u malo (i) dugme, kao u MapLibre aplikacijama
             RichAttributionWidget(
               showFlutterMapAttribution: false,
               alignment: AttributionAlignment.bottomLeft,
+              openButton: (context, open) => IconButton(
+                  tooltip: 'Izvori mape', onPressed: open, icon: Icon(Icons.info_outline, size: 20, color: context.boje.muted)),
               attributions: [
                 TextSourceAttribution('OpenFreeMap', onTap: () => openUrl(context, 'https://openfreemap.org')),
                 TextSourceAttribution('© OpenMapTiles', onTap: () => openUrl(context, 'https://openmaptiles.org')),
@@ -251,23 +289,47 @@ class _MapScreenState extends State<MapScreen> {
             ),
           ],
         ),
+        FutureBuilder<Style>(
+          future: _styles[dark],
+          builder: (context, snap) {
+            if (!snap.hasError || snap.connectionState != ConnectionState.done) return const SizedBox.shrink();
+            debugPrint('mapa: ${snap.error}');
+            return Positioned(
+              left: 12,
+              right: 12,
+              bottom: 88,
+              child: Material(
+                color: context.cs.surfaceContainerLow,
+                borderRadius: BorderRadius.circular(14),
+                child: ErrorLine('Mapa nije učitana. Proveri internet.', retry: () => _retryStyle(dark)),
+              ),
+            );
+          },
+        ),
         if (_problem != null || visible.isEmpty)
           Positioned(
             left: 12,
             right: 12,
             top: 12,
-            child: Card(
+            child: Material(
+              color: context.cs.surfaceContainerLow,
+              borderRadius: BorderRadius.circular(14),
               child: Padding(
-                padding: const EdgeInsets.all(12),
+                padding: const EdgeInsets.fromLTRB(16, 8, 8, 8),
                 child: Row(children: [
                   Expanded(
-                    child: Text([
-                      ?_problem,
-                      if (visible.isEmpty)
-                        _stores.isEmpty
-                            ? 'Nema radnji na mapi za izabrane lance (lokacije su iz OpenStreetMap-a).'
-                            : 'Nema radnji u radijusu od ${radius.round()} km.',
-                    ].join('\n')),
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(vertical: 6),
+                      child: Text([
+                        ?_problem,
+                        if (visible.isEmpty)
+                          _stores.isEmpty
+                              ? (app.settings.selected.isEmpty
+                                  ? 'Izaberi radnje u kojima kupuješ, pa će se videti ovde.'
+                                  : 'Za ove lance nema lokacija na mapi.')
+                              : 'Nema tvojih radnji do ${radius.round()} km.',
+                      ].join('\n')),
+                    ),
                   ),
                   if (_problem != null && _fix != null) TextButton(onPressed: _fix, child: const Text('Uključi')),
                 ]),
@@ -275,6 +337,21 @@ class _MapScreenState extends State<MapScreen> {
             ),
           ),
       ]),
+    );
+  }
+
+  Widget _dot(Chain c, Offer? o, double? cheapest) {
+    final best = o != null && cheapest != null && o.effective <= cheapest;
+    return Center(
+      child: Container(
+        width: best ? 16 : 12,
+        height: best ? 16 : 12,
+        decoration: BoxDecoration(
+          color: o == null ? c.color : (best ? const Color(0xFF17803D) : const Color(0xFF7A817C)),
+          shape: BoxShape.circle,
+          border: Border.all(color: Colors.white, width: 1.5),
+        ),
+      ),
     );
   }
 
@@ -296,15 +373,16 @@ class _MapScreenState extends State<MapScreen> {
         height: 32,
         padding: const EdgeInsets.fromLTRB(3, 3, 10, 3),
         decoration: BoxDecoration(
-          color: best ? const Color(0xFF188038) : Colors.white,
+          color: best ? const Color(0xFF17803D) : Colors.white,
           borderRadius: BorderRadius.circular(16),
           boxShadow: _shadow,
         ),
         child: Row(mainAxisSize: MainAxisSize.min, children: [
           ClipRRect(borderRadius: BorderRadius.circular(13), child: ChainLogo(c, size: 26)),
           const SizedBox(width: 6),
-          Text(fmtPrice(o.effective).replaceAll(' din', ''),
-              style: TextStyle(color: fg, fontWeight: FontWeight.w700, fontSize: 13)),
+          Text(fmtPrice(o.effective).replaceAll('\u00A0din', ''),
+              textScaler: TextScaler.noScaling,
+              style: TextStyle(color: fg, fontWeight: FontWeight.w700, fontSize: 14)),
         ]),
       ),
     );

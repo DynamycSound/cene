@@ -1,6 +1,7 @@
 import 'package:sqflite/sqflite.dart';
 
 import '../util/fold.dart';
+import 'categories.dart';
 import 'models.dart';
 
 /// Lokalna baza cena (cene.sqlite koju pravi pipeline/GitHub Actions). Samo za čitanje.
@@ -10,6 +11,9 @@ class PriceDb {
   final Map<int, Format> formats = {};
   final Map<String, String> meta = {};
   final Map<int, List<Format>> formatsOfChain = {};
+  /// zvaničan naziv kategorije -> id-evi u bazi
+  final Map<String, Set<int>> categoryIds = {};
+  final Map<int, String> _groupOf = {}; // kategorija -> sličica grupe
 
   PriceDb._(this.db);
 
@@ -37,6 +41,17 @@ class PriceDb {
       formats[f.id] = f;
       formatsOfChain.putIfAbsent(f.chainId, () => []).add(f);
     }
+    for (final r in await db.query('categories')) {
+      final c = officialCategory((r['name'] ?? '') as String);
+      if (c != null) categoryIds.putIfAbsent(c, () => {}).add(r['id'] as int);
+    }
+    for (final g in categoryGroups) {
+      for (final n in g.categories) {
+        for (final id in categoryIds[n] ?? const <int>{}) {
+          _groupOf[id] = g.image;
+        }
+      }
+    }
   }
 
   String get builtAt => meta['built_at'] ?? '';
@@ -63,7 +78,7 @@ class PriceDb {
 
   /// cena sa akcijom ako akcija važi danas
   static String _effSql(int today) =>
-      'CASE WHEN pr.sale_price IS NOT NULL AND (pr.sale_from IS NULL OR pr.sale_from <= $today) '
+      'CASE WHEN pr.sale_price < pr.price AND (pr.sale_from IS NULL OR pr.sale_from <= $today) '
       'AND (pr.sale_to IS NULL OR pr.sale_to >= $today) THEN pr.sale_price ELSE pr.price END';
 
   String _chainOfSelected(Set<int> selected) {
@@ -82,6 +97,7 @@ class PriceDb {
         unit: (r['unit'] ?? '') as String,
         image: r['image'] as String?,
         imageBig: r['image_big'] as String?,
+        group: _groupOf[r['category_id']],
         nChains: (r['n_chains'] ?? 0) as int,
         bestSelected: (r['best_sel'] as num?)?.toDouble(),
         bestAll: ((r['best_all'] ?? 0) as num).toDouble(),
@@ -90,7 +106,7 @@ class PriceDb {
 
   String _hitSelect(Set<int> selected) {
     final eff = _effSql(todayInt());
-    return 'SELECT p.id, p.ean, p.name, p.brand, p.unit, p.image, p.image_big, p.n_chains, '
+    return 'SELECT p.id, p.ean, p.name, p.brand, p.unit, p.image, p.image_big, p.category_id, p.n_chains, '
         'MIN(CASE WHEN pr.format_id IN (${_ids(selected)}) THEN $eff END) AS best_sel, '
         'MIN($eff) AS best_all, '
         // broj različitih izabranih lanaca (Maxi i Mega Maxi su jedan lanac); format→lanac je ugrađen u upit,
@@ -107,7 +123,7 @@ class PriceDb {
     if (digits.length >= 8 && digits.length == q.replaceAll(' ', '').length) {
       final rows = await db.rawQuery(
           '${_hitSelect(selected)} WHERE p.ean = ? GROUP BY p.id', [digits.replaceFirst(RegExp(r'^0+'), '')]);
-      return rows.map(_hit).toList();
+      return withBest(rows.map(_hit).toList(), selected);
     }
     final toks = searchTokens(q);
     if (toks.isEmpty) return [];
@@ -115,13 +131,71 @@ class PriceDb {
     // rang: koliko celih reči upita se javlja kao reč u nazivu (search je ' '-odvojen)
     final words = queryWords(q);
     final whole = words.map((_) => "((' ' || p.search || ' ') LIKE ?)").join(' + ');
+    // „mleko“ znači obično mleko: čokoladno, kiselo, u prahu… idu posle, osim ako su baš tražena
+    final other = [
+      for (final w in _variants[words.firstOrNull ?? ''] ?? const <String>[])
+        if (!words.any((q) => q.startsWith(w))) w,
+    ];
+    final variant = other.isEmpty ? '' : "(${other.map((w) => "(' ' || p.search) LIKE '% $w%'").join(' OR ')}), ";
     final args = <Object>[...toks.map((t) => '%$t%'), ...words.map((w) => '% $w %'), '${toks.first}%'];
     final rows = await db.rawQuery(
         '${_hitSelect(selected)} WHERE $where GROUP BY p.id '
-        'ORDER BY best_sel IS NULL, ($whole) DESC, (p.search LIKE ?) DESC, p.n_chains DESC, length(p.name) '
+        'ORDER BY best_sel IS NULL, ($whole) DESC, $variant(p.search LIKE ?) DESC, p.n_chains DESC, length(p.name) '
         'LIMIT $limit',
         args);
-    return rows.map(_hit).toList();
+    return withBest(rows.map(_hit).toList(), selected);
+  }
+
+  /// druge vrste onoga što se obično misli pod tom rečju
+  static const _variants = {
+    'mleko': ['cok', 'kakao', 'jagod', 'vanil', 'kisel', 'prah', 'soj', 'badem', 'ovs', 'kokos', 'kozje', 'lice', 'telo', 'sunc', 'cisc'],
+    'voda': ['kolonj', 'lice', 'usta', 'toalet', 'destil', 'micel', 'ruz', 'oksigen', 'parfem', 'gazir'],
+    'ulje': ['motor', 'telo', 'kosu', 'lice', 'masaz', 'etar', 'bebi', 'baby', 'tunj', 'brad', 'sard'],
+    'kafa': ['3u1', '2u1', '3in1', '3 in', 'keks', 'sladoled', 'kaps'],
+    'jaja': ['cok', 'kinder', 'iznen', 'uskr', 'testen'],
+    'secer': ['vanil', 'prah', 'bez', 'bombon'],
+  };
+
+  /// dopuni proizvode najpovoljnijom ponudom iz izabranih radnji (logo i akcija u listi)
+  Future<List<ProductHit>> withBest(List<ProductHit> hits, Set<int> selected) async {
+    final all = await offersFor(hits.map((h) => h.id));
+    for (final h in hits) {
+      h.best = (all[h.id] ?? const <Offer>[]).where((o) => selected.contains(o.formatId)).firstOrNull;
+    }
+    return hits;
+  }
+
+  /// Proizvodi iz kategorija koje se prodaju u izabranim radnjama; prvo ono što drži najviše lanaca.
+  Future<List<ProductHit>> byCategory(Iterable<String> names, Set<int> selected, {int limit = 120}) async {
+    final ids = {for (final n in names) ...?categoryIds[n]};
+    if (ids.isEmpty || selected.isEmpty) return [];
+    final rows = await db.rawQuery(
+        '${_hitSelect(selected)} WHERE p.id IN (SELECT id FROM products WHERE category_id IN (${_ids(ids)}) '
+        'ORDER BY n_chains DESC LIMIT ${limit * 6}) GROUP BY p.id HAVING best_sel IS NOT NULL '
+        'ORDER BY n_offers DESC, p.n_chains DESC LIMIT $limit');
+    return withBest(rows.map(_hit).toList(), selected);
+  }
+
+  /// Prava sniženja: akcija koja važi danas, a proizvod nije nigde među izabranim radnjama jeftiniji.
+  Future<List<ProductHit>> deals(Set<int> selected, {int limit = 12}) async {
+    final cats = {for (final g in categoryGroups) for (final n in g.categories) ...?categoryIds[n]};
+    if (selected.isEmpty || cats.isEmpty) return [];
+    final t = todayInt();
+    final rows = await db.rawQuery(
+        'SELECT pr.product_id id, MIN(pr.sale_price / pr.price) r FROM prices pr JOIN products p ON p.id = pr.product_id '
+        'WHERE pr.format_id IN (${_ids(selected)}) AND pr.sale_price BETWEEN pr.price * 0.4 AND pr.price * 0.8 '
+        'AND (pr.sale_from IS NULL OR pr.sale_from <= $t) AND pr.sale_to >= $t '
+        'AND p.n_chains >= 8 AND p.category_id IN (${_ids(cats)}) GROUP BY pr.product_id ORDER BY r LIMIT ${limit * 8}');
+    final ids = [for (final r in rows) r['id'] as int];
+    if (ids.isEmpty) return [];
+    final hits = (await db.rawQuery('${_hitSelect(selected)} WHERE p.id IN (${_ids(ids)}) GROUP BY p.id')).map(_hit).toList();
+    await withBest(hits, selected);
+    hits.removeWhere((h) => h.best == null || !h.best!.onSale || h.best!.salePrice! > h.best!.price * 0.8);
+    double ratio(ProductHit h) => h.best!.salePrice! / h.best!.price;
+    // slični proizvodi (isti brend) ne treba da zauzmu ceo spisak
+    hits.sort((a, b) => ratio(a).compareTo(ratio(b)));
+    final perBrand = <String, int>{};
+    return hits.where((h) => (perBrand[h.brand] = (perBrand[h.brand] ?? 0) + 1) <= 2 || h.brand.isEmpty).take(limit).toList();
   }
 
   Future<ProductHit?> product(int id, Set<int> selected) async {
@@ -171,8 +245,8 @@ class PriceDb {
     final rows = await db.rawQuery('SELECT * FROM stores WHERE chain_id IN (${_ids(chainIds)})');
     return [
       for (final r in rows)
-        Store(r['id'] as int, r['chain_id'] as int, r['format_id'] as int?, (r['name'] ?? '') as String,
-            (r['address'] ?? '') as String, (r['city'] ?? '') as String,
+        Store(r['id'] as int, r['chain_id'] as int, r['format_id'] as int?, toLatin((r['name'] ?? '') as String),
+            toLatin((r['address'] ?? '') as String), toLatin((r['city'] ?? '') as String),
             (r['lat'] as num).toDouble(), (r['lon'] as num).toDouble()),
     ];
   }

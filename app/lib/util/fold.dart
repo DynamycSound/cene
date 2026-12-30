@@ -36,3 +36,22 @@ List<String> searchTokens(String query) {
   }
   return out;
 }
+
+const _cyr = 'абвгдђежзијклљмнњопрстћуфхцчџш';
+const _lat = ['a', 'b', 'v', 'g', 'd', 'đ', 'e', 'ž', 'z', 'i', 'j', 'k', 'l', 'lj', 'm', 'n', 'nj', 'o', 'p', 'r', 's', 't', 'ć', 'u', 'f', 'h', 'c', 'č', 'dž', 'š'];
+
+/// „Градско шеталиште“ -> „Gradsko šetalište“ (adrese sa OpenStreetMap-a su pola ćirilicom)
+String toLatin(String s) {
+  final b = StringBuffer();
+  for (final ch in s.split('')) {
+    final low = ch.toLowerCase();
+    final i = _cyr.indexOf(low);
+    if (i < 0) {
+      b.write(ch);
+    } else {
+      final l = _lat[i];
+      b.write(ch == low ? l : l[0].toUpperCase() + l.substring(1));
+    }
+  }
+  return b.toString();
+}

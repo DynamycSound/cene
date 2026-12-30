@@ -5,6 +5,7 @@ import '../agent/openrouter.dart';
 import '../app_state.dart';
 import '../data/models.dart';
 import 'product_screen.dart';
+import 'theme.dart';
 import 'web_product_screen.dart';
 import 'widgets.dart';
 
@@ -15,6 +16,13 @@ class _Msg {
   final AgentReply? reply;
   final bool error;
   _Msg(this.user, this.text, {this.products = const [], this.reply, this.error = false});
+}
+
+class AgentScreen extends StatelessWidget {
+  const AgentScreen({super.key});
+  @override
+  Widget build(BuildContext context) =>
+      Scaffold(appBar: AppBar(title: const Text('AI pomoćnik')), body: const SafeArea(top: false, child: AgentView()));
 }
 
 /// AI agent: pitanje običnim rečima, odgovor sa karticama proizvoda (cene iz lokalne baze).
@@ -60,11 +68,14 @@ class _AgentViewState extends State<AgentView> {
         final p = await db.product(id, sel);
         if (p != null) products.add(p);
       }
-      setState(() => _msgs.add(_Msg(false, r.text.isEmpty ? '(model nije vratio tekst)' : r.text, products: products, reply: r)));
+      await db.withBest(products, sel);
+      if (!mounted) return;
+      setState(() => _msgs.add(_Msg(false, r.text.isEmpty ? 'Nema odgovora. Pokušaj drugačije pitanje.' : r.text, products: products, reply: r)));
     } on OpenRouterError catch (e) {
       setState(() => _msgs.add(_Msg(false, e.toString(), error: true)));
     } catch (e) {
-      setState(() => _msgs.add(_Msg(false, 'Greška: $e', error: true)));
+      debugPrint('AI: $e');
+      setState(() => _msgs.add(_Msg(false, 'Nije uspelo. Pokušaj ponovo.', error: true)));
     } finally {
       if (mounted) setState(() => _busy = false);
       _toEnd();
@@ -91,9 +102,10 @@ class _AgentViewState extends State<AgentView> {
     return Column(children: [
       Expanded(
         child: _msgs.isEmpty
-            ? EmptyHint(Icons.auto_awesome,
-                'Pitaj, npr: „Treba mi mleko, hleb i jaja – gde je najjeftinije?“ ili „najjeftiniji airfryer“.\n\n'
-                'Model: ${app.settings.modelId}')
+            ? const EmptyHint(
+                picture: 'mleko',
+                title: 'Šta kupuješ?',
+                text: 'Napiši običnim rečima, npr. „Treba mi mleko, hleb i jaja, gde je najjeftinije?“')
             : ListView.builder(
                 controller: _scroll,
                 padding: const EdgeInsets.symmetric(vertical: 8),
@@ -114,11 +126,11 @@ class _AgentViewState extends State<AgentView> {
                 maxLines: 4,
                 textInputAction: TextInputAction.send,
                 onSubmitted: (_) => _send(),
-                decoration: const InputDecoration(hintText: 'Šta kupuješ?', border: OutlineInputBorder()),
+                decoration: const InputDecoration(hintText: 'Napiši pitanje'),
               ),
             ),
             const SizedBox(width: 8),
-            IconButton.filled(onPressed: _busy ? null : _send, icon: const Icon(Icons.send)),
+            IconButton.filled(tooltip: 'Pošalji', onPressed: _busy ? null : _send, icon: const Icon(Icons.send)),
           ]),
         ),
       ),
@@ -144,43 +156,32 @@ class _AgentViewState extends State<AgentView> {
         constraints: BoxConstraints(maxWidth: MediaQuery.of(context).size.width * (m.user ? 0.8 : 0.95)),
         decoration: BoxDecoration(
           color: m.user
-              ? t.colorScheme.primaryContainer
-              : (m.error ? t.colorScheme.errorContainer : t.colorScheme.surfaceContainerHigh),
+              ? context.cs.secondaryContainer
+              : (m.error ? t.colorScheme.errorContainer : Colors.transparent),
           borderRadius: BorderRadius.circular(16),
         ),
         padding: const EdgeInsets.all(12),
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
           SelectableText(m.text),
-          if (r != null && r.toolLog.isNotEmpty)
-            Padding(
-              padding: const EdgeInsets.only(top: 6),
-              child: Text('alati: ${r.toolLog.join(' → ')}', style: t.textTheme.labelSmall?.copyWith(color: t.colorScheme.outline)),
-            ),
           if (m.products.isNotEmpty) ...[
             const SizedBox(height: 8),
-            Card(
-              margin: EdgeInsets.zero,
-              child: Column(children: [
-                for (final p in m.products)
-                  ProductTile(p,
-                      onTap: () => Navigator.push(
-                          context, MaterialPageRoute(builder: (_) => ProductScreen(productId: p.id)))),
-              ]),
-            ),
+            Column(children: [
+              for (final p in m.products)
+                ProductTile(p,
+                    onTap: () => Navigator.push(
+                        context, MaterialPageRoute(builder: (_) => ProductScreen(productId: p.id)))),
+            ]),
           ],
           if (r != null && r.web.isNotEmpty) ...[
             const SizedBox(height: 8),
-            Card(
-              margin: EdgeInsets.zero,
-              child: Column(children: [
-                for (final w in r.web.take(6))
-                  WebProductTile(w,
-                      chain: db.chainBySlug(w.shop),
-                      shopName: db.chainBySlug(w.shop)?.name ?? w.shop,
-                      onTap: () => Navigator.push(
-                          context, MaterialPageRoute(builder: (_) => WebProductScreen(product: w)))),
-              ]),
-            ),
+            Column(children: [
+              for (final w in r.web.take(6))
+                WebProductTile(w,
+                    chain: db.chainBySlug(w.shop),
+                    shopName: db.chainBySlug(w.shop)?.name ?? w.shop,
+                    onTap: () => Navigator.push(
+                        context, MaterialPageRoute(builder: (_) => WebProductScreen(product: w)))),
+            ]),
           ],
         ]),
       ),

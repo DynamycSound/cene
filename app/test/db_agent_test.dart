@@ -5,6 +5,7 @@ import 'dart:io';
 
 import 'package:cene/agent/agent.dart';
 import 'package:cene/agent/openrouter.dart';
+import 'package:cene/data/categories.dart';
 import 'package:cene/data/db.dart';
 import 'package:cene/data/models.dart';
 import 'package:cene/data/settings.dart';
@@ -59,6 +60,33 @@ void main() {
         reason: top.map((h) => h.name).join(' | '));
     // ignore: avoid_print
     print('pretraga "mleko 2,8": ${hits.length} rezultata za ${sw.elapsedMilliseconds} ms; prvi: ${hits.first.name} ${hits.first.bestSelected}');
+  }, skip: skip);
+
+  test('„mleko“ daje obično mleko, sa najboljom ponudom iz izabranih radnji', () async {
+    final sel = settings.selectedFormatIds(db);
+    final hits = await db.search('mleko', sel);
+    for (final h in hits.take(8)) {
+      expect(h.name.toLowerCase(), allOf(isNot(contains('čoko')), isNot(contains('kiselo'))), reason: h.name);
+      expect(h.best!.effective, closeTo(h.bestSelected!, 0.001));
+      expect(sel, contains(h.best!.formatId));
+    }
+  }, skip: skip);
+
+  test('svaka kategorija na početnom ekranu ima proizvode iz izabranih radnji', () async {
+    final sel = settings.selectedFormatIds(db);
+    for (final g in categoryGroups) {
+      for (final e in g.parts.entries) {
+        final h = await db.byCategory([e.value], sel);
+        expect(h, isNotEmpty, reason: e.key);
+        expect(h.every((p) => p.best != null), isTrue);
+      }
+    }
+  }, skip: skip);
+
+  test('sniženja su prava: važe danas i niža su od redovne cene', () async {
+    final d = await db.deals(settings.selectedFormatIds(db));
+    expect(d, isNotEmpty);
+    expect(d.every((h) => h.best!.onSale && h.best!.effective <= h.best!.price * 0.8), isTrue);
   }, skip: skip);
 
   test('poređenje po EAN-u kroz lance (Prolom voda 0,5 l)', () async {
