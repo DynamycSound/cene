@@ -9,6 +9,7 @@ import argparse
 import json
 import sys
 from concurrent.futures import ThreadPoolExecutor
+from datetime import date
 from pathlib import Path
 
 from .columns import is_price_list, sniff_delimiter
@@ -50,7 +51,26 @@ def check_header(url: str) -> tuple[list[str], str] | None:
     return None
 
 
-def discover(workers: int = 16, log=print) -> list[dict]:
+def keep_unreachable(cands: list[dict], found: list[dict], previous: list[dict], today: date, days: int = 30,
+                     log=print) -> list[dict]:
+    """Lanci čiji sajt baš danas ne radi, a resurs im je i dalje na portalu, ostaju na spisku (najviše `days` dana).
+    Bez ovoga bi zbog jednog lošeg trenutka ponedeljkom lanac ispao iz aplikacije na celu nedelju."""
+    listed = {c["resource_id"] for c in cands}
+    ok = {c["resource_id"] for c in found}
+    kept = []
+    for p in previous:
+        if p.get("resource_id") in ok or p.get("resource_id") not in listed:
+            continue
+        since = p.get("failing_since") or today.isoformat()
+        if (today - date.fromisoformat(since)).days <= days:
+            kept.append({**p, "failing_since": since})
+            log(f"  sajt ne odgovara od {since}, ostaje na spisku: {p['org']}")
+        else:
+            log(f"  sajt ne odgovara od {since}, izbačen sa spiska: {p['org']}")
+    return kept
+
+
+def discover(workers: int = 16, log=print, previous: list[dict] | None = None) -> list[dict]:
     cands = []
     n = 0
     for ds in iter_datasets():
@@ -77,7 +97,7 @@ def discover(workers: int = 16, log=print) -> list[dict]:
             c["columns"], c["delimiter"] = res
             out.append(c)
     log(f"cenovnika po Pravilniku: {len(out)} od {len({c['org'] for c in out})} trgovaca")
-    return out
+    return out + keep_unreachable(cands, out, previous or [], date.today(), log=log)
 
 
 def main(argv=None):
@@ -85,8 +105,9 @@ def main(argv=None):
     ap.add_argument("-o", "--out", default="data/sources.json")
     ap.add_argument("--workers", type=int, default=16)
     a = ap.parse_args(argv)
-    src = discover(a.workers, log=lambda m: print(m, file=sys.stderr))
     p = Path(a.out)
+    previous = json.loads(p.read_text("utf-8")) if p.exists() else []
+    src = discover(a.workers, log=lambda m: print(m, file=sys.stderr), previous=previous)
     p.parent.mkdir(parents=True, exist_ok=True)
     p.write_text(json.dumps(src, ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"upisano {len(src)} -> {p}", file=sys.stderr)

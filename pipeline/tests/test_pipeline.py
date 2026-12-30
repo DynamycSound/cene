@@ -2,6 +2,8 @@ import io
 import json
 import sqlite3
 
+import pytest
+
 from cene.build_db import build, search_text
 from cene.columns import is_price_list, map_columns
 from cene.ingest_gov import Chain, current, latest, parse_csv
@@ -179,6 +181,61 @@ def test_shops_without_price_list():
         {"type": "node", "id": 6, "lat": 43.94, "lon": 20.35, "tags": {"shop": "books", "name": "Knjižara"}},
     ]
     assert [(s["kind"], s["name"]) for s in from_osm(el, {"n5"})] == [("apoteka", ""), ("pice", "Bor")]
+
+
+def test_last_good_list_when_shop_site_is_down(tmp_path, monkeypatch):
+    from datetime import date
+    from cene import ingest_gov
+    good = _csv(_line("Keks", "8600000000011", 100, d="30-12-2026"))
+    page = {"csv": good}
+    monkeypatch.setattr(ingest_gov, "_stream_lines", lambda url: io.StringIO(page["csv"], newline=""))
+    src = lambda: [{"org": "Delhaize", "url": "https://x/a.csv", "delimiter": ";"}]
+    run = lambda day: ingest_gov.ingest(src(), [MAXI_C], log=lambda m: None, today=day, cache=tmp_path)
+    rows_, used, rep = run(date(2026, 12, 30))
+    assert len(rows_) == 1 and rep[0]["error"] is None
+    # sledećeg dana sajt lanca vraća stranicu umesto cenovnika: važe jučerašnje cene, a greška ostaje u izveštaju
+    page["csv"] = "<!DOCTYPE html>\n<p>greška</p>\n"
+    again, used2, rep = run(date(2026, 12, 31))
+    assert again == rows_ and [c.slug for c in used2] == [c.slug for c in used]
+    assert rep[0]["error"] and rep[0]["saved"] == "2026-12-30"
+    # posle više od 10 dana stare cene se ne prikazuju kao da važe
+    assert run(date(2027, 1, 12))[0] == {}
+
+
+def test_replaced_file_in_dataset(monkeypatch):
+    from cene import discover, ingest_gov
+    res = [{"id": "drugi", "format": "csv", "url": "https://x/drugi.csv", "last_modified": "2026-12-31"},
+           {"id": "nov", "format": "csv", "url": "https://x/nov.csv", "last_modified": "2026-12-30"},
+           {"id": "uputstvo", "format": "csv", "url": "https://x/u.csv", "last_modified": "2026-12-31"}]
+    monkeypatch.setattr(ingest_gov, "get_json", lambda u: {"resources": res})
+    monkeypatch.setattr(discover, "check_header", lambda u: None if "u.csv" in u else (["x"], ";"))
+    src = {"org": "Aksa", "url": "https://x/star.csv", "dataset_id": "d", "resource_id": "star"}
+    assert ingest_gov.fresh_url(src, frozenset({"star", "drugi"})) == "https://x/nov.csv"
+
+
+def test_portal_down_uses_known_address(monkeypatch):
+    from cene import ingest_gov
+    from cene.http import HttpError
+    def blocked(url):
+        raise HttpError(f"403 {url}")
+    monkeypatch.setattr(ingest_gov, "get_json", blocked)
+    src = {"org": "Lidl", "url": "https://www.lidl.rs/c.csv", "dataset_id": "d", "resource_id": "r"}
+    assert ingest_gov.fresh_url(src, log=lambda m: None) == "https://www.lidl.rs/c.csv"
+    with pytest.raises(HttpError):   # fajl na samom portalu menja adresu, pa stara ne sme da se uzme kao važeća
+        ingest_gov.fresh_url({**src, "url": "https://data.gov.rs/s/c.csv"}, log=lambda m: None)
+
+
+def test_unreachable_shop_stays_on_list():
+    from datetime import date
+    from cene.discover import keep_unreachable
+    aksa = {"org": "Aksa", "resource_id": "a", "url": "https://x"}
+    gone = {"org": "Zatvoren", "resource_id": "z", "url": "https://z"}
+    lidl = {"org": "Lidl", "resource_id": "l", "url": "https://l"}
+    run = lambda prev, day: keep_unreachable([aksa, lidl], [lidl], prev, day, log=lambda m: None)
+    first = run([aksa, gone, lidl], date(2026, 12, 30))
+    assert first == [{**aksa, "failing_since": "2026-12-30"}]
+    assert run(first, date(2027, 1, 20)) == first
+    assert run(first, date(2027, 2, 15)) == []
 
 
 def test_kind_from_name():

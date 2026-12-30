@@ -45,7 +45,7 @@ def overpass(query: str, timeout: float = 400) -> bytes:
     errors = []
     # 429 = previše upita u kratkom vremenu: sačekaj na istom serveru pre nego što se proba drugi
     for url, wait in [(OVERPASS[0], 0), (OVERPASS[0], 30), (OVERPASS[0], 60), *((u, 0) for u in OVERPASS[1:])]:
-        if wait and "429" not in errors[-1] and "504" not in errors[-1]:
+        if wait and not re.search(r"\b(429|50[234])\b", errors[-1]):
             continue
         time.sleep(wait)
         req = urllib.request.Request(url, data=data, headers={"User-Agent": UA})

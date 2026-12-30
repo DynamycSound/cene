@@ -1,11 +1,11 @@
 name: prices
 
-# Svaki dan oko 06:00 po beogradskom vremenu (04:00 UTC leti) pravi cene.sqlite.gz iz zvaničnih
+# Svaki dan ujutru (GitHub ume da kasni i po nekoliko sati, najviše na pun sat, zato :23) pravi cene.sqlite.gz iz zvaničnih
 # cenovnika (data.gov.rs) i objavljuje ga kao asset Release-a "db", odakle ga aplikacija skida.
 # Ponedeljkom (ili ručno) prvo osveži spisak izvora (discover) i radnje sa OSM-a.
 on:
   schedule:
-    - cron: "0 4 * * *"
+    - cron: "23 3 * * *"
   workflow_dispatch:
     inputs:
       refresh_sources:
@@ -74,6 +74,14 @@ jobs:
         # kad maxi.rs promeni API, ostaju prošlonedeljne slike (vidi se u logu)
         continue-on-error: true
         run: python -m cene.maxi_images -o data/images_maxi.json
+
+      - name: Poslednji uspešno preuzeti cenovnici
+        # kad sajt nekog lanca danas ne radi, u bazu ide njegov poslednji cenovnik (do 10 dana star)
+        uses: actions/cache@v6
+        with:
+          path: pipeline/.cache/cenovnici
+          key: cenovnici-${{ github.run_id }}
+          restore-keys: cenovnici-
 
       - name: Baza
         run: python -m cene.build_db

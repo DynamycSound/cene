@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import csv
+import gzip
 import io
 import json
 import re
@@ -11,14 +12,14 @@ import urllib.parse
 import urllib.request
 from collections import Counter, defaultdict
 from concurrent.futures import ThreadPoolExecutor
-from dataclasses import dataclass, field, replace
+from dataclasses import dataclass, field, fields, replace
 from datetime import date, timedelta
 from pathlib import Path
 from statistics import median
 from zlib import crc32
 
 from .columns import map_columns, sniff_delimiter
-from .http import UA, get_json
+from .http import UA, HttpError, get_json
 from .parse import parse_date, parse_price, product_key
 from .produce import in_season, produce_slug
 from .text import fold
@@ -118,13 +119,28 @@ def _stream_lines(url: str, timeout: float = 90):
     return io.StringIO(text.replace("\x00", ""), newline="")
 
 
-def fresh_url(src: dict) -> str:
+def fresh_url(src: dict, known: frozenset[str] = frozenset(), log=print) -> str:
     """Fajlovi postavljeni na data.gov.rs dobijaju nov URL pri svakoj izmeni – uzmi trenutni."""
     if not src.get("dataset_id") or not src.get("resource_id"):
         return src["url"]
-    ds = get_json(f"https://data.gov.rs/api/1/datasets/{src['dataset_id']}/")
+    try:
+        ds = get_json(f"https://data.gov.rs/api/1/datasets/{src['dataset_id']}/")
+    except HttpError as e:
+        # portal je u decembru 2026. šest dana odbijao GitHub (403) i baza se tada nije pravila; većina lanaca drži
+        # cenovnik na svom sajtu, na stalnoj adresi, pa za njih portal i nije potreban
+        if (urllib.parse.urlsplit(src["url"]).hostname or "").endswith("data.gov.rs"):
+            raise
+        log(f"  portal ne odgovara, koristi se poznata adresa ({src['org']}): {e}")
+        return src["url"]
     for r in ds.get("resources", []):
         if r.get("id") == src["resource_id"]:
+            return r["url"]
+    # lanac je obrisao stari fajl i postavio nov: uzmi najnoviji cenovnik iz istog dataseta koji još ne koristimo,
+    # umesto da lanac ispadne iz baze do sledećeg nedeljnog osvežavanja spiska
+    from .discover import check_header, csv_resources
+    for r in sorted(csv_resources(ds), key=lambda r: r.get("last_modified") or "", reverse=True):
+        if r.get("id") not in known and (head := check_header(r["url"])):
+            src["delimiter"] = head[1]
             return r["url"]
     raise LookupError(f"resurs {src['resource_id']} više ne postoji u datasetu {src['dataset_id']}")
 
@@ -307,16 +323,48 @@ def split_mismatched(rows: dict, factor: float = 3.0) -> tuple[dict, int]:
     return out, len(bad)
 
 
-def ingest(sources: list[dict], chains: list[Chain], workers: int = 6, log=print, today: date | None = None):
+class LastGood:
+    """Poslednji uspešno preuzet cenovnik svakog izvora. Kad sajt lanca jedan dan ne radi, važe njegove jučerašnje cene,
+    umesto da lanac tog dana nestane iz aplikacije."""
+
+    def __init__(self, folder: Path | None, today: date, days: int = 10):
+        self.folder, self.today, self.days = folder, today, days
+
+    def _file(self, src: dict) -> Path:
+        return self.folder / f"{src.get('resource_id') or format(crc32(src['url'].encode()), '08x')}.json.gz"
+
+    def save(self, src: dict, rows: list[Row]):
+        if not self.folder or not rows:
+            return
+        self.folder.mkdir(parents=True, exist_ok=True)
+        names = [f.name for f in fields(Row)]
+        with gzip.open(self._file(src), "wt", encoding="utf-8", compresslevel=3) as f:
+            json.dump({"day": self.today.isoformat(), "fields": names, "rows": [[getattr(r, n) for n in names] for r in rows]},
+                      f, ensure_ascii=False, separators=(",", ":"))
+
+    def load(self, src: dict) -> tuple[list[Row], str]:
+        if not self.folder or not self._file(src).exists():
+            return [], ""
+        with gzip.open(self._file(src), "rt", encoding="utf-8") as f:
+            d = json.load(f)
+        if (self.today - date.fromisoformat(d["day"])).days > self.days or d["fields"] != [f.name for f in fields(Row)]:
+            return [], ""
+        return [Row(*r) for r in d["rows"]], d["day"]
+
+
+def ingest(sources: list[dict], chains: list[Chain], workers: int = 6, log=print, today: date | None = None,
+           cache: Path | None = None):
     """Vrati (dict trenutnih Row-ova, lista korišćenih lanaca, izveštaj po izvoru)."""
     today = today or date.today()
+    last = LastGood(cache, today)
+    known = frozenset(s["resource_id"] for s in sources if s.get("resource_id"))
     used: dict[str, Chain] = {}
     report = []
 
     def one(src):
         ch = chain_for_org(src["org"], chains)
         try:
-            src["url"] = fresh_url(src)
+            src["url"] = fresh_url(src, known, log)
             f = _stream_lines(src["url"])
             # samo poslednji presek i poslednji važeći; ranije mesece ne treba držati u memoriji
             newest: dict[tuple, str] = {}
@@ -328,18 +376,31 @@ def ingest(sources: list[dict], chains: list[Chain], workers: int = 6, log=print
                     kept[k] = []
                 if d == newest.get(k, ""):
                     kept[k].append(r)
-            return src, ch, [r for v in kept.values() for r in v], None
+            rows = [r for v in kept.values() for r in v]
+            if not rows:
+                raise ValueError("cenovnik je prazan")
+            last.save(src, rows)
+            return src, ch, rows, None, ""
         except Exception as e:  # jedan pokvaren izvor ne sme da obori ceo build – beleži se u izveštaj
-            return src, ch, [], f"{type(e).__name__}: {e}"
+            rows, day = _saved(src)
+            return src, ch, rows, f"{type(e).__name__}: {e}", day
+
+    def _saved(src):
+        try:
+            return last.load(src)
+        except (OSError, ValueError, TypeError, KeyError) as e:
+            log(f"  sačuvan cenovnik se ne čita ({src['org']}): {e}")
+            return [], ""
 
     by_chain: dict[str, list[Row]] = defaultdict(list)
     with ThreadPoolExecutor(workers) as ex:
-        for src, ch, part, err in ex.map(one, sources):
+        for src, ch, part, err, day in ex.map(one, sources):
             report.append({"org": src["org"], "chain": ch.slug, "url": src["url"],
-                           "rows": len(part), "error": err})
+                           "rows": len(part), "error": err, "saved": day or None})
             if err:
-                log(f"  GREŠKA {src['org']}: {err}")
-                continue
+                log(f"  GREŠKA {src['org']}: {err}" + (f" -> važi cenovnik preuzet {day}" if day else ""))
+                if not part:
+                    continue
             used[ch.slug] = ch
             by_chain[ch.slug] += part
 

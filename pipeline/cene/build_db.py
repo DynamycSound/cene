@@ -188,13 +188,14 @@ def main(argv=None):
     ap.add_argument("--other-stores", default="data/stores_other.json")
     ap.add_argument("--images", default="data/images_maxi.json")
     ap.add_argument("--out", default="dist/cene.sqlite")
+    ap.add_argument("--cache", default=".cache/cenovnici", help="poslednji uspešno preuzet cenovnik svakog lanca")
     ap.add_argument("--max-error-ratio", type=float, default=0.3)
     a = ap.parse_args(argv)
     log = lambda m: print(m, file=sys.stderr)
 
     chains = load_chains(Path(a.chains))
     sources = json.loads(Path(a.sources).read_text("utf-8"))
-    rows, used, report = ingest(sources, chains, log=log)
+    rows, used, report = ingest(sources, chains, log=log, cache=Path(a.cache))
 
     # tehnika (Gigatron, Uspon – pretraga uživo sa telefona; Tehnomanija – samo link) ide u bazu bez cena
     used += [c for c in chains if c.kind in ("web", "link") and c not in used]
@@ -216,6 +217,7 @@ def main(argv=None):
     stats["gz_mb"] = round(gz.stat().st_size / 1e6, 1)
     errors = [r for r in report if r["error"]]
     stats["source_errors"] = len(errors)
+    stats["from_last_good"] = sum(1 for r in errors if r["saved"])
     (out.parent / "manifest.json").write_text(json.dumps(stats, indent=1), "utf-8")
     print(json.dumps(stats, indent=1))
     if not sources or len(errors) / len(sources) > a.max_error_ratio:

@@ -1,6 +1,7 @@
 __pycache__/
 .pytest_cache/
 pipeline/dist/
+pipeline/.cache/
 *.pyc
 .venv/
 .playwright-mcp/
