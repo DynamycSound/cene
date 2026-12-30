@@ -1,6 +1,7 @@
 import 'package:flutter/foundation.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:latlong2/latlong.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import 'models.dart';
 
@@ -13,13 +14,23 @@ class LocationResult {
 }
 
 class Locator {
-  static LatLng? last;
+  static LatLng? _last;
+  static LatLng? get last => _last;
+
+  /// Pamti se samo na telefonu: kad je lokacija isključena, i dalje važe radnje u tvom gradu, a ne iz cele Srbije.
+  static void _remember(double lat, double lon) {
+    _last = LatLng(lat, lon);
+    SharedPreferences.getInstance().then((p) => p.setString('place', '${lat.toStringAsFixed(3)},${lon.toStringAsFixed(3)}'));
+  }
 
   /// [ask] = sme da iskoči pitanje za dozvolu. Pri povratku u aplikaciju ne sme: „Ne“ bi odmah ponovo pitalo, u krug.
   /// [fresh] = korisnik je pritisnuo „Moja lokacija“, pa stara lokacija nije dovoljna.
   static Future<LocationResult> current({bool ask = true, bool fresh = false}) async {
     if (!await Geolocator.isLocationServiceEnabled()) {
-      return LocationResult(last, 'Lokacija (GPS) je isključena na telefonu.', Geolocator.openLocationSettings);
+      return LocationResult(
+          last,
+          last == null ? 'Lokacija (GPS) je isključena na telefonu.' : 'Lokacija je isključena, pa važi tvoje poslednje poznato mesto.',
+          Geolocator.openLocationSettings);
     }
     var perm = await Geolocator.checkPermission();
     if (perm == LocationPermission.denied && ask) perm = await Geolocator.requestPermission();
@@ -29,7 +40,7 @@ class Locator {
     if (perm == LocationPermission.denied) return LocationResult(last, 'Aplikacija nema dozvolu za lokaciju.');
     final known = await Geolocator.getLastKnownPosition(forceAndroidLocationManager: true);
     if (known != null) {
-      last = LatLng(known.latitude, known.longitude);
+      _remember(known.latitude, known.longitude);
       // za udaljenost do radnje dovoljno sveže, a ne čeka se GPS
       if (!fresh && DateTime.now().difference(known.timestamp) < const Duration(minutes: 2)) return LocationResult(last);
     }
@@ -38,7 +49,7 @@ class Locator {
           // sam GPS telefona: Google-ov provajder bi prvo tražio da se uključi „Location Accuracy“
           locationSettings: AndroidSettings(
               accuracy: fresh ? LocationAccuracy.high : LocationAccuracy.medium, forceLocationManager: true, timeLimit: const Duration(seconds: 15)));
-      last = LatLng(p.latitude, p.longitude);
+      _remember(p.latitude, p.longitude);
       return LocationResult(last);
     } catch (e) {
       return LocationResult(last, last == null ? 'Telefon još nema signal za lokaciju.' : null);
@@ -50,8 +61,12 @@ class Locator {
     try {
       final perm = await Geolocator.checkPermission();
       if (perm != LocationPermission.always && perm != LocationPermission.whileInUse) return;
+      if (last == null) {
+        final at = (await SharedPreferences.getInstance()).getString('place')?.split(',').map(double.tryParse).toList();
+        if (at case [final lat?, final lon?]) _last = LatLng(lat, lon);
+      }
       final p = await Geolocator.getLastKnownPosition(forceAndroidLocationManager: true).timeout(const Duration(seconds: 1));
-      if (p != null) last = LatLng(p.latitude, p.longitude);
+      if (p != null) _remember(p.latitude, p.longitude);
     } catch (e) {
       debugPrint('poslednja lokacija: $e'); // cene se tada računaju za celu Srbiju
     }

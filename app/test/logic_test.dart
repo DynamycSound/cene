@@ -4,12 +4,14 @@ import 'dart:io';
 import 'package:cene/data/db.dart';
 import 'package:cene/data/images.dart';
 import 'package:cene/data/categories.dart';
+import 'package:cene/data/location.dart';
 import 'package:cene/data/models.dart';
 import 'package:cene/data/settings.dart';
 import 'package:cene/data/shopping_list.dart';
 import 'package:cene/data/web_shops.dart';
 import 'package:cene/util/fold.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -24,6 +26,26 @@ Offer _o(int pid, int fid, Chain c, double price, {double? sale, String? format}
     saleTo: sale == null ? null : todayInt(DateTime.now().add(const Duration(days: 1))));
 
 void main() {
+  test('isključena lokacija: važi poslednje poznato mesto, a ne cela Srbija', () async {
+    TestWidgetsFlutterBinding.ensureInitialized();
+    SharedPreferences.setMockInitialValues({'place': '43.901,20.356'});
+    var allowed = 0; // LocationPermission: 0 = denied, 2 = whileInUse
+    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+        .setMockMethodCallHandler(const MethodChannel('flutter.baseflow.com/geolocator'), (c) async => switch (c.method) {
+              'checkPermission' => allowed,
+              'isLocationServiceEnabled' => false,
+              _ => null, // telefon bez lokacije ne zna ni poslednju
+            });
+    await Locator.warm();
+    expect(Locator.last, isNull); // bez dozvole se ni zapamćeno mesto ne koristi
+    allowed = 2;
+    await Locator.warm();
+    expect((Locator.last?.latitude, Locator.last?.longitude), (43.901, 20.356));
+    final r = await Locator.current();
+    expect(r.pos, Locator.last);
+    expect(r.problem, contains('poslednje poznato mesto'));
+  });
+
   test('fold i reči pretrage (isto kao pipeline)', () {
     expect(fold('Mleko ČOKOLADNO đak Млеко'), 'mleko cokoladno djak mleko');
     expect(searchTokens('Mleka 2,8% Imlek'), ['mlek', '2,8', 'imle']);
