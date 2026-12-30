@@ -17,6 +17,7 @@ class AppSettings extends ChangeNotifier {
   bool aiEnabled = false;
   String modelId = defaultModel;
   String? apiKey;
+  bool allShops = true; // mapa: sve radnje ili samo izabrani lanci
   double radiusKm = 0; // 0 = cela Srbija
   String dbUrl = defaultDbUrl;
   /// poslednje pretrage, najnovija prva
@@ -29,6 +30,7 @@ class AppSettings extends ChangeNotifier {
     aiEnabled = _p.getBool('ai') ?? false;
     modelId = _p.getString('model') ?? defaultModel;
     radiusKm = _p.getDouble('radius') ?? 0;
+    allShops = _p.getBool('all_shops') ?? true;
     dbUrl = _p.getString('db_url') ?? defaultDbUrl;
     if (isLocalUrl(dbUrl)) {
       // adresa sa testiranja preko kabla: na telefonu tamo nema ničega, pa se cene nikad ne bi osvežile
@@ -105,6 +107,12 @@ class AppSettings extends ChangeNotifier {
       await _secure.write(key: 'openrouter_key', value: apiKey);
     }
     notifyListeners();
+  }
+
+  Future<void> setAllShops(bool v) async {
+    allShops = v;
+    notifyListeners();
+    await _p.setBool('all_shops', v);
   }
 
   Future<void> setRadius(double v) async {

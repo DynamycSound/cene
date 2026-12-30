@@ -113,6 +113,19 @@ void main() {
     expect(stores.every((s) => s.lat > 41 && s.lat < 47 && s.lon > 18 && s.lon < 24), isTrue);
   }, skip: skip);
 
+  test('na mapi su i radnje bez cenovnika: apoteke, diskonti pića, pekare', () async {
+    final all = await db.otherStores();
+    final kinds = all.map((s) => s.kind).toSet();
+    expect(kinds.difference(storeKinds.keys.toSet()), isEmpty);
+    expect(kinds, containsAll(['apoteka', 'pice', 'pekara', 'market']));
+    // Bulevar Tanaska Rajića u Čačku: oba Proletera na svojim adresama i apoteka pored jednog
+    bool at(double lat, double lon, double la, double lo) => (lat - la).abs() < 0.0012 && (lon - lo).abs() < 0.0012;
+    final proleter = await db.stores({db.chains.values.firstWhere((c) => c.slug == 'proleter').id});
+    expect(proleter.where((s) => at(s.lat, s.lon, 43.90232, 20.36908)), isNotEmpty);
+    expect(proleter.where((s) => at(s.lat, s.lon, 43.90257, 20.35613)), isNotEmpty);
+    expect(all.where((s) => s.name.contains('MedicPharm') && at(s.lat, s.lon, 43.9023, 20.3687)), hasLength(1));
+  }, skip: skip);
+
   test('AI agent: petlja sa alatima nad lokalnom bazom (lažni OpenRouter)', () async {
     final requests = <Map<String, dynamic>>[];
     var step = 0;

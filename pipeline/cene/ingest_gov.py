@@ -79,7 +79,21 @@ def chain_for_org(org: str, chains: list[Chain]) -> Chain:
     name = re.sub(r"\s+(d\.?o\.?o\.?|doo|DOO)\b.*$", "", org, flags=re.I).strip() or org
     if name == name.upper():
         name = " ".join(w if len(w) <= 2 else w.capitalize() for w in name.split())
-    return Chain(slug=slugify(org), name=name[:40], color="#607D8B")
+    # ime sa table: „IKEA Srbija“ je na radnji „IKEA“; prekratko ime bi pokupilo i tuđe radnje
+    sign = re.sub(r"\s+(srbija|serbia|beograd|export|promet|company)\b.*$", "", name, flags=re.I)
+    return Chain(slug=slugify(org), name=name[:40], color="#607D8B", osm=[sign] if len(fold(sign)) >= 4 else [])
+
+
+def known_chains(chains: Path, sources: Path) -> list[Chain]:
+    """Lanci iz chains.json i svi novi trgovci koji su počeli da objavljuju cenovnik, da i njihove radnje dobiju cene na mapi."""
+    out = load_chains(chains)
+    slugs = {c.slug for c in out}
+    for org in sorted({s["org"] for s in json.loads(sources.read_text("utf-8"))} if sources.exists() else ()):
+        c = chain_for_org(org, out)
+        if c.slug not in slugs:
+            slugs.add(c.slug)
+            out.append(c)
+    return out
 
 
 def _stream_lines(url: str, timeout: float = 90):

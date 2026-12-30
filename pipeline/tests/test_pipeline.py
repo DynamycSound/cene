@@ -1,4 +1,5 @@
 import io
+import json
 import sqlite3
 
 from cene.build_db import build, search_text
@@ -161,10 +162,129 @@ def test_proleter_official_stores():
     assert [x["name"] for x in s] == ["Proleter prodavnica br. 97", "Proleter prodavnica br. 7"]
     assert s[0] == {"chain": "proleter", "format": None, "name": "Proleter prodavnica br. 97",
                     "address": "Bulevar Tanaska Rajića 28/a, Ljubić", "city": "Čačak",
-                    "lat": 43.902276, "lon": 20.366935, "osm_id": None}
+                    "lat": 43.902276, "lon": 20.369235, "osm_id": None}
     osm = [{"chain": "proleter", "city": "", "name": "LM"}, {"chain": "maxi", "city": "", "name": "Maxi"}]
     assert [x["name"] for x in merge(osm, "proleter", s)] == ["Maxi", "Proleter prodavnica br. 7",
                                                                "Proleter prodavnica br. 97"]
+
+
+def test_shops_without_price_list():
+    from cene.stores_other import from_osm
+    el = [
+        {"type": "node", "id": 1, "lat": 43.9, "lon": 20.35, "tags": {"amenity": "pharmacy"}},
+        {"type": "way", "id": 2, "center": {"lat": 43.9001, "lon": 20.35}, "tags": {"amenity": "pharmacy"}},  # ista, zgrada
+        {"type": "node", "id": 3, "lat": 43.91, "lon": 20.35, "tags": {"shop": "beverages", "name": "Бор", "name:sr-Latn": "Bor"}},
+        {"type": "node", "id": 4, "lat": 43.92, "lon": 20.35, "tags": {"shop": "kiosk"}},
+        {"type": "node", "id": 5, "lat": 43.93, "lon": 20.35, "tags": {"shop": "supermarket", "name": "Maxi"}},
+        {"type": "node", "id": 6, "lat": 43.94, "lon": 20.35, "tags": {"shop": "books", "name": "Knjižara"}},
+    ]
+    assert [(s["kind"], s["name"]) for s in from_osm(el, {"n5"})] == [("apoteka", ""), ("pice", "Bor")]
+
+
+def test_kind_from_name():
+    from cene.stores_other import from_osm, kind_of
+    for name, kind in (("Diskont pića Bor", "pice"), ("Подрум пића", "pice"), ("Vinoteka Teroar", "pice"), ("Pekara kod Žike", "pekara"),
+                       ("Месара Марина", "mesara"), ("Poljoprivredna apoteka Agro", "kuca"), ("Piljara Šilja", "voce"),
+                       ("Diskont Vlada", None), ("Svet laminata", None), ("Pekarska oprema", None), ("Mesarić komerc", None)):
+        assert kind_of(name) == kind, name
+    # u OSM-u je „prodavnica“, a po imenu diskont pića
+    el = [{"type": "node", "id": 1, "lat": 43.9, "lon": 20.35, "tags": {"shop": "convenience", "name": "Diskont pića Bor"}}]
+    assert from_osm(el, set())[0]["kind"] == "pice"
+
+
+def test_new_publisher_gets_its_shops(tmp_path):
+    from cene.ingest_gov import known_chains
+    from cene.stores_osm import to_stores
+    (tmp_path / "c.json").write_text('[{"slug": "maxi", "name": "Maxi", "color": "#f00", "match": "delhaize", "osm": ["Maxi"]}]', "utf-8")
+    (tmp_path / "s.json").write_text(json.dumps([{"org": "Delhaize Serbia"}, {"org": "KONOVO DOO"}, {"org": "IKEA Srbija d.o.o. Beograd"}]), "utf-8")
+    ch = known_chains(tmp_path / "c.json", tmp_path / "s.json")
+    assert [(c.name, c.osm) for c in ch] == [("Maxi", ["Maxi"]), ("IKEA Srbija", ["IKEA"]), ("Konovo", ["Konovo"])]
+    el = [{"type": "node", "id": 1, "lat": 44, "lon": 20, "tags": {"name": "Konovo 3"}}]
+    assert [s["chain"] for s in to_stores(el, ch)] == ["konovo"]
+
+
+def test_same_shop_names():
+    from cene.stores_other import words
+    assert words("Apoteka Filly Farm") == words("Fili") and words("Belladonna") == words("Апотека Беладона")
+    assert not words("Apoteka Dr.Max") & words("Apoteka dr Petrović")
+
+
+def test_address_parsing():
+    from cene.geocode import split_address, street_score, street_words
+    assert split_address("Bulevar Tanaska Rajića 28/a") == (["bulevar", "tanaska", "rajica"], 28, "a")
+    assert split_address("Bulevar Dr. Zorana Đinđića broj 31, lok. 5, Niš")[1:] == (31, "")
+    assert split_address("ul. 7.juli br.1, Babušnica") == (["7", "juli"], 1, "")
+    assert split_address("8. mart 5") == (["8", "mart"], 5, "")
+    assert split_address("Trbušani BB")[1] is None
+    same = lambda a, b: street_score(street_words(a), street_words(b))
+    assert same("V.N.Velimirovića", "Владике Николаја Велимировића") > .9
+    assert same("Kralja Petra I", "Краља Петра Првог") > .9
+    assert same("Kralja Petra I", "Краља Петра Другог") == 0
+
+
+class FakeOverpass:
+    """Čačak: dva broja u Bulevaru, dve ulice sa istim prezimenom."""
+    def __init__(self):
+        self.calls = 0
+
+    def __call__(self, q):
+        self.calls += 1
+        if "place" in q:
+            return json.dumps({"elements": [{"lat": 43.891, "lon": 20.35, "tags": {"place": "city", "name": "Чачак"}},
+                                            {"lat": 43.97, "lon": 20.42, "tags": {"place": "village", "name": "Прељина"}}]}).encode()
+        return "\n".join(["Булевар Танаска Рајића\t5\t43.90257\t20.35613", "Булевар Танаска Рајића\t24\t43.9022\t20.3684",
+                          "Булевар Танаска Рајића\t28/а\t43.90232\t20.36908",
+                          "Милоша Обилића\t1\t43.88\t20.33", "Стевана Обилића\t1\t43.89\t20.34"]).encode()
+
+
+def test_geocode_and_official_shops(tmp_path):
+    from cene.geocode import Geocoder
+    from cene.stores_official import add_pharmacies, drop_aliases, place_by_address
+    over = FakeOverpass()
+    geo = Geocoder(tmp_path / "g.json", over)
+    # mapa na sajtu Proletera za br. 98 pokazuje 3 km dalje od adrese
+    s = [{"city": "Čačak", "address": "Bulevar Tanaska Rajića 5", "lat": 43.9018, "lon": 20.394, "name": "98"}]
+    assert place_by_address(s, geo) == 1 and (s[0]["lat"], s[0]["lon"]) == (43.90257, 20.35613)
+    lm = [{"kind": "market", "name": n, "lat": 43.9026, "lon": 20.3565} for n in ("LM", "Lena")]
+    assert [o["name"] for o in drop_aliases(lm, "proleter", s)] == ["Lena"]  # LM je taj isti Proleter
+    items = [{"name": n, "address": a, "city": "Čačak"} for n, a in (
+        ("Apoteka MedicPharm", "Bulevar Tanaska Rajića 24"), ("Apoteka BENU", "Bulevar Tanaska Rajića 28a"),
+        ("Apoteka Nejasna", "Obilićeva 1"))] + [{"name": "Apoteka Selo", "address": "Preljina bb", "city": "Preljina"}]
+    stores, others = [], [{"kind": "apoteka", "name": "", "address": "", "city": "", "lat": 43.9023, "lon": 20.3685}]
+    got = add_pharmacies(items, stores, others, geo, lambda t: "benu" if "BENU" in t["name"] else None)
+    assert got == (1, 1, 1)  # BENU, seoska; „Obilićeva 1“ može biti dve ulice, pa se ne pogađa
+    assert stores[0]["chain"] == "benu" and stores[0]["lat"] == 43.90232
+    # bezimena apoteka iz OSM-a dobija ime i ostaje na svom mestu
+    assert [(o["name"], o["lat"]) for o in others] == [("Apoteka MedicPharm", 43.9023), ("Apoteka Selo", 43.97)]
+    n = over.calls
+    geo2 = Geocoder(tmp_path / "g.json", over)
+    geo2.resolve([(p["city"], p["address"], None) for p in items])
+    assert over.calls == n  # sve iz keša
+
+
+def test_pharmacy_list():
+    from cene.pharmacies import parse
+    head = {"A": "Rb", "C": "Mesto gde se nalazi apoteka", "E": "NAZIV", "F": "Adresa", "H": "Ogranak apoteke", "I": "Adresa ogranka"}
+    got = parse([{"A": "Spisak privatnih apoteka"}, head,
+                 {"C": "Čačak ", "E": 'Apoteka privatna praksa "MedicPharm"', "F": "Bulevar Tanaska Rajića 24"},
+                 {"C": "Čačak", "E": 'Apotekarska ustanova "APTK.RS"', "H": "Maelia #41", "I": "Svetozara Markovića broj 43"},
+                 {"C": "Čačak", "E": 'Apotekarska ustanova "Oaza zdravlja"', "H": 'Ogranak Apoteka "Vidaković"', "I": "Gradsko Šetalište 61"},
+                 {"C": "Čačak"}])
+    assert [(p["name"], p["address"], p["city"]) for p in got] == [
+        ("Apoteka MedicPharm", "Bulevar Tanaska Rajića 24", "Čačak"), ("Apoteka Maelia", "Svetozara Markovića 43", "Čačak"),
+        ("Apoteka Vidaković", "Gradsko Šetalište 61", "Čačak")]
+
+
+def test_overture_supplement():
+    from cene.stores_overture import supplement
+    p = lambda name, type, conf, lat: {"name": name, "brand": "", "type": type, "conf": conf, "address": "", "city": "", "lat": lat, "lon": 20.35}
+    c, o = supplement(
+        [p("Svetofor Ljubić", "grocery_store", .85, 43.90), p("Svetofor", "grocery_store", .8, 43.901), p("Soccerbet", "grocery_store", .95, 43.95),
+         p("Diskont pića Bor", "liquor_store", .9, 43.96), p("Diskont Lipa", "liquor_store", .5, 43.97), p("Apoteka Iva", "pharmacy", .9, 43.98)],
+        [], [{"kind": "apoteka", "name": "Iva", "lat": 43.981, "lon": 20.35}],
+        lambda t: "beltorg" if t["name"].startswith("Svetofor") else None)
+    assert [s["name"] for s in c] == ["Svetofor Ljubić"]
+    assert [(s["kind"], s["name"]) for s in o] == [("pice", "Diskont pića Bor")]
 
 
 HEAD = LILLY_HEADER

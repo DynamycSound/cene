@@ -10,10 +10,13 @@ import 'package:vector_tile_renderer/vector_tile_renderer.dart' as vtr;
 import '../app_state.dart';
 import '../data/location.dart';
 import '../data/models.dart';
+import '../data/settings.dart';
+import 'map_layout.dart';
 import 'theme.dart';
 import 'widgets.dart';
 
-/// Mapa izabranih radnji (vektorska mapa OpenFreeMap, podaci OpenStreetMap). Sa [productId] prikazuje cenu tog proizvoda po radnji.
+/// Mapa svih radnji u okolini (vektorska mapa OpenFreeMap, podaci OpenStreetMap). Radnje lanaca imaju logo, ostale znak vrste.
+/// Sa [productId] prikazuje samo radnje koje imaju taj proizvod, sa cenom.
 class MapScreen extends StatefulWidget {
   final int? productId;
   final int? onlyChainId;
@@ -25,17 +28,21 @@ class MapScreen extends StatefulWidget {
 
 class _MapScreenState extends State<MapScreen> {
   final _map = MapController();
-  List<Store> _stores = [];
-  Map<int, Offer> _priceByFormat = {};
-  Map<int, Offer> _cheapestByChain = {};
+  ShopGrid _grid = ShopGrid([]);
+  LatLngBounds? _region; // deo mape za koji su oznake raspoređene: prikaz i po jedan ekran okolo
+  double _step = 0; // uvećanje na pola nivoa; za svako se raspored oznaka računa jednom
+  (ShopGrid, LatLngBounds?, double, bool, double, LatLng?)? _marksKey;
+  List<MapMark> _marks = [];
   LatLng? _me = Locator.last;
   String? _problem;
   Future<bool> Function()? _fix;
   late final AppLifecycleListener _lifecycle;
   bool _ready = false;
-  bool _far = true; // udaljen pogled: tačke umesto logotipa
 
   static const _serbia = LatLng(44.2, 20.9);
+
+  bool get _general => widget.productId == null && widget.onlyChainId == null;
+  double get _nearZoom => _general ? 15 : 13;
 
   // svetla, mirna podloga bez kućnih brojeva i oznaka radnji – na njoj se vide samo naše radnje
   static String _styleUrl(bool dark) => 'https://tiles.openfreemap.org/styles/${dark ? 'dark' : 'positron'}';
@@ -81,54 +88,92 @@ class _MapScreenState extends State<MapScreen> {
     super.dispose();
   }
 
-  Future<void> _locate({bool ask = true}) async {
-    final r = await Locator.current(ask: ask);
+  Future<void> _locate({bool ask = true, bool fresh = false}) async {
+    final r = await Locator.current(ask: ask, fresh: fresh);
     if (!mounted) return;
     setState(() {
       _me = r.pos;
       _problem = r.problem;
       _fix = r.fix;
     });
-    if (r.pos != null && _ready) _map.move(r.pos!, 13);
+    if (r.pos != null && _ready) _map.move(r.pos!, _nearZoom);
   }
 
   Future<void> _load() async {
     final db = app.store.db;
     if (db == null) return;
-    final sel = app.settings.selectedFormatIds(db);
-    var chainIds = app.settings.selectedChainIds(db);
-    if (widget.onlyChainId != null) chainIds = {widget.onlyChainId!};
-    var stores = await db.stores(chainIds);
+    final mine = app.settings.selectedChainIds(db);
+    final one = widget.onlyChainId;
+    final stores = await db.stores(one != null ? {one} : db.chains.keys.toSet());
     final byFormat = <int, Offer>{}, byChain = <int, Offer>{};
     if (widget.productId != null) {
       for (final o in await db.offers(widget.productId!)) {
-        if (!sel.contains(o.formatId)) continue;
         byFormat[o.formatId] = o;
         final c = byChain[o.chain.id];
         if (c == null || o.effective < c.effective) byChain[o.chain.id] = o;
       }
-      // samo radnje koje imaju taj proizvod
-      stores = stores.where((s) => byChain[s.chainId] != null).toList();
     }
-    if (mounted) {
-      setState(() {
-        _stores = stores;
-        _priceByFormat = byFormat;
-        _cheapestByChain = byChain;
+    final shops = [
+      for (final s in stores)
+        // na mapi proizvoda samo radnje koje ga imaju; cena je iz cenovnika te radnje ako se zna, inače najniža u lancu
+        if (widget.productId == null || byChain[s.chainId] != null)
+          MapShop.chain(s, offer: byFormat[s.formatId] ?? byChain[s.chainId], mine: mine.contains(s.chainId)),
+      if (_general)
+        for (final o in await db.otherStores()) MapShop.other(o),
+    ];
+    // od najvažnije: najjeftinija, izabrani lanci, ostali lanci, radnje bez cenovnika
+    int rank(MapShop s) => s.mine ? 0 : (s.store != null ? 1 : 2);
+    final sorted = shops.indexed.toList()
+      ..sort((a, b) {
+        final p = (a.$2.offer?.effective ?? 0).compareTo(b.$2.offer?.effective ?? 0);
+        if (p != 0) return p;
+        final r = rank(a.$2).compareTo(rank(b.$2));
+        return r != 0 ? r : a.$1.compareTo(b.$1);
       });
-    }
+    if (mounted) setState(() => _grid = ShopGrid([for (final (_, s) in sorted) s]));
   }
 
-  /// cena u cenovniku te radnje ako se zna kojoj vrsti radnje pripada, inače najniža u lancu
-  Offer? _offerFor(Store s) => _priceByFormat[s.formatId] ?? _cheapestByChain[s.chainId];
+  /// sve radnje ili samo izabrani lanci; na mapi jednog lanca pitanja nema
+  bool get _all => app.settings.allShops || widget.onlyChainId != null;
 
-  void _showStore(Store s) {
+  bool _shown(MapShop s, double radius) =>
+      (_all || s.mine) && (radius == 0 || _me == null || Locator.km(_me!, s.at.latitude, s.at.longitude) <= radius);
+
+  /// raspored oznaka; ponovo se računa samo kad se promeni nešto od čega zavisi
+  List<MapMark> _layout(double radius) {
+    final region = _region;
+    if (region == null) return const [];
+    final key = (_grid, region, _step, _all, radius, radius > 0 ? _me : null);
+    if (key == _marksKey) return _marks;
+    _marksKey = key;
+    return _marks = layoutMarks([
+      for (final s in _grid.within(region))
+        if (_shown(s, radius)) s,
+    ], _step);
+  }
+
+  void _moved(MapCamera cam) {
+    final step = (cam.zoom * 2).floor() / 2;
+    final view = cam.visibleBounds;
+    if (step == _step && (_region?.containsBounds(view) ?? false)) return;
+    final h = view.north - view.south, w = view.east - view.west;
+    setState(() {
+      _step = step;
+      _region = LatLngBounds(LatLng((view.south - h).clamp(-85, 85), (view.west - w).clamp(-180, 180)),
+          LatLng((view.north + h).clamp(-85, 85), (view.east + w).clamp(-180, 180)));
+    });
+  }
+
+  void _showShop(MapShop shop) {
     final db = app.store.db!;
-    final c = db.chains[s.chainId]!;
-    final o = _offerFor(s);
-    final d = _me == null ? null : Locator.km(_me!, s.lat, s.lon);
-    final name = s.name.isEmpty ? c.name : s.name;
-    final address = [s.address, s.city].where((x) => x.isNotEmpty).join(', ');
+    final s = shop.store, other = shop.other;
+    final c = s == null ? null : db.chains[s.chainId]!;
+    final o = shop.offer;
+    final d = _me == null ? null : Locator.km(_me!, shop.at.latitude, shop.at.longitude);
+    final kind = storeKinds[other?.kind] ?? '';
+    final own = s?.name ?? other!.name;
+    final name = own.isNotEmpty ? own : (c?.name ?? kind);
+    final address = [s?.address ?? other!.address, s?.city ?? other!.city].where((x) => x.isNotEmpty).join(', ');
     showModalBottomSheet<void>(
       context: context,
       builder: (ctx) => SafeArea(
@@ -136,12 +181,17 @@ class _MapScreenState extends State<MapScreen> {
           padding: const EdgeInsets.fromLTRB(side, 0, side, side),
           child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
             Row(children: [
-              ChainLogo(c, size: 48),
+              c != null ? ChainLogo(c, size: 48) : _kindIcon(other!.kind, 48),
               const SizedBox(width: 12),
               Expanded(
                 child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                   Text(name, style: ctx.txt.titleLarge),
-                  Text([if (d != null) fmtKm(d), if (address.isNotEmpty) address].join(', '),
+                  Text(
+                      [
+                        if (other != null && own.isNotEmpty && !own.toLowerCase().contains(kind.toLowerCase())) kind,
+                        if (d != null) fmtKm(d),
+                        if (address.isNotEmpty) address,
+                      ].join(', '),
                       style: ctx.txt.bodyMedium?.copyWith(color: ctx.boje.muted)),
                 ]),
               ),
@@ -154,12 +204,28 @@ class _MapScreenState extends State<MapScreen> {
                 PriceText(o),
               ]),
             ],
+            if (other != null) ...[
+              gapM,
+              Text('Ova radnja ne objavljuje cene.', style: ctx.txt.bodyMedium),
+            ],
             gapM,
             FilledButton(
-              onPressed: () =>
-                  openUrl(ctx, 'geo:${s.lat},${s.lon}?q=${s.lat},${s.lon}(${Uri.encodeComponent(name)})'),
+              onPressed: () {
+                final p = '${shop.at.latitude},${shop.at.longitude}';
+                openUrl(ctx, 'geo:$p?q=$p(${Uri.encodeComponent(name)})');
+              },
               child: const Text('Vodi me tamo'),
             ),
+            if (c != null && !shop.mine)
+              TextButton(
+                onPressed: () {
+                  app.settings.setSelected([AppSettings.key(c.slug)], true);
+                  Navigator.pop(ctx);
+                  ScaffoldMessenger.of(context)
+                      .showSnackBar(SnackBar(content: Text('${c.name} je sada među tvojim radnjama.')));
+                },
+                child: Text('Dodaj ${c.name} u moje radnje'),
+              ),
           ]),
         ),
       ),
@@ -170,30 +236,24 @@ class _MapScreenState extends State<MapScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final db = app.store.db!;
-    final radius = app.settings.radiusKm;
+    final radius = _general ? 0.0 : app.settings.radiusKm;
     final dark = Theme.of(context).brightness == Brightness.dark;
-    final visible = (_me != null && radius > 0)
-        ? _stores.where((s) => Locator.km(_me!, s.lat, s.lon) <= radius).toList()
-        : [..._stores];
-    final prices = [for (final s in visible) ?_offerFor(s)?.effective];
-    // najjeftinije se crtaju poslednje, da ih druge oznake ne prekriju
-    visible.sort((a, b) => (_offerFor(b)?.effective ?? 0).compareTo(_offerFor(a)?.effective ?? 0));
-    final cheapest = prices.isEmpty ? null : prices.reduce((a, b) => a < b ? a : b);
+    final marks = _layout(radius);
+    final cheapest = _cheapest(radius);
     return Scaffold(
       appBar: AppBar(title: Text(widget.title ?? 'Mapa'), actions: [
-        if (_me != null)
+        if (_me != null && !_general)
           PopupMenuButton<double>(
             tooltip: 'Koliko daleko',
             initialValue: radius,
             onSelected: app.settings.setRadius,
             itemBuilder: (_) => [
-              for (final r in _radii) PopupMenuItem(value: r, child: Text(r == 0 ? 'Sve radnje' : 'Do ${r.round()} km')),
+              for (final r in _radii) PopupMenuItem(value: r, child: Text(r == 0 ? 'Cela Srbija' : 'Do ${r.round()} km')),
             ],
             child: Padding(
               padding: const EdgeInsets.symmetric(horizontal: side, vertical: 12),
               child: Row(mainAxisSize: MainAxisSize.min, children: [
-                Text(radius == 0 ? 'Sve radnje' : 'Do ${radius.round()} km',
+                Text(radius == 0 ? 'Cela Srbija' : 'Do ${radius.round()} km',
                     style: context.txt.titleSmall?.copyWith(color: context.cs.primary)),
                 Icon(Icons.expand_more, size: 20, color: context.cs.primary),
               ]),
@@ -205,7 +265,7 @@ class _MapScreenState extends State<MapScreen> {
         elevation: 2,
         backgroundColor: context.cs.surfaceContainerLow,
         foregroundColor: context.cs.primary,
-        onPressed: _locate,
+        onPressed: () => _locate(fresh: true),
         child: const Icon(Icons.my_location),
       ),
       body: Stack(children: [
@@ -213,16 +273,12 @@ class _MapScreenState extends State<MapScreen> {
           mapController: _map,
           options: MapOptions(
             initialCenter: _me ?? Locator.last ?? _serbia,
-            initialZoom: (_me ?? Locator.last) != null ? 13 : 7,
+            initialZoom: (_me ?? Locator.last) != null ? _nearZoom : 7,
             onMapReady: () {
               _ready = true;
-              final far = _map.camera.zoom < 11;
-              if (far != _far) setState(() => _far = far);
+              _moved(_map.camera);
             },
-            onPositionChanged: (cam, _) {
-              final far = cam.zoom < 11;
-              if (far != _far) setState(() => _far = far);
-            },
+            onPositionChanged: (cam, _) => _moved(cam),
             backgroundColor: dark ? const Color(0xFF0E0E0E) : const Color(0xFFF2F3F0),
             maxZoom: 19,
             minZoom: 6,
@@ -240,18 +296,7 @@ class _MapScreenState extends State<MapScreen> {
               },
             ),
             MarkerLayer(markers: [
-              for (final s in visible)
-                Marker(
-                  point: LatLng(s.lat, s.lon),
-                  width: _far ? 28 : (widget.productId != null ? 112 : 44),
-                  height: _far ? 28 : 44,
-                  child: GestureDetector(
-                    onTap: () => _showStore(s),
-                    child: _far
-                        ? _dot(db.chains[s.chainId]!, _offerFor(s), cheapest)
-                        : _pin(db.chains[s.chainId]!, _offerFor(s), cheapest),
-                  ),
-                ),
+              for (final m in marks) _marker(m, cheapest),
               if (_me != null)
                 Marker(
                   point: _me!,
@@ -306,38 +351,158 @@ class _MapScreenState extends State<MapScreen> {
             );
           },
         ),
-        if (_problem != null || visible.isEmpty)
-          Positioned(
-            left: 12,
-            right: 12,
-            top: 12,
-            child: Material(
-              color: context.cs.surfaceContainerLow,
-              borderRadius: BorderRadius.circular(14),
+        Positioned(left: 0, right: 0, top: 0, child: _top(context, !_grid.shops.any((s) => _shown(s, radius)), radius)),
+      ]),
+    );
+  }
+
+  /// „Sve radnje“ i, ispod, poruka kad nema lokacije ili nema šta da se prikaže
+  Widget _top(BuildContext context, bool empty, double radius) {
+    final none = !empty || _grid.shops.isEmpty && app.store.progress != null
+        ? null
+        : !_all && app.settings.selected.isEmpty
+            ? 'Izaberi radnje u kojima kupuješ, pa će se videti ovde.'
+            : radius > 0
+                ? 'Nema radnji do ${radius.round()} km.'
+                : 'Za ovaj izbor nema lokacija na mapi.';
+    return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+      if (widget.onlyChainId == null)
+        Padding(
+          padding: const EdgeInsets.fromLTRB(12, 12, 12, 4),
+          child: Material(
+            color: context.cs.surfaceContainerLow,
+            elevation: 2,
+            borderRadius: BorderRadius.circular(14),
+            clipBehavior: Clip.antiAlias,
+            child: InkWell(
+              onTap: () => app.settings.setAllShops(!app.settings.allShops),
               child: Padding(
-                padding: const EdgeInsets.fromLTRB(16, 8, 8, 8),
-                child: Row(children: [
-                  Expanded(
-                    child: Padding(
-                      padding: const EdgeInsets.symmetric(vertical: 6),
-                      child: Text([
-                        ?_problem,
-                        if (visible.isEmpty)
-                          _stores.isEmpty
-                              ? (app.settings.selected.isEmpty
-                                  ? 'Izaberi radnje u kojima kupuješ, pa će se videti ovde.'
-                                  : 'Za ove lance nema lokacija na mapi.')
-                              : 'Nema tvojih radnji do ${radius.round()} km.',
-                      ].join('\n')),
-                    ),
-                  ),
-                  if (_problem != null && _fix != null) TextButton(onPressed: _fix, child: const Text('Uključi')),
+                padding: const EdgeInsets.only(left: 2, right: 16),
+                child: Row(mainAxisSize: MainAxisSize.min, children: [
+                  Checkbox(value: _all, onChanged: (v) => app.settings.setAllShops(v ?? true)),
+                  Text('Sve radnje', style: context.txt.titleSmall),
                 ]),
               ),
             ),
           ),
-      ]),
+        ),
+      if (_problem != null || none != null)
+        Padding(
+          padding: const EdgeInsets.fromLTRB(12, 4, 12, 0),
+          child: Material(
+            color: context.cs.surfaceContainerLow,
+            borderRadius: BorderRadius.circular(14),
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(16, 8, 8, 8),
+              child: Row(children: [
+                Expanded(
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(vertical: 6),
+                    child: Text([?_problem, ?none].join('\n')),
+                  ),
+                ),
+                if (_problem != null && _fix != null) TextButton(onPressed: _fix, child: const Text('Uključi')),
+              ]),
+            ),
+          ),
+        ),
+    ]);
+  }
+
+  /// najniža cena u okolini (10 km); zelena oznaka u drugom gradu ne pomaže
+  double? _cheapest(double radius) {
+    if (widget.productId == null) return null;
+    final shown = _grid.shops.where((s) => _shown(s, radius)); // od najjeftinije
+    final me = _me;
+    final near = me == null ? null : shown.where((s) => Locator.km(me, s.at.latitude, s.at.longitude) <= 10).firstOrNull;
+    return (near ?? shown.firstOrNull)?.offer?.effective;
+  }
+
+  Marker _marker(MapMark m, double? cheapest) {
+    final s = m.shop;
+    final chain = s.store == null ? null : app.store.db!.chains[s.store!.chainId]!;
+    final dot = m.kind == MarkKind.dot;
+    final size = switch (m.kind) {
+      MarkKind.dot => const Size.square(24),
+      MarkKind.labeled => const Size(92, 64),
+      MarkKind.pin => s.offer != null ? const Size(112, 44) : const Size.square(44),
+    };
+    // pomeraj: oznaka je veća za dvostruki pomeraj, a crta se u svom uglu
+    final box = Size(size.width + 2 * m.shift.dx.abs(), size.height + 2 * m.shift.dy.abs());
+    return Marker(
+      point: s.at,
+      width: box.width,
+      height: box.height,
+      child: Align(
+        alignment: Alignment(m.shift.dx.sign, m.shift.dy.sign),
+        child: SizedBox.fromSize(
+          size: size,
+          child: GestureDetector(
+            behavior: HitTestBehavior.opaque,
+            onTap: () => _showShop(s),
+            child: chain == null
+                ? _otherMark(s.other!, m.kind)
+                : dot
+                    ? _dot(chain, s.offer, cheapest)
+                    : _pin(chain, s.offer, cheapest),
+          ),
+        ),
+      ),
     );
+  }
+
+  static const _kindIcons = {
+    'apoteka': Icons.local_pharmacy_outlined,
+    'market': Icons.storefront_outlined,
+    'pice': Icons.liquor_outlined,
+    'pekara': Icons.bakery_dining_outlined,
+    'mesara': Icons.kebab_dining_outlined,
+    'voce': Icons.eco_outlined,
+    'drogerija': Icons.soap_outlined,
+    'tehnika': Icons.devices_outlined,
+    'kuca': Icons.handyman_outlined,
+    'kiosk': Icons.newspaper_outlined,
+  };
+
+  Widget _kindIcon(String kind, double size) => Container(
+        width: size,
+        height: size,
+        decoration: BoxDecoration(
+          color: context.cs.surfaceContainerLow,
+          shape: BoxShape.circle,
+          border: Border.all(color: context.cs.outlineVariant),
+          boxShadow: size < 40 ? _shadow : null,
+        ),
+        child: Icon(_kindIcons[kind] ?? Icons.storefront_outlined, size: size * 0.6, color: context.cs.onSurface),
+      );
+
+  Widget _otherMark(OtherStore o, MarkKind kind) {
+    if (kind == MarkKind.dot) {
+      return Center(
+        child: Container(
+          width: 7,
+          height: 7,
+          decoration: BoxDecoration(color: context.boje.muted.withValues(alpha: 0.8), shape: BoxShape.circle),
+        ),
+      );
+    }
+    if (kind == MarkKind.pin) return Center(child: _kindIcon(o.kind, 26));
+    final halo = context.cs.surface;
+    // ikonica je u sredini (tačno mesto), naziv ispod nje
+    return Column(children: [
+      const SizedBox(height: 19),
+      _kindIcon(o.kind, 26),
+      const SizedBox(height: 1),
+      Text(o.name.isEmpty ? storeKinds[o.kind] ?? '' : o.name,
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
+          textAlign: TextAlign.center,
+          textScaler: TextScaler.noScaling,
+          style: TextStyle(fontSize: 12, height: 1.2, fontWeight: FontWeight.w600, color: context.cs.onSurface, shadows: [
+            for (final d in const [Offset(1, 0), Offset(-1, 0), Offset(0, 1), Offset(0, -1)])
+              Shadow(color: halo, offset: d, blurRadius: 2),
+          ])),
+    ]);
   }
 
   Widget _dot(Chain c, Offer? o, double? cheapest) {

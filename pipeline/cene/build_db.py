@@ -35,6 +35,9 @@ CREATE TABLE prices(product_id INTEGER, format_id INTEGER, price REAL, unit_pric
                     PRIMARY KEY(product_id, format_id)) WITHOUT ROWID;
 CREATE TABLE stores(id INTEGER PRIMARY KEY, chain_id INTEGER, format_id INTEGER, name TEXT,
                     address TEXT, city TEXT, lat REAL, lon REAL, osm_id TEXT);
+-- radnje bez cenovnika su u posebnoj tabeli: starije verzije aplikacije u `stores` očekuju chain_id u svakom redu
+CREATE TABLE other_stores(id INTEGER PRIMARY KEY, kind TEXT NOT NULL, name TEXT, address TEXT, city TEXT,
+                          lat REAL, lon REAL);
 CREATE INDEX prices_format ON prices(format_id);
 CREATE INDEX products_ean ON products(ean);
 CREATE INDEX products_category ON products(category_id, n_chains);
@@ -76,7 +79,8 @@ def search_text(names: list[str]) -> str:
 
 
 def build(rows: dict, chains: list[Chain], out: Path, stores: list[dict] | None = None,
-          report: list[dict] | None = None, maxi_images: dict[str, list[str]] | None = None) -> dict:
+          report: list[dict] | None = None, maxi_images: dict[str, list[str]] | None = None,
+          other_stores: list[dict] | None = None) -> dict:
     if out.exists():
         out.unlink()
     db = sqlite3.connect(out)
@@ -148,12 +152,15 @@ def build(rows: dict, chains: list[Chain], out: Path, stores: list[dict] | None 
                    "VALUES(?,?,?,?,?,?,?,?)",
                    (cid, fid, s.get("name"), s.get("address"), s.get("city"), s["lat"], s["lon"],
                     s.get("osm_id")))
+    db.executemany("INSERT INTO other_stores(kind,name,address,city,lat,lon) VALUES(?,?,?,?,?,?)",
+                   [(s["kind"], s["name"], s["address"], s["city"], s["lat"], s["lon"]) for s in other_stores or []])
 
     stats = {
         "built_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "schema": SCHEMA_VERSION,
         "chains": len(chains), "formats": len(fmt_id), "products": len(prod_rows),
         "prices": len(price_rows), "stores": len(stores or []),
+        "other_stores": len(other_stores or []),
         "multi_chain_products": sum(1 for p in prod_rows if p[8] > 1),
         "products_with_image": sum(1 for p in prod_rows if p[6]),
     }
@@ -178,6 +185,7 @@ def main(argv=None):
     ap.add_argument("--sources", default="data/sources.json")
     ap.add_argument("--chains", default="data/chains.json")
     ap.add_argument("--stores", default="data/stores.json")
+    ap.add_argument("--other-stores", default="data/stores_other.json")
     ap.add_argument("--images", default="data/images_maxi.json")
     ap.add_argument("--out", default="dist/cene.sqlite")
     ap.add_argument("--max-error-ratio", type=float, default=0.3)
@@ -194,12 +202,15 @@ def main(argv=None):
     stores_p = Path(a.stores)
     stores = json.loads(stores_p.read_text("utf-8")) if stores_p.exists() else []
 
+    other_p = Path(a.other_stores)
+    other = json.loads(other_p.read_text("utf-8")) if other_p.exists() else []
+
     images_p = Path(a.images)
     maxi_images = json.loads(images_p.read_text("utf-8")) if images_p.exists() else {}
 
     out = Path(a.out)
     out.parent.mkdir(parents=True, exist_ok=True)
-    stats = build(rows, used, out, stores, report, maxi_images)
+    stats = build(rows, used, out, stores, report, maxi_images, other)
     gz = gzip_file(out)
     stats["sqlite_mb"] = round(out.stat().st_size / 1e6, 1)
     stats["gz_mb"] = round(gz.stat().st_size / 1e6, 1)

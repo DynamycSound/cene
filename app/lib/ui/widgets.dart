@@ -83,8 +83,10 @@ class ChainLogo extends StatelessWidget {
   final double size;
   const ChainLogo(this.chain, {super.key, this.size = 40});
 
+  /// kratko ime celo („BENU“, „Aman“), duže kao inicijali
   static String initials(String name) {
     final words = name.split(RegExp(r'[\s/]+')).where((w) => w.isNotEmpty && w[0].toUpperCase() != w[0].toLowerCase());
+    if (words.isNotEmpty && words.first.length <= 5) return words.first;
     return words.take(2).map((w) => w[0].toUpperCase()).join();
   }
 
@@ -110,9 +112,13 @@ class ChainLogo extends StatelessWidget {
       height: size,
       alignment: Alignment.center,
       decoration: BoxDecoration(color: c?.color ?? Colors.grey, borderRadius: r),
-      child: Text(initials(c?.name ?? '?'),
-          textScaler: TextScaler.noScaling,
-          style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold, fontSize: size * 0.38, height: 1)),
+      padding: EdgeInsets.symmetric(horizontal: size * 0.08),
+      child: FittedBox(
+        fit: BoxFit.scaleDown,
+        child: Text(initials(c?.name ?? '?'),
+            textScaler: TextScaler.noScaling,
+            style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold, fontSize: size * 0.38, height: 1)),
+      ),
     );
   }
 }

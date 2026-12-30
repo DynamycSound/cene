@@ -163,6 +163,28 @@ class Store {
   Store(this.id, this.chainId, this.formatId, this.name, this.address, this.city, this.lat, this.lon);
 }
 
+/// Radnja koja ne objavljuje cenovnik (apoteka, diskont pića, pekara…): na mapi se vidi, ali bez cena.
+class OtherStore {
+  final String kind; // ključ iz [storeKinds]
+  final String name, address, city;
+  final double lat, lon;
+  OtherStore(this.kind, this.name, this.address, this.city, this.lat, this.lon);
+}
+
+/// vrsta radnje -> naziv, i kad u podacima nema imena
+const storeKinds = {
+  'apoteka': 'Apoteka',
+  'market': 'Prodavnica',
+  'pice': 'Diskont pića',
+  'pekara': 'Pekara',
+  'mesara': 'Mesara',
+  'voce': 'Voće i hrana',
+  'drogerija': 'Drogerija',
+  'tehnika': 'Tehnika',
+  'kuca': 'Za kuću',
+  'kiosk': 'Kiosk',
+};
+
 /// „1 lanac“, „3 lanca“, „5 lanaca“, „21 lanac“ – srpska množina
 String plural(int n, String one, String few, String many) {
   final d10 = n % 10, d100 = n % 100;

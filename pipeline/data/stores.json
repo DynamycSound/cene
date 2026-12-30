@@ -12,12 +12,162 @@
 {
 "chain": "aksa",
 "format": null,
+"name": "Aksa",
+"address": "",
+"city": "",
+"lat": 44.01004,
+"lon": 20.916288,
+"osm_id": "n13653356149"
+},
+{
+"chain": "aksa",
+"format": null,
+"name": "Aksa",
+"address": "",
+"city": "",
+"lat": 42.999789,
+"lon": 21.958053,
+"osm_id": "n13656633482"
+},
+{
+"chain": "aksa",
+"format": null,
+"name": "Aksa",
+"address": "",
+"city": "",
+"lat": 44.658655,
+"lon": 20.213358,
+"osm_id": "n13659503595"
+},
+{
+"chain": "aksa",
+"format": null,
+"name": "Aksa",
+"address": "",
+"city": "",
+"lat": 44.751233,
+"lon": 19.691677,
+"osm_id": "n13666364450"
+},
+{
+"chain": "aksa",
+"format": null,
+"name": "Aksa",
+"address": "",
+"city": "",
+"lat": 44.970711,
+"lon": 19.638026,
+"osm_id": "n13668767300"
+},
+{
+"chain": "aksa",
+"format": null,
+"name": "Aksa",
+"address": "",
+"city": "",
+"lat": 43.847422,
+"lon": 19.853635,
+"osm_id": "n13668897368"
+},
+{
+"chain": "aksa",
+"format": null,
+"name": "Aksa",
+"address": "",
+"city": "",
+"lat": 43.567367,
+"lon": 21.33709,
+"osm_id": "n13914171961"
+},
+{
+"chain": "aksa",
+"format": null,
+"name": "Aksa",
+"address": "",
+"city": "",
+"lat": 44.270137,
+"lon": 19.893602,
+"osm_id": "n13919617101"
+},
+{
+"chain": "aksa",
+"format": null,
+"name": "Aksa",
+"address": "",
+"city": "",
+"lat": 43.739491,
+"lon": 20.664566,
+"osm_id": "n13932029269"
+},
+{
+"chain": "aksa",
+"format": null,
+"name": "Aksa",
+"address": "",
+"city": "",
+"lat": 44.741117,
+"lon": 20.438416,
+"osm_id": "n13982320349"
+},
+{
+"chain": "aksa",
+"format": null,
+"name": "Aksa",
+"address": "",
+"city": "",
+"lat": 44.645953,
+"lon": 20.950342,
+"osm_id": "n14430168951"
+},
+{
+"chain": "aksa",
+"format": null,
+"name": "Aksa",
+"address": "",
+"city": "",
+"lat": 45.277234,
+"lon": 19.825277,
+"osm_id": "w1231360483"
+},
+{
+"chain": "aksa",
+"format": null,
+"name": "Aksa",
+"address": "",
+"city": "",
+"lat": 44.609129,
+"lon": 21.176234,
+"osm_id": "w1368139070"
+},
+{
+"chain": "aksa",
+"format": null,
 "name": "aksa",
 "address": "",
 "city": "",
 "lat": 43.141337,
 "lon": 20.52281,
 "osm_id": "n12098706692"
+},
+{
+"chain": "aksa",
+"format": null,
+"name": "Акса",
+"address": "",
+"city": "",
+"lat": 44.830958,
+"lon": 20.410264,
+"osm_id": "n5903913462"
+},
+{
+"chain": "aksa",
+"format": null,
+"name": "Акса",
+"address": "Булевар др Зорана Ђинђића 17v",
+"city": "Ниш",
+"lat": 43.319349,
+"lon": 21.908874,
+"osm_id": "w473327608"
 },
 {
 "chain": "aman",
@@ -6252,6 +6402,356 @@
 {
 "chain": "apotekarska-ustanova-benu",
 "format": null,
+"name": "Бену",
+"address": "",
+"city": "",
+"lat": 43.509392,
+"lon": 21.69502,
+"osm_id": "n13038994234"
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Apoteka BENU",
+"address": "Žarka Zrenjanina 1,Alibunar",
+"city": "Alibunar",
+"lat": 45.049614,
+"lon": 21.011917,
+"osm_id": null
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Apoteka BENU",
+"address": "Nike Strugara 4A, Beograd",
+"city": "Beograd",
+"lat": 44.777511,
+"lon": 20.40666,
+"osm_id": null
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Apoteka BENU",
+"address": "Autoput za Zagreb 35, Beograd",
+"city": "Beograd",
+"lat": 44.829879,
+"lon": 20.359565,
+"osm_id": null
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Apoteka BENU",
+"address": "Bulevar Oslobođenja 162b , Beograd",
+"city": "Beograd",
+"lat": 44.755938,
+"lon": 20.47789,
+"osm_id": null
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Apoteka BENU",
+"address": "Avalska 11, Beograd",
+"city": "Beograd",
+"lat": 44.75959,
+"lon": 20.534939,
+"osm_id": null
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Apoteka BENU",
+"address": "Bulevar Vudroa Vilsona 12,Beograd",
+"city": "Beograd",
+"lat": 44.803751,
+"lon": 20.448862,
+"osm_id": null
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Apoteka BENU",
+"address": "Stenjevac bb, Stenjevac,Despotovac",
+"city": "Despotovac",
+"lat": 44.088866,
+"lon": 21.514971,
+"osm_id": null
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Apoteka BENU",
+"address": "Sinđelićeva 4, Gornji Milanovac",
+"city": "Gornji Milanovac",
+"lat": 44.000514,
+"lon": 20.45724,
+"osm_id": null
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Apoteka BENU",
+"address": "Kralja Aleksandra 75, Jovac",
+"city": "Jovac",
+"lat": 43.907137,
+"lon": 21.317847,
+"osm_id": null
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Apoteka BENU",
+"address": "Svetozara Miletića 3 A,Kovilj, Novi Sad",
+"city": "Kovilj",
+"lat": 45.256513,
+"lon": 19.846889,
+"osm_id": null
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Apoteka BENU",
+"address": "Josifa Šnersona BB , Kragujevac",
+"city": "Kragujevac",
+"lat": 44.005147,
+"lon": 20.892116,
+"osm_id": null
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Apoteka BENU",
+"address": "Miodraga Novakovića Džudže bb, Krušar",
+"city": "Krušar",
+"lat": 44.014759,
+"lon": 21.338411,
+"osm_id": null
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Apoteka BENU",
+"address": "Dušanova 13, Kruševac",
+"city": "Kruševac",
+"lat": 43.58217,
+"lon": 21.33459,
+"osm_id": null
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Apoteka BENU",
+"address": "8. marta bb, Laćarak",
+"city": "Laćarak",
+"lat": 44.988492,
+"lon": 19.571454,
+"osm_id": null
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Apoteka BENU",
+"address": "Bore Piksle bb, Leskovac",
+"city": "Leskovac",
+"lat": 42.996994,
+"lon": 21.936184,
+"osm_id": null
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Apoteka BENU",
+"address": "Koste Stamenkovića 21, Leskovac",
+"city": "Leskovac",
+"lat": 42.993346,
+"lon": 21.949298,
+"osm_id": null
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Apoteka BENU",
+"address": "Srbe Jovanovića BB, Negotin",
+"city": "Negotin",
+"lat": 44.232225,
+"lon": 22.53004,
+"osm_id": null
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Apoteka BENU",
+"address": "Bulevar Nemanjica 89, Niš",
+"city": "Nis",
+"lat": 43.316487,
+"lon": 21.926519,
+"osm_id": null
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Apoteka BENU",
+"address": "Bate Brkića 9,Novi Sad",
+"city": "Novi Sad",
+"lat": 45.25269,
+"lon": 19.794381,
+"osm_id": null
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Apoteka BENU",
+"address": "Novoseljanski put 39Đ, Pančevo",
+"city": "Pancevo",
+"lat": 44.880747,
+"lon": 20.658881,
+"osm_id": null
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Apoteka BENU",
+"address": "Makedonska 31A, Pančevo",
+"city": "Pančevo",
+"lat": 44.881796,
+"lon": 20.663835,
+"osm_id": null
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Apoteka BENU",
+"address": "Dr Johana Johanesona bb,Rekovac",
+"city": "Rekovac",
+"lat": 43.86555,
+"lon": 21.089515,
+"osm_id": null
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Apoteka BENU",
+"address": "Karađorđeva 2, Senje",
+"city": "Senje",
+"lat": 43.964834,
+"lon": 21.482674,
+"osm_id": null
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Apoteka BENU",
+"address": "Jovana Đorđevića 11 , Senta",
+"city": "Senta",
+"lat": 45.932654,
+"lon": 20.092245,
+"osm_id": null
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Apoteka BENU",
+"address": "Timočke divizije 1, Sremska Mitrovica",
+"city": "Sremska Mitrovica",
+"lat": 44.969293,
+"lon": 19.631276,
+"osm_id": null
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Apoteka BENU",
+"address": "Kralja Petra Prvog 47, Svilajnac",
+"city": "Svilajnac",
+"lat": 44.23149,
+"lon": 21.191294,
+"osm_id": null
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Apoteka BENU",
+"address": "Vojska bb, Vojska, Svilajnac",
+"city": "Svilajnac",
+"lat": 44.090543,
+"lon": 21.210966,
+"osm_id": null
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Apoteka BENU",
+"address": "Bobovo bb, Bobovo, Svilajnac",
+"city": "Svilajnac",
+"lat": 44.2363,
+"lon": 21.273744,
+"osm_id": null
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Apoteka BENU",
+"address": "Kralja Petra 1 Oslobodioca 1,Vranjska Banja",
+"city": "Vrnjacka Banja",
+"lat": 42.54584,
+"lon": 22.012628,
+"osm_id": null
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Apoteka BENU",
+"address": "Sterijina 8,Vršac",
+"city": "Vršac",
+"lat": 45.121118,
+"lon": 21.301065,
+"osm_id": null
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Apoteka BENU",
+"address": "Tržni centar bb, Čajetina",
+"city": "Zlatibor",
+"lat": 43.750475,
+"lon": 19.716536,
+"osm_id": null
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Apoteka BENU",
+"address": "Miodraga Novakovića 5 A, Ćuprija",
+"city": "Ćuprija",
+"lat": 43.934557,
+"lon": 21.372897,
+"osm_id": null
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Apoteka BENU",
+"address": "Veselina Milikića 7, Čačak",
+"city": "Čačak",
+"lat": 43.892423,
+"lon": 20.344385,
+"osm_id": null
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
+"name": "Apoteka BENU",
+"address": "Kralja Milutina 5, Šabac",
+"city": "Šabac",
+"lat": 44.731247,
+"lon": 19.717566,
+"osm_id": null
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
 "name": "Benu",
 "address": "Булевар краља Александра 142d",
 "city": "Београд",
@@ -6308,6 +6808,16 @@
 "lat": 44.816446,
 "lon": 20.532486,
 "osm_id": "n14493472801"
+},
+{
+"chain": "aroma",
+"format": null,
+"name": "Aroma 71",
+"address": "Добановачка 54b",
+"city": "",
+"lat": 44.848359,
+"lon": 20.399515,
+"osm_id": "n13463962501"
 },
 {
 "chain": "aroma",
@@ -8318,6 +8828,16 @@
 "lat": 45.262256,
 "lon": 19.819611,
 "osm_id": "n10839421613"
+},
+{
+"chain": "dm",
+"format": null,
+"name": "DM",
+"address": "",
+"city": "",
+"lat": 44.62117,
+"lon": 21.186664,
+"osm_id": "n12025211291"
 },
 {
 "chain": "dm",
@@ -14571,6 +15091,16 @@
 },
 {
 "chain": "idea",
+"format": "IDEA",
+"name": "Idea HoReCa Centar",
+"address": "Цара Николаја II 11",
+"city": "Београд",
+"lat": 44.79781,
+"lon": 20.475637,
+"osm_id": "n13015175591"
+},
+{
+"chain": "idea",
 "format": "RODA",
 "name": "Roda",
 "address": "Ђорђа Станојевића 35",
@@ -14898,6 +15428,16 @@
 "lat": 44.056125,
 "lon": 22.106768,
 "osm_id": "n7644468241"
+},
+{
+"chain": "konovo",
+"format": null,
+"name": "Konovo",
+"address": "Ратка Митровића 134",
+"city": "Београд",
+"lat": 44.751134,
+"lon": 20.426523,
+"osm_id": "n10727818040"
 },
 {
 "chain": "laguna",
@@ -16763,6 +17303,16 @@
 "chain": "lilly",
 "format": null,
 "name": "Lilly",
+"address": "Његошева 55",
+"city": "",
+"lat": 44.802098,
+"lon": 20.471666,
+"osm_id": "n9091313437"
+},
+{
+"chain": "lilly",
+"format": null,
+"name": "Lilly",
 "address": "",
 "city": "",
 "lat": 44.806034,
@@ -16898,6 +17448,16 @@
 "lat": 44.868798,
 "lon": 20.659748,
 "osm_id": "n9845658021"
+},
+{
+"chain": "lilly",
+"format": null,
+"name": "Lilly",
+"address": "",
+"city": "",
+"lat": 44.786879,
+"lon": 20.503555,
+"osm_id": "n9889972488"
 },
 {
 "chain": "lilly",
@@ -17743,6 +18303,16 @@
 "chain": "lilly",
 "format": null,
 "name": "Lilly",
+"address": "Narodnih heroja 30",
+"city": "",
+"lat": 44.823644,
+"lon": 20.406243,
+"osm_id": "n13948097401"
+},
+{
+"chain": "lilly",
+"format": null,
+"name": "Lilly",
 "address": "",
 "city": "",
 "lat": 44.652291,
@@ -17828,6 +18398,16 @@
 "lat": 44.647146,
 "lon": 20.948163,
 "osm_id": "n14430168966"
+},
+{
+"chain": "lilly",
+"format": null,
+"name": "Lilly",
+"address": "",
+"city": "",
+"lat": 45.545622,
+"lon": 19.789825,
+"osm_id": "w228397024"
 },
 {
 "chain": "lilly",
@@ -18012,6 +18592,536 @@
 {
 "chain": "lilly",
 "format": null,
+"name": "Lilly 97",
+"address": "",
+"city": "",
+"lat": 44.795604,
+"lon": 20.499312,
+"osm_id": "n5863315902"
+},
+{
+"chain": "lilly",
+"format": null,
+"name": "Lilly Drogerie",
+"address": "",
+"city": "",
+"lat": 45.245189,
+"lon": 19.843405,
+"osm_id": "n14297398701"
+},
+{
+"chain": "lilly",
+"format": null,
+"name": "Apoteka Lilly Drogerie",
+"address": "29 novembra 76/1",
+"city": "Aleksandrovac",
+"lat": 43.458611,
+"lon": 21.04889,
+"osm_id": null
+},
+{
+"chain": "lilly",
+"format": null,
+"name": "Apoteka Lilly Drogerie",
+"address": "Bulevar Despota Stefana 102",
+"city": "Beograd",
+"lat": 44.817158,
+"lon": 20.481764,
+"osm_id": null
+},
+{
+"chain": "lilly",
+"format": null,
+"name": "Apoteka Lilly Drogerie",
+"address": "Bulevar Zorana Đinđića 44a",
+"city": "Beograd",
+"lat": 44.813657,
+"lon": 20.427734,
+"osm_id": null
+},
+{
+"chain": "lilly",
+"format": null,
+"name": "Apoteka Lilly Drogerie",
+"address": "Save Mrkalja 26B",
+"city": "Beograd",
+"lat": 44.881644,
+"lon": 20.456099,
+"osm_id": null
+},
+{
+"chain": "lilly",
+"format": null,
+"name": "Apoteka Lilly Drogerie",
+"address": "Zička 2, Beograd",
+"city": "Beograd",
+"lat": 44.817344,
+"lon": 20.525123,
+"osm_id": null
+},
+{
+"chain": "lilly",
+"format": null,
+"name": "Apoteka Lilly Drogerie",
+"address": "Rableova 19b",
+"city": "Beograd",
+"lat": 44.788268,
+"lon": 20.53317,
+"osm_id": null
+},
+{
+"chain": "lilly",
+"format": null,
+"name": "Apoteka Lilly Drogerie",
+"address": "Carice Jelene 1",
+"city": "Beograd",
+"lat": 44.905719,
+"lon": 20.274706,
+"osm_id": null
+},
+{
+"chain": "lilly",
+"format": null,
+"name": "Apoteka Lilly Drogerie",
+"address": "Bulevar Vudroa Vilsona 12",
+"city": "Beograd",
+"lat": 44.803751,
+"lon": 20.448862,
+"osm_id": null
+},
+{
+"chain": "lilly",
+"format": null,
+"name": "Apoteka Lilly Drogerie",
+"address": "Đorđa Stanojevića 35",
+"city": "Beograd",
+"lat": 44.809401,
+"lon": 20.397566,
+"osm_id": null
+},
+{
+"chain": "lilly",
+"format": null,
+"name": "Apoteka Lilly Drogerie",
+"address": "Miloša Obrenovića 72",
+"city": "Beograd",
+"lat": 44.870683,
+"lon": 20.664988,
+"osm_id": null
+},
+{
+"chain": "lilly",
+"format": null,
+"name": "Apoteka Lilly Drogerie",
+"address": "Svetosavska 53",
+"city": "Beograd",
+"lat": 44.960158,
+"lon": 20.281223,
+"osm_id": null
+},
+{
+"chain": "lilly",
+"format": null,
+"name": "Apoteka Lilly Drogerie",
+"address": "Mirijevski bulevar 18b",
+"city": "Beograd",
+"lat": 44.810753,
+"lon": 20.52245,
+"osm_id": null
+},
+{
+"chain": "lilly",
+"format": null,
+"name": "Apoteka Lilly Drogerie",
+"address": "Mirka Milojkovića 7A",
+"city": "Beograd",
+"lat": 44.813072,
+"lon": 20.539287,
+"osm_id": null
+},
+{
+"chain": "lilly",
+"format": null,
+"name": "Apoteka Lilly Drogerie",
+"address": "Slavka Miljkovića 112",
+"city": "Beograd",
+"lat": 44.713385,
+"lon": 20.45894,
+"osm_id": null
+},
+{
+"chain": "lilly",
+"format": null,
+"name": "Apoteka Lilly Drogerie",
+"address": "Cara Dušana 230A, Beograd",
+"city": "Beograd",
+"lat": 44.856968,
+"lon": 20.383351,
+"osm_id": null
+},
+{
+"chain": "lilly",
+"format": null,
+"name": "Apoteka Lilly Drogerie",
+"address": "Karađorđa Petrovića 139",
+"city": "Bujanovac",
+"lat": 42.46203,
+"lon": 21.769025,
+"osm_id": null
+},
+{
+"chain": "lilly",
+"format": null,
+"name": "Apoteka Lilly Drogerie",
+"address": "Smederevski put 3A",
+"city": "Grocka",
+"lat": 44.666367,
+"lon": 20.727892,
+"osm_id": null
+},
+{
+"chain": "lilly",
+"format": null,
+"name": "Apoteka Lilly Drogerie",
+"address": "Vuka Bojovića 2b, lokal c2a",
+"city": "Jagodina",
+"lat": 43.966295,
+"lon": 21.264453,
+"osm_id": null
+},
+{
+"chain": "lilly",
+"format": null,
+"name": "Apoteka Lilly Drogerie",
+"address": "Kralja Aleksandra 30",
+"city": "Kladovo",
+"lat": 44.610605,
+"lon": 22.608994,
+"osm_id": null
+},
+{
+"chain": "lilly",
+"format": null,
+"name": "Apoteka Lilly Drogerie",
+"address": "Dimitrija Tucovića 33",
+"city": "Kraljevo",
+"lat": 43.726459,
+"lon": 20.693349,
+"osm_id": null
+},
+{
+"chain": "lilly",
+"format": null,
+"name": "Apoteka Lilly Drogerie",
+"address": "Vojvode Stepe 45, Kraljevo",
+"city": "Kraljevo",
+"lat": 43.72891,
+"lon": 20.680837,
+"osm_id": null
+},
+{
+"chain": "lilly",
+"format": null,
+"name": "Apoteka Lilly Drogerie",
+"address": "Kneza Miloša 184G, Vrnjačka Banja",
+"city": "Kraljevo",
+"lat": 43.63695,
+"lon": 20.918882,
+"osm_id": null
+},
+{
+"chain": "lilly",
+"format": null,
+"name": "Apoteka Lilly Drogerie",
+"address": "Vidovdanska 100",
+"city": "Kruševac",
+"lat": 43.578326,
+"lon": 21.336841,
+"osm_id": null
+},
+{
+"chain": "lilly",
+"format": null,
+"name": "Apoteka Lilly Drogerie",
+"address": "Vidovdanska 8",
+"city": "Kruševac",
+"lat": 43.581601,
+"lon": 21.327766,
+"osm_id": null
+},
+{
+"chain": "lilly",
+"format": null,
+"name": "Apoteka Lilly Drogerie",
+"address": "Karađorđeva 47",
+"city": "Lazarevac",
+"lat": 44.382001,
+"lon": 20.25944,
+"osm_id": null
+},
+{
+"chain": "lilly",
+"format": null,
+"name": "Apoteka Lilly Drogerie",
+"address": "Vojvode Mišića 50",
+"city": "Niš",
+"lat": 43.321293,
+"lon": 21.908054,
+"osm_id": null
+},
+{
+"chain": "lilly",
+"format": null,
+"name": "Apoteka Lilly Drogerie",
+"address": "Bulevar Dr Zorana Đinđića 19A",
+"city": "Niš",
+"lat": 43.318736,
+"lon": 21.909879,
+"osm_id": null
+},
+{
+"chain": "lilly",
+"format": null,
+"name": "Apoteka Lilly Drogerie",
+"address": "Bulevar Svetog Pantelejmona 70b",
+"city": "Niš",
+"lat": 43.335122,
+"lon": 21.921984,
+"osm_id": null
+},
+{
+"chain": "lilly",
+"format": null,
+"name": "Apoteka Lilly Drogerie",
+"address": "Božidarčeva 16b, Niš",
+"city": "Niš",
+"lat": 43.31162,
+"lon": 21.897411,
+"osm_id": null
+},
+{
+"chain": "lilly",
+"format": null,
+"name": "Apoteka Lilly Drogerie",
+"address": "Janka Veselinovića 20",
+"city": "Novi Sad",
+"lat": 45.261321,
+"lon": 19.81574,
+"osm_id": null
+},
+{
+"chain": "lilly",
+"format": null,
+"name": "Apoteka Lilly Drogerie",
+"address": "Bulevar Cara Lazara 110",
+"city": "Novi Sad",
+"lat": 45.240305,
+"lon": 19.825758,
+"osm_id": null
+},
+{
+"chain": "lilly",
+"format": null,
+"name": "Apoteka Lilly Drogerie",
+"address": "Branka Bajića 11a",
+"city": "Novi Sad",
+"lat": 45.254156,
+"lon": 19.816593,
+"osm_id": null
+},
+{
+"chain": "lilly",
+"format": null,
+"name": "Apoteka Lilly Drogerie",
+"address": "Bulevar vojvode Stepe 1D",
+"city": "Novi Sad",
+"lat": 45.258715,
+"lon": 19.806178,
+"osm_id": null
+},
+{
+"chain": "lilly",
+"format": null,
+"name": "Apoteka Lilly Drogerie",
+"address": "Vožda Karađorđa 1",
+"city": "Paraćin",
+"lat": 43.859303,
+"lon": 21.41174,
+"osm_id": null
+},
+{
+"chain": "lilly",
+"format": null,
+"name": "Apoteka Lilly Drogerie",
+"address": "Vojvode Mišića 37",
+"city": "Požega",
+"lat": 43.84468,
+"lon": 20.036698,
+"osm_id": null
+},
+{
+"chain": "lilly",
+"format": null,
+"name": "Apoteka Lilly Drogerie",
+"address": "15.novembra 49",
+"city": "Preševo",
+"lat": 42.306062,
+"lon": 21.652883,
+"osm_id": null
+},
+{
+"chain": "lilly",
+"format": null,
+"name": "Apoteka Lilly Drogerie",
+"address": "Trg Topličkih junaka 3, Prokuplje",
+"city": "Prokuplje",
+"lat": 43.234158,
+"lon": 21.587687,
+"osm_id": null
+},
+{
+"chain": "lilly",
+"format": null,
+"name": "Apoteka Lilly Drogerie",
+"address": "Glavna 145-147",
+"city": "Ruma",
+"lat": 45.007953,
+"lon": 19.819151,
+"osm_id": null
+},
+{
+"chain": "lilly",
+"format": null,
+"name": "Apoteka Lilly Drogerie",
+"address": "Glavni trg 6",
+"city": "Senta",
+"lat": 45.930457,
+"lon": 20.090178,
+"osm_id": null
+},
+{
+"chain": "lilly",
+"format": null,
+"name": "Apoteka Lilly Drogerie",
+"address": "Vojvode Mišića 54-56",
+"city": "Smederevska Palanka",
+"lat": 44.365455,
+"lon": 20.96025,
+"osm_id": null
+},
+{
+"chain": "lilly",
+"format": null,
+"name": "Apoteka Lilly Drogerie",
+"address": "Beogradska 144",
+"city": "Sremčica",
+"lat": 44.677029,
+"lon": 20.390153,
+"osm_id": null
+},
+{
+"chain": "lilly",
+"format": null,
+"name": "Apoteka Lilly Drogerie",
+"address": "Kriva Čaršija bb",
+"city": "Svilajnac",
+"lat": 44.233595,
+"lon": 21.195761,
+"osm_id": null
+},
+{
+"chain": "lilly",
+"format": null,
+"name": "Apoteka Lilly Drogerie",
+"address": "Pešterska 24",
+"city": "Tutin",
+"lat": 42.98986,
+"lon": 20.333104,
+"osm_id": null
+},
+{
+"chain": "lilly",
+"format": null,
+"name": "Apoteka Lilly Drogerie",
+"address": "Kralja Petra I Oslobodioca 26",
+"city": "Ub",
+"lat": 44.456059,
+"lon": 20.075177,
+"osm_id": null
+},
+{
+"chain": "lilly",
+"format": null,
+"name": "Apoteka Lilly Drogerie",
+"address": "Trg Partizana 1",
+"city": "Užice",
+"lat": 43.856557,
+"lon": 19.840875,
+"osm_id": null
+},
+{
+"chain": "lilly",
+"format": null,
+"name": "Apoteka Lilly Drogerie",
+"address": "Nemanjina 36",
+"city": "Vlasotince",
+"lat": 42.965086,
+"lon": 22.130223,
+"osm_id": null
+},
+{
+"chain": "lilly",
+"format": null,
+"name": "Apoteka Lilly Drogerie",
+"address": "Kralja Stefana Prvovenčanog 79",
+"city": "Vranje",
+"lat": 42.551313,
+"lon": 21.89944,
+"osm_id": null
+},
+{
+"chain": "lilly",
+"format": null,
+"name": "Apoteka Lilly Drogerie",
+"address": "Vrnjačka 2",
+"city": "Vrnjačka Banja",
+"lat": 43.622647,
+"lon": 20.893596,
+"osm_id": null
+},
+{
+"chain": "lilly",
+"format": null,
+"name": "Apoteka Lilly Drogerie",
+"address": "Trg Oslobođenja 2",
+"city": "Zaječar",
+"lat": 43.902832,
+"lon": 22.279714,
+"osm_id": null
+},
+{
+"chain": "lilly",
+"format": null,
+"name": "Apoteka Lilly Drogerie",
+"address": "Milenka Nikšića 30",
+"city": "Čačak",
+"lat": 43.900564,
+"lon": 20.353721,
+"osm_id": null
+},
+{
+"chain": "lilly",
+"format": null,
+"name": "Apoteka Lilly Drogerie",
+"address": "Zapadna Transverzala 4",
+"city": "Šabac",
+"lat": 44.770623,
+"lon": 19.676525,
+"osm_id": null
+},
+{
+"chain": "lilly",
+"format": null,
 "name": "Lilly",
 "address": "Маријане Грегоран 60",
 "city": "Београд",
@@ -18058,6 +19168,16 @@
 "lat": 44.27105,
 "lon": 19.886038,
 "osm_id": "w312047357"
+},
+{
+"chain": "lilly",
+"format": null,
+"name": "Lilly Drogerie Apoteka 197",
+"address": "Булевар ослобођења 20",
+"city": "Гроцка",
+"lat": 44.671739,
+"lon": 20.716089,
+"osm_id": "n13657100899"
 },
 {
 "chain": "lilly",
@@ -22622,6 +23742,16 @@
 {
 "chain": "maxi",
 "format": "Maxi",
+"name": "Maxi Pijaca",
+"address": "",
+"city": "",
+"lat": 44.811553,
+"lon": 20.47624,
+"osm_id": "n11481019834"
+},
+{
+"chain": "maxi",
+"format": "Maxi",
 "name": "Maxi discont",
 "address": "",
 "city": "",
@@ -23802,6 +24932,16 @@
 {
 "chain": "metro",
 "format": null,
+"name": "Metro Strela",
+"address": "",
+"city": "",
+"lat": 44.864564,
+"lon": 20.660089,
+"osm_id": "n8371890240"
+},
+{
+"chain": "metro",
+"format": null,
 "name": "Metro",
 "address": "Ибарски пут 20",
 "city": "Београд",
@@ -23838,6 +24978,16 @@
 "lat": 44.02033,
 "lon": 20.929249,
 "osm_id": "w167517394"
+},
+{
+"chain": "metro",
+"format": null,
+"name": "Метро",
+"address": "Краља Александра Обреновића 86a",
+"city": "Младеновац",
+"lat": 44.438188,
+"lon": 20.696004,
+"osm_id": "n2510613508"
 },
 {
 "chain": "metro",
@@ -25895,6 +27045,16 @@
 "name": "Podunavlje",
 "address": "",
 "city": "",
+"lat": 45.452846,
+"lon": 19.337234,
+"osm_id": "n5782846857"
+},
+{
+"chain": "podunavlje",
+"format": null,
+"name": "Podunavlje",
+"address": "",
+"city": "",
 "lat": 45.45556,
 "lon": 19.337318,
 "osm_id": "n8150917737"
@@ -26082,6 +27242,16 @@
 {
 "chain": "podunavlje",
 "format": null,
+"name": "Подунавље Морава",
+"address": "",
+"city": "",
+"lat": 45.353035,
+"lon": 19.440174,
+"osm_id": "n5782845955"
+},
+{
+"chain": "podunavlje",
+"format": null,
 "name": "Подунавље",
 "address": "Маршала Тита 95",
 "city": "Pivice",
@@ -26106,7 +27276,7 @@
 "address": "Karađorđeva br. 9, preko puta Pošte",
 "city": "",
 "lat": 44.226521,
-"lon": 20.236892,
+"lon": 20.239192,
 "osm_id": null
 },
 {
@@ -26115,8 +27285,8 @@
 "name": "Proleter prodavnica br. 74",
 "address": "Nikole Tesle br. 158",
 "city": "Adrani",
-"lat": 43.716613,
-"lon": 20.685591,
+"lat": 43.762109,
+"lon": 20.647676,
 "osm_id": null
 },
 {
@@ -26145,8 +27315,8 @@
 "name": "Proleter prodavnica br. 22",
 "address": "Brđani",
 "city": "Brđani",
-"lat": 43.970825,
-"lon": 20.415113,
+"lat": 43.968869,
+"lon": 20.413374,
 "osm_id": null
 },
 {
@@ -26155,8 +27325,8 @@
 "name": "Proleter prodavnica br. 4",
 "address": "Donja Vrbava",
 "city": "Donja Vrbava",
-"lat": 44.028403,
-"lon": 20.572752,
+"lat": 44.018439,
+"lon": 20.561724,
 "osm_id": null
 },
 {
@@ -26165,8 +27335,8 @@
 "name": "Proleter prodavnica br. 62",
 "address": "Gojna Gora",
 "city": "Gojna Gora",
-"lat": 43.994301,
-"lon": 20.030313,
+"lat": 43.995755,
+"lon": 20.118841,
 "osm_id": null
 },
 {
@@ -26185,8 +27355,8 @@
 "name": "Proleter prodavnica br. 1",
 "address": "Gornji Banjani",
 "city": "Gornji Banjani",
-"lat": 44.102661,
-"lon": 20.262388,
+"lat": 44.10223,
+"lon": 20.264896,
 "osm_id": null
 },
 {
@@ -26195,8 +27365,8 @@
 "name": "Proleter prodavnica br. 82",
 "address": "Gornji Branetici",
 "city": "Gornji Branetići",
-"lat": 44.118712,
-"lon": 20.303246,
+"lat": 44.1298,
+"lon": 20.298443,
 "osm_id": null
 },
 {
@@ -26206,7 +27376,7 @@
 "address": "Kneza Aleksandra br. 11, preko puta Unicredit banke",
 "city": "Gornji Milanovac",
 "lat": 44.02531,
-"lon": 20.458495,
+"lon": 20.460795,
 "osm_id": null
 },
 {
@@ -26225,8 +27395,8 @@
 "name": "Proleter prodavnica br. 21",
 "address": "Mije Aleksića br. 2, kod Jasena",
 "city": "Gornji Milanovac",
-"lat": 44.039341,
-"lon": 20.440178,
+"lat": 44.039405,
+"lon": 20.442078,
 "osm_id": null
 },
 {
@@ -26235,8 +27405,8 @@
 "name": "Proleter prodavnica br. 34",
 "address": "Miloša Velikog 12, kod Pošte",
 "city": "Gornji Milanovac",
-"lat": 44.023544,
-"lon": 20.454841,
+"lat": 44.02207,
+"lon": 20.459822,
 "osm_id": null
 },
 {
@@ -26246,7 +27416,7 @@
 "address": "Kneza Aleksandra br. 104, kod Jugopetrola",
 "city": "Gornji Milanovac",
 "lat": 44.029704,
-"lon": 20.464356,
+"lon": 20.466656,
 "osm_id": null
 },
 {
@@ -26255,8 +27425,8 @@
 "name": "Proleter prodavnica br. 43",
 "address": "Ljubićska br. 13",
 "city": "Gornji Milanovac",
-"lat": 44.012307,
-"lon": 20.453005,
+"lat": 44.009877,
+"lon": 20.455801,
 "osm_id": null
 },
 {
@@ -26265,8 +27435,8 @@
 "name": "Proleter prodavnica br. 5",
 "address": "Nikole Lunjevice br. 3, kod Norveške kuće",
 "city": "Gornji Milanovac",
-"lat": 44.019144,
-"lon": 20.461988,
+"lat": 43.998307,
+"lon": 20.478886,
 "osm_id": null
 },
 {
@@ -26276,7 +27446,7 @@
 "address": "Kneza Aleksandra br. 157, preko puta FAD-a",
 "city": "Gornji Milanovac",
 "lat": 44.037277,
-"lon": 20.474984,
+"lon": 20.477284,
 "osm_id": null
 },
 {
@@ -26286,7 +27456,7 @@
 "address": "Kneza Aleksandra br. 80",
 "city": "Gornji Milanovac",
 "lat": 44.028054,
-"lon": 20.461946,
+"lon": 20.464246,
 "osm_id": null
 },
 {
@@ -26295,8 +27465,8 @@
 "name": "Proleter prodavnica br. 78",
 "address": "Miloša Velikog br. 57, Ciganmala",
 "city": "Gornji Milanovac",
-"lat": 44.025084,
-"lon": 20.452094,
+"lat": 44.025025,
+"lon": 20.454334,
 "osm_id": null
 },
 {
@@ -26305,8 +27475,8 @@
 "name": "Proleter prodavnica br. 81",
 "address": "Takovska 81",
 "city": "Gornji Milanovac",
-"lat": 44.01728,
-"lon": 20.45096,
+"lat": 44.027988,
+"lon": 20.453829,
 "osm_id": null
 },
 {
@@ -26315,8 +27485,8 @@
 "name": "Proleter prodavnica br. 83",
 "address": "Kragujevačka 15a,",
 "city": "Gornji Milanovac",
-"lat": 44.039501,
-"lon": 20.48759,
+"lat": 44.039797,
+"lon": 20.490488,
 "osm_id": null
 },
 {
@@ -26325,8 +27495,8 @@
 "name": "Proleter prodavnica br. 84",
 "address": "Vuka Karadzica 69",
 "city": "Gornji Milanovac",
-"lat": 44.0266,
-"lon": 20.447322,
+"lat": 44.026569,
+"lon": 20.449511,
 "osm_id": null
 },
 {
@@ -26335,8 +27505,8 @@
 "name": "Proleter prodavnica br. 85",
 "address": "Nikole Lunjevice br. 42, Lunjevački put",
 "city": "Gornji Milanovac",
-"lat": 44.012807,
-"lon": 20.463758,
+"lat": 43.995942,
+"lon": 20.484991,
 "osm_id": null
 },
 {
@@ -26346,7 +27516,7 @@
 "address": "Naselje Ivice br. 10a",
 "city": "Gornji Milanovac",
 "lat": 44.03408,
-"lon": 20.456211,
+"lon": 20.458511,
 "osm_id": null
 },
 {
@@ -26355,8 +27525,8 @@
 "name": "Proleter prodavnica br. 49",
 "address": "Kamenica",
 "city": "Kamenica",
-"lat": 44.017442,
-"lon": 20.159963,
+"lat": 44.012997,
+"lon": 20.132478,
 "osm_id": null
 },
 {
@@ -26366,7 +27536,7 @@
 "address": "Koštunici",
 "city": "Koštunici",
 "lat": 44.061402,
-"lon": 20.204147,
+"lon": 20.206447,
 "osm_id": null
 },
 {
@@ -26375,8 +27545,8 @@
 "name": "Proleter prodavnica br. 73",
 "address": "Jovana Deroka br. 6 (kod Leonija)",
 "city": "Kraljevo",
-"lat": 43.730569,
-"lon": 20.658826,
+"lat": 43.730497,
+"lon": 20.663542,
 "osm_id": null
 },
 {
@@ -26385,8 +27555,8 @@
 "name": "Proleter prodavnica br. 76",
 "address": "Hajduk Veljkova br. 44",
 "city": "Kraljevo",
-"lat": 43.725866,
-"lon": 20.692448,
+"lat": 43.725897,
+"lon": 20.692467,
 "osm_id": null
 },
 {
@@ -26395,8 +27565,8 @@
 "name": "Proleter prodavnica br. 92",
 "address": "Hadži Đerina 1, preko puta SUP-a",
 "city": "Ljig",
-"lat": 44.223796,
-"lon": 20.237373,
+"lat": 44.224119,
+"lon": 20.239611,
 "osm_id": null
 },
 {
@@ -26405,8 +27575,8 @@
 "name": "Proleter prodavnica br. 93",
 "address": "Hadži Ruvimova 10, Kolonija",
 "city": "Ljig",
-"lat": 44.229362,
-"lon": 20.237486,
+"lat": 44.229259,
+"lon": 20.239789,
 "osm_id": null
 },
 {
@@ -26425,8 +27595,8 @@
 "name": "Proleter prodavnica br. 91",
 "address": "Ibarski put br.76",
 "city": "Mojsinje",
-"lat": 43.880923,
-"lon": 20.479152,
+"lat": 43.880916,
+"lon": 20.481342,
 "osm_id": null
 },
 {
@@ -26435,8 +27605,8 @@
 "name": "Proleter prodavnica br. 45",
 "address": "Pranjani",
 "city": "Pranjani",
-"lat": 44.010097,
-"lon": 20.206422,
+"lat": 44.010272,
+"lon": 20.208225,
 "osm_id": null
 },
 {
@@ -26445,8 +27615,8 @@
 "name": "Proleter prodavnica br. 16",
 "address": "Trg Rudara br. 6, Varošica",
 "city": "Rudnik",
-"lat": 44.140847,
-"lon": 20.49817,
+"lat": 44.140724,
+"lon": 20.498023,
 "osm_id": null
 },
 {
@@ -26456,7 +27626,7 @@
 "address": "Vojislava Ilića bb, Kolonija",
 "city": "Rudnik",
 "lat": 44.134599,
-"lon": 20.495212,
+"lon": 20.497512,
 "osm_id": null
 },
 {
@@ -26485,8 +27655,8 @@
 "name": "Proleter prodavnica br. 15",
 "address": "Takovo",
 "city": "Takovo",
-"lat": 44.050494,
-"lon": 20.372815,
+"lat": 44.044085,
+"lon": 20.387095,
 "osm_id": null
 },
 {
@@ -26525,8 +27695,8 @@
 "name": "Proleter prodavnica br. 90",
 "address": "Dragise Mišovica 227, Atenica",
 "city": "Čačak",
-"lat": 43.87001,
-"lon": 20.363626,
+"lat": 43.870098,
+"lon": 20.366086,
 "osm_id": null
 },
 {
@@ -26535,8 +27705,8 @@
 "name": "Proleter prodavnica br. 95",
 "address": "Kneza Vase Popovića br. 2-10, preko puta Brvnare",
 "city": "Čačak",
-"lat": 43.884177,
-"lon": 20.345452,
+"lat": 43.884883,
+"lon": 20.348068,
 "osm_id": null
 },
 {
@@ -26545,8 +27715,8 @@
 "name": "Proleter prodavnica br. 96",
 "address": "Radojice Radosavljevića br. 8, Lupnjača, preko puta Gurmana, kod Vodovoda",
 "city": "Čačak",
-"lat": 43.890333,
-"lon": 20.319019,
+"lat": 43.890381,
+"lon": 20.321244,
 "osm_id": null
 },
 {
@@ -26555,8 +27725,8 @@
 "name": "Proleter prodavnica br. 97",
 "address": "Bulevar Tanaska Rajića 28/a, Ljubić",
 "city": "Čačak",
-"lat": 43.902276,
-"lon": 20.366935,
+"lat": 43.902325,
+"lon": 20.36908,
 "osm_id": null
 },
 {
@@ -26565,8 +27735,8 @@
 "name": "Proleter prodavnica br. 98",
 "address": "Bulevar Tanaska Rajića 5, Kod kružnog toka u Ljubiću",
 "city": "Čačak",
-"lat": 43.899626,
-"lon": 20.394076,
+"lat": 43.902574,
+"lon": 20.356133,
 "osm_id": null
 },
 {
@@ -26575,8 +27745,8 @@
 "name": "Proleter prodavnica br. 99",
 "address": "Episkopa Nikifora Maksimovića, br. 9, kod Osnovne škole “Milica Pavlović”",
 "city": "Čačak",
-"lat": 43.885422,
-"lon": 20.350449,
+"lat": 43.885243,
+"lon": 20.354074,
 "osm_id": null
 },
 {
@@ -26585,8 +27755,8 @@
 "name": "Proleter prodavnica br. 70",
 "address": "Starine Novaka br. 2 (preko puta Osnovne škole)",
 "city": "Žiča",
-"lat": 43.712451,
-"lon": 20.66824,
+"lat": 43.699256,
+"lon": 20.652038,
 "osm_id": null
 },
 {
@@ -27208,6 +28378,16 @@
 "lat": 44.726506,
 "lon": 20.494422,
 "osm_id": "n13738278101"
+},
+{
+"chain": "sumadija",
+"format": null,
+"name": "Šumadija market 56",
+"address": "Војводе Степе Степановића 1",
+"city": "",
+"lat": 44.763106,
+"lon": 20.549571,
+"osm_id": "n14081165001"
 },
 {
 "chain": "sumadija",
@@ -28248,6 +29428,16 @@
 "lat": 44.245682,
 "lon": 20.691991,
 "osm_id": "n12847053833"
+},
+{
+"chain": "trnava",
+"format": null,
+"name": "Срце",
+"address": "",
+"city": "",
+"lat": 44.007837,
+"lon": 20.897208,
+"osm_id": "n13242923148"
 },
 {
 "chain": "trnava",

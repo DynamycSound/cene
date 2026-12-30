@@ -15,7 +15,8 @@ class Locator {
   static LatLng? last;
 
   /// [ask] = sme da iskoči pitanje za dozvolu. Pri povratku u aplikaciju ne sme: „Ne“ bi odmah ponovo pitalo, u krug.
-  static Future<LocationResult> current({bool ask = true}) async {
+  /// [fresh] = korisnik je pritisnuo „Moja lokacija“, pa stara lokacija nije dovoljna.
+  static Future<LocationResult> current({bool ask = true, bool fresh = false}) async {
     if (!await Geolocator.isLocationServiceEnabled()) {
       return LocationResult(last, 'Lokacija (GPS) je isključena na telefonu.', Geolocator.openLocationSettings);
     }
@@ -29,13 +30,13 @@ class Locator {
     if (known != null) {
       last = LatLng(known.latitude, known.longitude);
       // za udaljenost do radnje dovoljno sveže, a ne čeka se GPS
-      if (DateTime.now().difference(known.timestamp) < const Duration(minutes: 10)) return LocationResult(last);
+      if (!fresh && DateTime.now().difference(known.timestamp) < const Duration(minutes: 2)) return LocationResult(last);
     }
     try {
       final p = await Geolocator.getCurrentPosition(
           // sam GPS telefona: Google-ov provajder bi prvo tražio da se uključi „Location Accuracy“
           locationSettings: AndroidSettings(
-              accuracy: LocationAccuracy.medium, forceLocationManager: true, timeLimit: const Duration(seconds: 15)));
+              accuracy: fresh ? LocationAccuracy.high : LocationAccuracy.medium, forceLocationManager: true, timeLimit: const Duration(seconds: 15)));
       last = LatLng(p.latitude, p.longitude);
       return LocationResult(last);
     } catch (e) {

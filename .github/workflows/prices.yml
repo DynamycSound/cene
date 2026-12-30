@@ -58,9 +58,16 @@ jobs:
 
       - name: Radnje sa zvaničnih spiskova lanaca
         if: steps.weekly.outputs.refresh == 'true'
-        # OSM ne zna sve radnje (Proleter u Čačku); ako sajt lanca ne radi, ostaju radnje iz OSM-a
+        # OSM ne zna sve radnje (Proleter u Čačku, pola apoteka); ako neki sajt ne radi, ostaju radnje iz OSM-a
         continue-on-error: true
         run: python -m cene.stores_official -s data/stores.json
+
+      - name: Radnje iz Overture Maps
+        if: steps.weekly.outputs.refresh == 'true'
+        continue-on-error: true
+        run: |
+          pip install pyarrow
+          python -m cene.stores_overture
 
       - name: Slike sa maxi.rs
         if: steps.weekly.outputs.refresh == 'true'
@@ -84,5 +91,5 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/sources.json data/stores.json data/images_maxi.json
+          git add data/sources.json data/stores.json data/stores_other.json data/geocode.json data/pharmacies.json data/images_maxi.json
           git diff --cached --quiet || { git commit -m "Osveženi izvori, radnje i slike"; git push; }

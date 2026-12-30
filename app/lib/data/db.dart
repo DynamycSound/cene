@@ -251,6 +251,21 @@ class PriceDb {
     ];
   }
 
+  Future<List<OtherStore>>? _others;
+
+  /// Radnje bez cenovnika. Baza objavljena pre ove verzije nema tu tabelu, pa je spisak prazan.
+  Future<List<OtherStore>> otherStores() => _others ??= readOthers(db);
+
+  static Future<List<OtherStore>> readOthers(Database db) async {
+    final t = await db.rawQuery("SELECT 1 FROM sqlite_master WHERE type='table' AND name='other_stores'");
+    if (t.isEmpty) return [];
+    return [
+      for (final r in await db.rawQuery('SELECT * FROM other_stores'))
+        OtherStore(r['kind'] as String, toLatin((r['name'] ?? '') as String), toLatin((r['address'] ?? '') as String),
+            toLatin((r['city'] ?? '') as String), (r['lat'] as num).toDouble(), (r['lon'] as num).toDouble()),
+    ];
+  }
+
   Future<Map<int, int>> storeCounts() async {
     final rows = await db.rawQuery('SELECT chain_id, count(*) n FROM stores GROUP BY chain_id');
     return {for (final r in rows) r['chain_id'] as int: r['n'] as int};
