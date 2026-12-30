@@ -35,8 +35,8 @@ final agentTools = [
       'u izabranim radnjama, od najjeftinije.', {
     'product_ids': {'type': 'array', 'items': {'type': 'integer'}},
   }, ['product_ids']),
-  _fn('plan_basket', 'Za spisak proizvoda nađi najjeftiniju JEDNU radnju za sve stavke i najjeftiniju '
-      'kombinaciju po stavkama (kupovina u više radnji).', {
+  _fn('plan_basket', 'Za spisak proizvoda napravi plan kupovine: najjeftinije u jednoj, dve i tri radnje, '
+      'sa tim šta se kupuje u kojoj i koliko je ukupno.', {
     'items': {
       'type': 'array',
       'items': {
@@ -210,17 +210,24 @@ class Agent {
           offers[it] = (all[id] ?? []).where((o) => _sel.contains(o.formatId)).toList();
           shown.add(id);
         }
-        final r = planBasket(items, offers);
+        final r = planTrips(items, offers);
         return {
-          'best_single_store': r.bestSingle == null
-              ? null
-              : {'store': r.bestSingle!.label, 'total': _r(r.bestSingle!.total), 'missing_items': r.bestSingle!.missing},
-          'other_stores': r.stores.skip(1).take(4).map((s) => {'store': s.label, 'total': _r(s.total), 'missing_items': s.missing}).toList(),
-          'split_plan': {
-            'total': _r(r.splitTotal),
-            'lines': r.split.map((l) => {'item': l.item, 'qty': l.qty, ..._offerJson(ChainOffer([l.offer]))}).toList(),
-          },
-          'not_in_any_store': r.nowhere,
+          'plans': [
+            for (final t in r.trips)
+              {
+                'stores': t.stops.length,
+                'total': _r(t.total),
+                'stops': [
+                  for (final s in t.stops)
+                    {
+                      'store': s.chain.name,
+                      'total': _r(s.total),
+                      'items': [for (final (it, o) in s.lines) {'item': it.name, 'qty': it.qty, 'price': o.effective}],
+                    },
+                ],
+              },
+          ],
+          'not_in_my_stores': [for (final it in r.missing) it.name],
         };
       case 'nearby_stores':
         final loc = await Locator.current();

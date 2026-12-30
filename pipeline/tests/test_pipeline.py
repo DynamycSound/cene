@@ -6,7 +6,7 @@ import pytest
 
 from cene.build_db import build, search_text
 from cene.columns import is_price_list, map_columns
-from cene.ingest_gov import Chain, current, latest, parse_csv
+from cene.ingest_gov import Chain, Row, current, latest, parse_csv
 from cene.parse import parse_date, parse_price, product_key
 from cene.text import fold
 
@@ -236,6 +236,48 @@ def test_unreachable_shop_stays_on_list():
     assert first == [{**aksa, "failing_since": "2026-12-30"}]
     assert run(first, date(2027, 1, 20)) == first
     assert run(first, date(2027, 2, 15)) == []
+
+
+def test_basics_shared_by_all_chains():
+    from cene.basics import add_basics, basic_slug
+    H, M = "Hleb i peciva", "Mleko, mlečni i mešoviti proizvodi, jaja"
+    for n in ("HLEB BELI 500G", "Hleb Sava 500g kesa Klas", "Hleb T-500 URD 500G", "HLEB BELI 0,5KG", "Beli hleb po uredbi 500 g"):
+        assert basic_slug(n, H, 65) == "hleb-beli", n
+    for n in ("Hleb beli rezani Sava 500g", "Hleb beli seceni Maxi 500g", "Hleb integralni 500g", "Hleb beli T-500 350g",
+              "Hleb polubeli 500g", "Dvopek beli 210g", "HLEB BELI KLASNIC"):
+        assert basic_slug(n, H, 64) is None, n
+    assert basic_slug("Hleb beli 500g", H, 89.99) is None      # skuplji od uredbe: nije taj hleb
+    for n, want in {"JAJA A KL M GRUPA POD UZG 10/1 EGGI": "jaja-m-10", "KONZUMNA JAJA L10/1": "jaja-l-10",
+                    "Jaja iz podnog uzgoja M 30/ 1 MK8 30kom.": "jaja-m-30", "JAJA 10/1 LGRUPA 63-73GR KLASA A": "jaja-l-10",
+                    "JAJA BELA 10/1": None, "Jaja iz sl. uzg. M10/1": None, "JAJA KONZUMNA VEL XL 10/1": None,
+                    "PREPELICJA JAJA 12/1": None, "ARO JAJA M VELICINA 6X30": None}.items():
+        assert basic_slug(n, M, 450 if "30" in n else 190) == want, n
+    # zaostala stavka od pre godinu dana ne sme da postane „najjeftiniji hleb“
+    r = lambda name, price: Row(key=name, ean="1", chain="bb", format="f", name=name, brand="", unit="kom", category=H,
+                                price=price, unit_price=None, sale_price=None, sale_from=None, sale_to=None, date=None)
+    rows_ = {("bb", "f", n): r(n, p) for n, p in (("Hleb T-500 500g A", 65.0), ("Hleb T-500 500g B", 64.0), ("Hleb T-500 500g C", 42.78))}
+    assert add_basics(rows_)["bb", "f", "v:hleb-beli"].price == 64.0
+
+
+def test_popular_products_rank_first():
+    from cene.build_db import popularity
+    stores = [{"chain": c} for c in ["maxi"] * 100 + ["idea"] * 50 + ["dm"] * 40]
+    milk, shampoo = 1, 2
+    chains = [{"maxi", "idea"}, {"maxi"}, {"dm", "maxi"}] + [{"maxi", "idea"}] * 20 + [{"dm", "maxi", "idea"}] * 20
+    pop = popularity(chains, [milk, milk, shampoo] + [milk] * 20 + [shampoo] * 20, [0, 300, None] + [None] * 40, stores)
+    assert pop[0] > pop[1] and pop[0] > pop[2]
+    assert all(0 <= p <= 1000 for p in pop)
+
+
+def test_readable_drink_names():
+    from cene.names import clean_name, pick_brand
+    assert clean_name(["0,33L pivo svetlo NB", "Pivo svetlo 0.33l nb"]).startswith("Pivo svetlo")
+    assert "nepovratna flaša" in clean_name(["Pivo svetlo 0.33l nb"])
+    assert "limenka" in clean_name(["Pivo 0.5l can"])
+    assert clean_name(["Pelene NB 27 kom"]).lower().find("flaša") == -1
+    assert "m.m" not in clean_name(["Mleko 2,8%mm 1l"])
+    assert pick_brand(["ZAJECARSKO", "Zajecarsko"]) == "Zaječarsko"
+    assert pick_brand(["Sumadija", "Sumadija", "Šumadija"]) == "Šumadija"
 
 
 def test_kind_from_name():

@@ -18,6 +18,7 @@ from pathlib import Path
 from statistics import median
 from zlib import crc32
 
+from .basics import add_basics
 from .columns import map_columns, sniff_delimiter
 from .http import UA, HttpError, get_json
 from .parse import parse_date, parse_price, product_key
@@ -413,7 +414,7 @@ def ingest(sources: list[dict], chains: list[Chain], workers: int = 6, log=print
     for f, d in stale.items():
         log(f"  ZASTAREO cenovnik, ne koristi se: {f} (poslednji {d})")
     merged = collapse_stores(merged)
-    merged = merge_produce(merged, today.month)
+    merged = add_basics(merge_produce(merged, today.month))
     merged, n = split_mismatched(merged)
     log(f"  razdvojeno {n} cena koje pod istim barkodom nisu isti proizvod (komad/kutija, pogrešan barkod)")
     alive = {r.chain for r in merged.values()}

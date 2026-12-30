@@ -93,79 +93,140 @@ class ShoppingList extends ChangeNotifier {
   }
 }
 
-/// Ukupno za ceo spisak u jednom lancu (u njegovom najpovoljnijem cenovniku).
-class StoreTotal {
-  final Chain chain;
-  final int formatId;
-  /// cenovnik lanca po kome je računato („Shop and Go“), null kad lanac ima samo jedan
-  final String? formatName;
-  final double total;
-  final List<String> missing; // nazivi stavki kojih nema u tom lancu
-  StoreTotal(this.chain, this.formatId, this.formatName, this.total, this.missing);
+/// Šta se kupuje u jednoj radnji.
+class TripStop {
+  final List<(ListItem, Offer)> lines;
+  TripStop(this.lines);
 
-  String get label => chain.name;
+  Chain get chain => lines.first.$2.chain;
+  int get formatId => lines.first.$2.formatId;
+  /// cenovnik lanca po kome je računato („Mega Maxi“), null kad lanac ima samo jedan
+  String? get formatName => lines.first.$2.formatName;
+  double get total => lines.fold(0, (s, l) => s + l.$2.effective * l.$1.qty);
 }
 
-class SplitLine {
-  final String item;
-  final int qty;
-  final Offer offer;
-  SplitLine(this.item, this.qty, this.offer);
+/// Cela kupovina: gde se šta kupuje i koliko to ukupno košta.
+class Trip {
+  final List<TripStop> stops;
+  Trip(this.stops);
+
+  double get total => stops.fold(0, (s, x) => s + x.total);
+  int get count => stops.fold(0, (s, x) => s + x.lines.length);
 }
 
-class BasketResult {
-  final List<StoreTotal> stores; // sve izabrane radnje, prvo one koje imaju najviše stavki, pa najjeftinije
-  final List<SplitLine> split; // najjeftinije po stavci
-  final double splitTotal;
-  final List<String> nowhere; // stavke kojih nema ni u jednoj izabranoj radnji
-  BasketResult(this.stores, this.split, this.splitTotal, this.nowhere);
+class TripPlan {
+  /// Najjeftinija kupovina u jednoj, dve i tri radnje. Svaka ima isti broj stavki, pa se iznosi smeju porediti,
+  /// a više radnji se nudi samo kad je zaista jeftinije.
+  final List<Trip> trips;
+  /// radnje koje same imaju ceo spisak, od najjeftinije; po jedna za lanac
+  final List<Trip> single;
+  /// stavke kojih nema ni u jednoj od ponuđenih kupovina
+  final List<ListItem> missing;
+  TripPlan(this.trips, this.single, this.missing);
 
-  StoreTotal? get bestSingle => stores.isEmpty ? null : stores.first;
+  /// Još jedna radnja se predlaže tek kad uštedi bar toliko.
+  static const worthIt = 30.0;
+
+  /// [stops] = koliko radnji korisnik hoće da obiđe; 0 = najjeftinije, ali bez odlaska u još jednu radnju zbog sitnine
+  Trip? pick(int stops) {
+    if (trips.isEmpty) return null;
+    if (stops > 0) return trips.lastWhere((t) => t.stops.length <= stops, orElse: () => trips.first);
+    var best = trips.first;
+    for (final t in trips.skip(1)) {
+      if (best.total - t.total >= worthIt * (t.stops.length - best.stops.length)) best = t;
+    }
+    return best;
+  }
 }
 
-/// [offers] su ponude po stavci, već filtrirane na izabrane radnje.
-/// Jedna fizička radnja ima jedan cenovnik, pa se zbir računa po cenovniku, a za svaki lanac
-/// ostaje njegov najpovoljniji (najviše stavki, pa najniži zbir).
-BasketResult planBasket(List<ListItem> items, Map<ListItem, List<Offer>> offers) {
-  final totals = <int, double>{};
-  final have = <int, Set<ListItem>>{};
-  final sample = <int, Offer>{};
-  final split = <SplitLine>[];
-  final nowhere = <String>[];
-  for (final it in items) {
-    final os = offers[it] ?? const [];
-    if (os.isEmpty) {
-      nowhere.add(it.name);
-      continue;
+/// [offers] su ponude po stavci, već filtrirane na izabrane radnje. Jedna fizička radnja ima jedan cenovnik, pa se bira
+/// među cenovnicima, a isti lanac se ne obilazi dvaput. Pri istoj ceni prednost ima bliža radnja ([km] po cenovniku).
+TripPlan planTrips(List<ListItem> items, Map<ListItem, List<Offer>> offers,
+    {int maxStops = 3, double Function(Offer)? km}) {
+  final wanted = [for (final it in items) if ((offers[it] ?? const []).isNotEmpty) it];
+  final byFormat = <int, List<Offer?>>{};
+  for (final (i, it) in wanted.indexed) {
+    for (final o in offers[it]!) {
+      final row = byFormat.putIfAbsent(o.formatId, () => List.filled(wanted.length, null));
+      final old = row[i];
+      if (old == null || o.effective < old.effective) row[i] = o;
     }
-    // ista stavka u istoj radnji može imati više proizvoda (npr. interne šifre) – uzmi najjeftiniji
-    final perFormat = <int, Offer>{};
-    for (final o in os) {
-      final old = perFormat[o.formatId];
-      if (old == null || o.effective < old.effective) perFormat[o.formatId] = o;
-    }
-    for (final o in perFormat.values) {
-      totals[o.formatId] = (totals[o.formatId] ?? 0) + o.effective * it.qty;
-      have.putIfAbsent(o.formatId, () => {}).add(it);
-      sample[o.formatId] = o;
-    }
-    final best = perFormat.values.reduce((a, b) => a.effective <= b.effective ? a : b);
-    split.add(SplitLine(it.name, it.qty, best));
   }
-  int order(StoreTotal a, StoreTotal b) {
-    final m = a.missing.length.compareTo(b.missing.length);
-    return m != 0 ? m : a.total.compareTo(b.total);
+  final rows = byFormat.values.toList();
+  final chain = [for (final r in rows) r.firstWhere((o) => o != null)!.chain.id];
+  final dist = [for (final r in rows) km?.call(r.firstWhere((o) => o != null)!) ?? 0.0];
+
+  ({List<int> at, int have, double total, double km}) value(List<int> at) {
+    var have = 0, total = 0.0;
+    for (final (i, it) in wanted.indexed) {
+      double? best;
+      for (final f in at) {
+        final o = rows[f][i];
+        if (o != null && (best == null || o.effective < best)) best = o.effective;
+      }
+      if (best == null) continue;
+      have++;
+      total += best * it.qty;
+    }
+    return (at: at, have: have, total: total, km: at.fold(0, (s, f) => s + dist[f]));
   }
 
-  final bestOfChain = <int, StoreTotal>{};
-  for (final fid in totals.keys) {
-    final o = sample[fid]!;
-    final t = StoreTotal(o.chain, fid, o.formatName, totals[fid]!,
-        [for (final it in items) if (!have[fid]!.contains(it)) it.name]);
-    final old = bestOfChain[o.chain.id];
-    if (old == null || order(t, old) < 0) bestOfChain[o.chain.id] = t;
+  int order(({List<int> at, int have, double total, double km}) a, ({List<int> at, int have, double total, double km}) b) {
+    if (a.have != b.have) return b.have.compareTo(a.have);
+    if ((a.total - b.total).abs() >= 0.01) return a.total.compareTo(b.total);
+    return a.km.compareTo(b.km);
   }
-  final stores = bestOfChain.values.toList()..sort(order);
-  final splitTotal = split.fold<double>(0, (s, l) => s + l.offer.effective * l.qty);
-  return BasketResult(stores, split, splitTotal, nowhere);
+
+  Trip build(List<int> at) {
+    final lines = {for (final f in at) f: <(ListItem, Offer)>[]};
+    for (final (i, it) in wanted.indexed) {
+      int? best;
+      for (final f in at) {
+        final o = rows[f][i];
+        if (o != null && (best == null || o.effective < rows[best][i]!.effective - 0.001)) best = f;
+      }
+      if (best != null) lines[best]!.add((it, rows[best][i]!));
+    }
+    final stops = [for (final e in lines.entries) if (e.value.isNotEmpty) (e.key, TripStop(e.value))]
+      ..sort((a, b) => dist[a.$1].compareTo(dist[b.$1]));
+    return Trip([for (final (_, s) in stops) s]);
+  }
+
+  final best = <({List<int> at, int have, double total, double km})>[]; // po jedna za 1, 2, 3 radnje
+  void walk(List<int> at, int from) {
+    if (at.isNotEmpty) {
+      final v = value(List.of(at));
+      final k = at.length - 1;
+      if (best.length <= k) {
+        best.add(v);
+      } else if (order(v, best[k]) < 0) {
+        best[k] = v;
+      }
+    }
+    if (at.length == maxStops) return;
+    for (var f = from; f < rows.length; f++) {
+      if (at.any((x) => chain[x] == chain[f])) continue;
+      walk([...at, f], f + 1);
+    }
+  }
+
+  walk(const [], 0);
+  final most = best.fold(0, (m, v) => v.have > m ? v.have : m);
+  final trips = <Trip>[];
+  for (final v in best) {
+    if (v.have < most) continue; // „jeftinije, ali bez hleba“ nije jeftinije
+    // kad ni tri radnje nemaju sve, različite kupovine mogu imati različite stavke, pa se iznosi ne porede
+    if (trips.isEmpty || (most == wanted.length && trips.last.total - v.total >= 1)) trips.add(build(v.at));
+  }
+
+  final single = <int, ({List<int> at, int have, double total, double km})>{};
+  for (var f = 0; f < rows.length; f++) {
+    final v = value([f]);
+    if (v.have < wanted.length) continue;
+    final old = single[chain[f]];
+    if (old == null || order(v, old) < 0) single[chain[f]] = v;
+  }
+  final got = {for (final t in trips.take(1)) for (final s in t.stops) for (final l in s.lines) l.$1};
+  return TripPlan(trips, [for (final v in single.values.toList()..sort(order)) build(v.at)],
+      [for (final it in items) if (!got.contains(it)) it]);
 }

@@ -67,17 +67,20 @@ def images_of(product: dict) -> tuple[str | None, str | None]:
     return full(small), full(big)
 
 
-def fetch(delay: float = 1.0, log=print) -> dict[str, list[str]]:
-    out: dict[str, list[str]] = {}
+def fetch(delay: float = 1.0, log=print) -> dict[str, list]:
+    out: dict[str, list] = {}
     for code in top_categories():
-        page, pages = 0, 1
+        page, pages, n = 0, 1, 0
         while page < pages:
             s = category_page(code, page)
             pages = s["pagination"]["totalPages"]
             for p in s["products"]:
                 small, big = images_of(p)
                 if small and p.get("name"):
-                    out[name_key(p["name"])] = [small, big]
+                    k = name_key(p["name"])
+                    # mesto u kategoriji: sajt prvo ređa ono što se najviše traži (banana, luk, šargarepa…)
+                    out[k] = [small, big, min(n, out[k][2]) if k in out else n]
+                n += 1
             page += 1
             time.sleep(delay)
         log(f"kategorija {code}: {pages} strana, ukupno {len(out)} proizvoda sa slikom")

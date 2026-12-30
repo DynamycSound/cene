@@ -12,6 +12,7 @@ from collections import Counter, defaultdict
 from datetime import datetime, timezone
 from pathlib import Path
 
+from .basics import BASICS
 from .ingest_gov import Chain, Row, ingest, load_chains
 from .maxi_images import name_key
 from .names import BAD_BRANDS, clean_name, pick_brand, tokens
@@ -28,7 +29,7 @@ CREATE TABLE chains(id INTEGER PRIMARY KEY, slug TEXT UNIQUE, name TEXT, color T
 CREATE TABLE formats(id INTEGER PRIMARY KEY, chain_id INTEGER, name TEXT);
 CREATE TABLE categories(id INTEGER PRIMARY KEY, name TEXT);
 CREATE TABLE products(id INTEGER PRIMARY KEY, ean TEXT, name TEXT, brand TEXT, unit TEXT,
-                      category_id INTEGER, image TEXT, search TEXT, n_chains INTEGER, image_big TEXT);
+                      category_id INTEGER, image TEXT, search TEXT, n_chains INTEGER, image_big TEXT, pop INTEGER);
 -- datumi kao INTEGER yyyymmdd (manja baza)
 CREATE TABLE prices(product_id INTEGER, format_id INTEGER, price REAL, unit_price REAL,
                     sale_price REAL, sale_from INTEGER, sale_to INTEGER, date INTEGER, url TEXT,
@@ -40,7 +41,7 @@ CREATE TABLE other_stores(id INTEGER PRIMARY KEY, kind TEXT NOT NULL, name TEXT,
                           lat REAL, lon REAL);
 CREATE INDEX prices_format ON prices(format_id);
 CREATE INDEX products_ean ON products(ean);
-CREATE INDEX products_category ON products(category_id, n_chains);
+CREATE INDEX products_category ON products(category_id, pop);
 CREATE INDEX stores_chain ON stores(chain_id);
 """
 
@@ -78,8 +79,25 @@ def search_text(names: list[str]) -> str:
     return " ".join(dict.fromkeys(words))
 
 
+def popularity(chains_of: list[set[str]], cats: list[int | None], place: list[int | None],
+               stores: list[dict]) -> list[int]:
+    """0–1000: koliko ljudi verovatno kupuje proizvod. Pola je udeo radnji koje ga drže, među lancima koji tu vrstu robe
+    uopšte prodaju (da šampon iz tri drogerije ne izgleda popularnije od mleka), a pola mesto na sajtu Maxija."""
+    n = Counter(s["chain"] for s in stores)
+    have: dict[int | None, Counter] = defaultdict(Counter)
+    for cs, cat in zip(chains_of, cats):
+        have[cat].update(cs)
+    weight = lambda c: n.get(c, 0) + 3  # lanac bez poznatih radnji ipak vredi nešto
+    everywhere = sum(weight(c) for c in n) or 1
+    # i kad vrstu robe drži samo jedan lanac, to je i dalje samo jedan lanac: imenilac je bar trećina svih radnji
+    total = {cat: max(everywhere / 3, sum(weight(c) for c, k in cnt.items() if k >= 20)) if cat else everywhere
+             for cat, cnt in have.items()}
+    return [round(1000 * (0.55 * min(1, sum(map(weight, cs)) / total[cat]) + (0 if at is None else 0.45 / (1 + at / 40))))
+            for cs, cat, at in zip(chains_of, cats, place)]
+
+
 def build(rows: dict, chains: list[Chain], out: Path, stores: list[dict] | None = None,
-          report: list[dict] | None = None, maxi_images: dict[str, list[str]] | None = None,
+          report: list[dict] | None = None, maxi_images: dict[str, list] | None = None,
           other_stores: list[dict] | None = None) -> dict:
     if out.exists():
         out.unlink()
@@ -107,12 +125,16 @@ def build(rows: dict, chains: list[Chain], out: Path, stores: list[dict] | None 
 
     cat_id: dict[str, int] = {}
     prod_rows, price_rows = [], []
+    place: list[int | None] = []
     for pid, (key, rs) in enumerate(sorted(by_key.items()), 1):
         brand = brand_of[key]
         per_chain = list({r.chain: r.name for r in rs}.values())
         other_brands = {t.key for r in rs if fold(r.brand or "").strip() not in BAD_BRANDS
                         for t in tokens(r.brand) if t.kind == "word"}
-        if key.startswith("v:"):
+        if key[2:] in BASICS:
+            name, brand, words = BASICS[key[2:]]
+            extra = [words]
+        elif key.startswith("v:"):
             name, brand = produce_name(key[2:]), ""
             extra = [search_words(key[2:])]
         else:
@@ -120,12 +142,12 @@ def build(rows: dict, chains: list[Chain], out: Path, stores: list[dict] | None 
             extra = [r.name for r in rs]
         image = next((r.image for r in rs if r.image), None)
         image_big = image
-        if not image and maxi_images:
-            # Maxi online ima iste nazive kao Maxi cenovnik
-            hit = next((maxi_images[k] for r in rs if r.chain == "maxi"
-                        and (k := name_key(r.name)) in maxi_images), None)
-            if hit:
-                image, image_big = hit
+        # Maxi online ima iste nazive kao Maxi cenovnik
+        hit = next((maxi_images[k] for r in rs if r.chain == "maxi"
+                    and (k := name_key(r.name)) in maxi_images), None) if maxi_images else None
+        if hit and not image:
+            image, image_big = hit[:2]
+        place.append(0 if key[2:] in BASICS else hit[2] if hit and len(hit) > 2 else None)
         cat = _pick([category_name(r.category) for r in rs])
         cid = cat_id.setdefault(cat, len(cat_id) + 1) if cat else None
         prod_rows.append((pid, rs[0].ean, name, brand, _pick([r.unit for r in rs]), cid, image,
@@ -135,7 +157,8 @@ def build(rows: dict, chains: list[Chain], out: Path, stores: list[dict] | None 
             price_rows.append((pid, fmt_id[(r.chain, r.format)], r.price, r.unit_price,
                                r.sale_price, _d(r.sale_from), _d(r.sale_to), _d(r.date), r.url))
     db.executemany("INSERT INTO categories VALUES(?,?)", [(i, n) for n, i in cat_id.items()])
-    db.executemany("INSERT INTO products VALUES(?,?,?,?,?,?,?,?,?,?)", prod_rows)
+    pops = popularity([{r.chain for r in by_key[key]} for key in sorted(by_key)], [p[5] for p in prod_rows], place, stores or [])
+    db.executemany("INSERT INTO products VALUES(?,?,?,?,?,?,?,?,?,?,?)", [(*p, n) for p, n in zip(prod_rows, pops)])
     db.executemany("INSERT INTO prices VALUES(?,?,?,?,?,?,?,?,?)", price_rows)
 
     formats_of: dict[str, list[int]] = defaultdict(list)

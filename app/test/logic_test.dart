@@ -170,29 +170,57 @@ void main() {
     expect(await imgs.forEan('205123'), isNull); // interna šifra – ne traži se
   });
 
-  test('korpa: jedna radnja vs. kombinacija, akcija i stavke kojih nema', () {
-    final maxi = _c(1, 'Maxi'), lidl = _c(2, 'Lidl');
-    final mleko = ListItem('1', 'mleko', 2), hleb = ListItem('2', 'hleb'), kavijar = ListItem('3', 'kavijar');
-    final r = planBasket([mleko, hleb, kavijar], {
-      mleko: [_o(1, 1, maxi, 150, sale: 120), _o(1, 2, lidl, 130)],
-      hleb: [_o(2, 1, maxi, 60), _o(2, 2, lidl, 70)],
+  test('plan kupovine: šta kupiti gde, i ukupno za ceo spisak', () {
+    final maxi = _c(1, 'Maxi'), lidl = _c(2, 'Lidl'), roda = _c(3, 'Roda');
+    final mleko = ListItem('1', 'mleko', 4), hleb = ListItem('2', 'hleb'), kavijar = ListItem('3', 'kavijar');
+    // slučaj sa telefona: Maxi je jeftiniji, ali nema hleb, pa njegov zbir sam za sebe nije cena spiska
+    final r = planTrips([mleko, hleb, kavijar], {
+      mleko: [_o(1, 1, maxi, 120, sale: 90), _o(1, 2, lidl, 110)],
+      hleb: [_o(2, 2, lidl, 65)],
       kavijar: [],
     });
-    // Maxi: 2*120 (akcija) + 60 = 300; Lidl: 2*130 + 70 = 330
-    expect(r.bestSingle!.label, 'Maxi');
-    expect(r.bestSingle!.total, 300);
-    expect(r.stores[1].total, 330);
-    expect(r.splitTotal, 300);
-    expect(r.nowhere, ['kavijar']);
+    expect(r.trips.map((t) => t.total), [4 * 110 + 65, 4 * 90 + 65]);
+    expect(r.trips.map((t) => t.stops.length), [1, 2]);
+    expect({for (final x in r.trips[1].stops) x.chain.name: [for (final l in x.lines) l.$1.name]},
+        {'Maxi': ['mleko'], 'Lidl': ['hleb']});
+    expect(r.single.map((t) => t.stops.single.chain.name), ['Lidl']);
+    expect(r.missing, [kavijar]);
+    expect(r.pick(0)!.stops, hasLength(2)); // štedi 80 din
+    expect(r.pick(1)!.stops, hasLength(1));
 
-    // radnja kojoj fali stavka ide iza one koja ima sve, iako je jeftinija
-    final r2 = planBasket([mleko, hleb], {
-      mleko: [_o(1, 1, maxi, 150), _o(1, 2, lidl, 100)],
-      hleb: [_o(2, 1, maxi, 60)],
+    // druga radnja zbog 5 din se ne predlaže sama, ali može da se izabere
+    final r2 = planTrips([mleko, hleb], {
+      mleko: [_o(1, 1, maxi, 100), _o(1, 2, lidl, 110)],
+      hleb: [_o(2, 1, maxi, 70), _o(2, 2, lidl, 65)],
     });
-    expect(r2.bestSingle!.label, 'Maxi');
-    expect(r2.stores[1].missing, ['hleb']);
-    expect(r2.splitTotal, 2 * 100 + 60);
+    expect(r2.pick(0)!.stops.single.chain.name, 'Maxi');
+    expect(r2.pick(3)!.total, 465);
+
+    // ista cena: ide se u bližu
+    final r3 = planTrips([hleb], {
+      hleb: [_o(2, 1, maxi, 65), _o(2, 2, lidl, 65), _o(2, 3, roda, 65)],
+    }, km: (o) => {1: 3.0, 2: 0.4, 3: 1.0}[o.formatId]!);
+    expect(r3.trips.single.stops.single.chain.name, 'Lidl');
+
+    // nijedna sama nema sve: nudi se samo kupovina koja ima sve
+    final r4 = planTrips([mleko, hleb], {mleko: [_o(1, 1, maxi, 100)], hleb: [_o(2, 2, lidl, 65)]});
+    expect(r4.trips.single.stops, hasLength(2));
+    expect(r4.single, isEmpty);
+    expect(planTrips([kavijar], {}).pick(0), isNull);
+  });
+
+  test('omiljeni se pamte sa nazivom', () async {
+    SharedPreferences.setMockInitialValues({});
+    FlutterSecureStorage.setMockInitialValues({});
+    final a = AppSettings();
+    await a.load();
+    expect(await a.toggleFavorite('860', 'Mleko | 1 l'), isTrue);
+    await a.toggleFavorite('861', 'Hleb');
+    final b = AppSettings();
+    await b.load();
+    expect(b.favorites, {'860': 'Mleko | 1 l', '861': 'Hleb'});
+    expect(await b.toggleFavorite('860', 'Mleko'), isFalse);
+    expect(b.favorites.keys, ['861']);
   });
 
   test('formati istog lanca su jedan red; format se pominje samo kad se cene razlikuju', () {
@@ -217,16 +245,13 @@ void main() {
     expect(same.single.varies, isFalse);
     expect(same.single.formatNote, isNull);
 
-    // korpa: lanac se računa po svom najpovoljnijem cenovniku, ne meša cene različitih vrsta radnji
+    // jedna radnja ima jedan cenovnik: cene Maxija i Mega Maxija se ne mešaju, i lanac se ne obilazi dvaput
     final a = ListItem('1', 'a'), b = ListItem('2', 'b');
-    final r = planBasket([a, b], {
+    final r = planTrips([a, b], {
       a: [_o(1, 1, maxi, 100, format: 'Maxi'), _o(1, 4, maxi, 90, format: 'Mega Maxi')],
       b: [_o(2, 1, maxi, 50, format: 'Maxi'), _o(2, 4, maxi, 70, format: 'Mega Maxi')],
     });
-    expect(r.stores, hasLength(1));
-    expect(r.bestSingle!.label, 'Maxi');
-    expect(r.bestSingle!.formatName, 'Maxi');
-    expect(r.bestSingle!.total, 150);
-    expect(r.splitTotal, 140);
+    expect(r.trips.single.total, 150);
+    expect(r.trips.single.stops.single.formatName, 'Maxi');
   });
 }

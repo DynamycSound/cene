@@ -23,6 +23,9 @@ class AppSettings extends ChangeNotifier {
   String dbUrl = defaultDbUrl;
   /// poslednje pretrage, najnovija prva
   List<String> recent = [];
+  /// omiljeni proizvodi: barkod -> naziv, redom kojim su dodati
+  Map<String, String> favorites = {};
+  int stops = 0; // spisak: koliko radnji da se obiđe, 0 = predloži sam
 
   Future<void> load() async {
     _p = await SharedPreferences.getInstance();
@@ -40,6 +43,8 @@ class AppSettings extends ChangeNotifier {
       await _p.remove('db_url');
     }
     recent = _p.getStringList('recent') ?? [];
+    favorites = {for (final f in _p.getStringList('favorites') ?? <String>[]) f.split('|').first: f.split('|').skip(1).join('|')};
+    stops = _p.getInt('stops') ?? 0;
     apiKey = await _secure.read(key: 'openrouter_key');
   }
 
@@ -59,6 +64,21 @@ class AppSettings extends ChangeNotifier {
     if (v.length < 2) return;
     recent = [v, ...recent.where((r) => r.toLowerCase() != v.toLowerCase())].take(8).toList();
     await _p.setStringList('recent', recent);
+  }
+
+  /// vraća true kad je proizvod sada omiljen
+  Future<bool> toggleFavorite(String ean, String name) async {
+    final on = !favorites.containsKey(ean);
+    favorites = {for (final e in favorites.entries) if (e.key != ean) e.key: e.value, if (on) ean: name};
+    notifyListeners();
+    await _p.setStringList('favorites', [for (final e in favorites.entries) '${e.key}|${e.value}']);
+    return on;
+  }
+
+  Future<void> setStops(int v) async {
+    stops = v;
+    notifyListeners();
+    await _p.setInt('stops', v);
   }
 
   Future<void> clearRecent() async {
@@ -82,10 +102,15 @@ class AppSettings extends ChangeNotifier {
   }
 
   /// id-evi cenovnika izabranih lanaca koji važe u radnjama blizu tebe
-  Set<int> selectedFormatIds(PriceDb db) => {
-        for (final f in db.usableFormats(Locator.last))
-          if (isSelected(db.chains[db.formats[f]!.chainId]!.slug)) f,
-      };
+  Set<int> selectedFormatIds(PriceDb db) {
+    final far = db.farChains(Locator.last);
+    final mine = {
+      for (final f in db.usableFormats(Locator.last))
+        if (isSelected(db.chains[db.formats[f]!.chainId]!.slug)) f,
+    };
+    final near = mine.where((f) => !far.contains(db.formats[f]!.chainId)).toSet();
+    return near.isEmpty ? mine : near; // ako blizu nema nijedne izabrane, bolje i daleka nego prazno
+  }
 
   /// lokacija se promenila toliko da važe drugi cenovnici: ekrani računaju ponovo
   void placeChanged() => notifyListeners();

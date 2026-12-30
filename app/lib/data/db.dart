@@ -17,8 +17,10 @@ class PriceDb {
   final Map<String, Set<int>> categoryIds = {};
   final Map<int, String> _groupOf = {}; // kategorija -> sličica grupe
 
-  /// radnje za koje se zna po kom cenovniku rade, samo za lance sa više cenovnika: (lanac, cenovnik, mesto)
-  final List<(int, int, LatLng)> _formatStores = [];
+  /// sve radnje lanaca: (lanac, cenovnik ako se zna, mesto)
+  final List<(int, int?, LatLng)> _places = [];
+  Set<int> _far = {};
+  String _pop = 'p.n_chains'; // baza objavljena pre 30.12.2026. nema kolonu za popularnost
   Set<int> _usable = {};
   LatLng? _usableAt;
 
@@ -48,12 +50,11 @@ class PriceDb {
       formats[f.id] = f;
       formatsOfChain.putIfAbsent(f.chainId, () => []).add(f);
     }
-    for (final r in await db.rawQuery('SELECT chain_id, format_id, lat, lon FROM stores WHERE format_id IS NOT NULL')) {
-      final c = r['chain_id'] as int;
-      if ((formatsOfChain[c]?.length ?? 0) < 2) continue;
-      _formatStores.add((c, r['format_id'] as int, LatLng((r['lat'] as num).toDouble(), (r['lon'] as num).toDouble())));
+    for (final r in await db.rawQuery('SELECT chain_id, format_id, lat, lon FROM stores')) {
+      _places.add((r['chain_id'] as int, r['format_id'] as int?, LatLng((r['lat'] as num).toDouble(), (r['lon'] as num).toDouble())));
     }
     usableFormats(null);
+    if ((await db.rawQuery('PRAGMA table_info(products)')).any((r) => r['name'] == 'pop')) _pop = 'p.pop';
     for (final r in await db.query('categories')) {
       final c = officialCategory((r['name'] ?? '') as String);
       if (c != null) categoryIds.putIfAbsent(c, () => {}).add(r['id'] as int);
@@ -67,7 +68,7 @@ class PriceDb {
     }
   }
 
-  static const _nearKm = 10.0;
+  static const _nearKm = 10.0, farKm = 20.0;
 
   /// Cenovnici po kojima se stvarno može kupiti u radnji: oni koji važe blizu [pos] (10 km), a ako tu lanac nema radnju,
   /// cenovnik najbliže. Bez lokacije svi koji imaju bar jednu radnju. „Maxi Online“ i cenovnik radnje u drugom gradu
@@ -76,18 +77,28 @@ class PriceDb {
     if (_usable.isNotEmpty && pos == _usableAt) return _usable;
     final near = <int, Set<int>>{}, all = <int, Set<int>>{};
     final closest = <int, (double, int)>{};
-    for (final (chain, format, at) in _formatStores) {
+    final km = <int, double>{};
+    for (final (chain, format, at) in _places) {
+      final d = pos == null ? 0.0 : Locator.km(pos, at.latitude, at.longitude);
+      if (d < (km[chain] ?? double.infinity)) km[chain] = d;
+      if (format == null) continue;
       all.putIfAbsent(chain, () => {}).add(format);
       if (pos == null) continue;
-      final d = Locator.km(pos, at.latitude, at.longitude);
       if (d <= _nearKm) near.putIfAbsent(chain, () => {}).add(format);
       if (d < (closest[chain]?.$1 ?? double.infinity)) closest[chain] = (d, format);
     }
     _usableAt = pos;
+    _far = {for (final e in km.entries) if (e.value > farKm) e.key};
     return _usable = {
       for (final e in formatsOfChain.entries)
         ...near[e.key] ?? (closest[e.key] != null ? {closest[e.key]!.$2} : all[e.key] ?? {for (final f in e.value) f.id}),
     };
+  }
+
+  /// Lanci čija je i najbliža radnja predaleko (20 km): niko ne ide u drugi grad zbog piva jeftinijeg 10 dinara.
+  Set<int> farChains(LatLng? pos) {
+    usableFormats(pos);
+    return _far;
   }
 
   String get builtAt => meta['built_at'] ?? '';
@@ -153,8 +164,9 @@ class PriceDb {
 
   /// Pretraga po rečima (sve reči moraju da postoje), bez obzira na dijakritike i pismo.
   /// Proizvodi dostupni u izabranim radnjama idu prvi.
-  Future<List<ProductHit>> search(String query, Set<int> selected, {int limit = 60}) async {
-    final q = query.trim();
+  /// [fav] = barkodovi omiljenih: kad odgovaraju upitu, idu na vrh.
+  Future<List<ProductHit>> search(String query, Set<int> selected, {int limit = 60, Set<String> fav = const {}}) async {
+    final q = query.trim().split(' ').map((w) => _alias[fold(w)] ?? w).join(' ');
     final digits = q.replaceAll(RegExp(r'\D'), '');
     if (digits.length >= 8 && digits.length == q.replaceAll(' ', '').length) {
       final rows = await db.rawQuery(
@@ -176,14 +188,22 @@ class PriceDb {
     final args = <Object>[...toks.map((t) => '%$t%'), ...words.map((w) => '% $w %'), '${toks.first}%'];
     final rows = await db.rawQuery(
         '${_hitSelect(selected)} WHERE $where GROUP BY p.id '
-        'ORDER BY best_sel IS NULL, ($whole) DESC, $variant(p.search LIKE ?) DESC, p.n_chains DESC, length(p.name) '
+        // popularnije prvo; naziv koji počinje traženom rečju ima prednost, ali ne nad nečim što kupuju svi
+        'ORDER BY best_sel IS NULL, ${_favSql(fav)}($whole) DESC, $variant$_pop + (p.search LIKE ?) * 250 DESC, length(p.name) '
         'LIMIT $limit',
         args);
     return withBest(rows.map(_hit).toList(), selected);
   }
 
+  static String _favSql(Set<String> fav) =>
+      fav.isEmpty ? '' : "p.ean NOT IN (${fav.map((e) => "'${e.replaceAll("'", "''")}'").join(',')}), ";
+
+  /// ljudi traže „piletina“, a na pakovanju piše „pileći file“
+  static const _alias = {'piletina': 'pile', 'svinjetina': 'svinj', 'junetina': 'june', 'curetina': 'cure', 'jaje': 'jaja'};
+
   /// druge vrste onoga što se obično misli pod tom rečju
   static const _variants = {
+    'pile': _pets, 'svinj': _pets, 'june': _pets, 'cure': _pets, 'riba': _pets, 'losos': _pets, 'tunjevina': _pets,
     'mleko': ['cok', 'kakao', 'jagod', 'vanil', 'kisel', 'prah', 'soj', 'badem', 'ovs', 'kokos', 'kozje', 'lice', 'telo', 'sunc', 'cisc'],
     'voda': ['kolonj', 'lice', 'usta', 'toalet', 'destil', 'micel', 'ruz', 'oksigen', 'parfem', 'gazir'],
     'ulje': ['motor', 'telo', 'kosu', 'lice', 'masaz', 'etar', 'bebi', 'baby', 'tunj', 'brad', 'sard'],
@@ -191,6 +211,8 @@ class PriceDb {
     'jaja': ['cok', 'kinder', 'iznen', 'uskr', 'testen'],
     'secer': ['vanil', 'prah', 'bez', 'bombon'],
   };
+
+  static const _pets = ['mack', 'pse', 'psa', 'pas ', 'hrana', 'poslastic', 'kaska'];
 
   /// dopuni proizvode najpovoljnijom ponudom iz izabranih radnji (logo i akcija u listi)
   Future<List<ProductHit>> withBest(List<ProductHit> hits, Set<int> selected) async {
@@ -201,14 +223,14 @@ class PriceDb {
     return hits;
   }
 
-  /// Proizvodi iz kategorija koje se prodaju u izabranim radnjama; prvo ono što drži najviše lanaca.
-  Future<List<ProductHit>> byCategory(Iterable<String> names, Set<int> selected, {int limit = 120}) async {
+  /// Proizvodi iz kategorija koje se prodaju u izabranim radnjama: omiljeni, pa ono što se najviše kupuje.
+  Future<List<ProductHit>> byCategory(Iterable<String> names, Set<int> selected, {int limit = 120, Set<String> fav = const {}}) async {
     final ids = {for (final n in names) ...?categoryIds[n]};
     if (ids.isEmpty || selected.isEmpty) return [];
     final rows = await db.rawQuery(
         '${_hitSelect(selected)} WHERE p.id IN (SELECT id FROM products WHERE category_id IN (${_ids(ids)}) '
-        'ORDER BY n_chains DESC LIMIT ${limit * 6}) GROUP BY p.id HAVING best_sel IS NOT NULL '
-        'ORDER BY n_offers DESC, p.n_chains DESC LIMIT $limit');
+        'ORDER BY ${_favSql(fav).replaceAll('p.ean', 'ean')}${_pop.substring(2)} DESC LIMIT ${limit * 6}) GROUP BY p.id HAVING best_sel IS NOT NULL '
+        'ORDER BY ${_favSql(fav)}$_pop DESC LIMIT $limit');
     return withBest(rows.map(_hit).toList(), selected);
   }
 
@@ -221,7 +243,7 @@ class PriceDb {
         'SELECT pr.product_id id, MIN(pr.sale_price / pr.price) r FROM prices pr JOIN products p ON p.id = pr.product_id '
         'WHERE pr.format_id IN (${_ids(selected)}) AND pr.sale_price BETWEEN pr.price * 0.4 AND pr.price * 0.8 '
         'AND (pr.sale_from IS NULL OR pr.sale_from <= $t) AND pr.sale_to >= $t '
-        'AND p.n_chains >= 8 AND p.category_id IN (${_ids(cats)}) GROUP BY pr.product_id ORDER BY r LIMIT ${limit * 8}');
+        'AND p.n_chains >= 8 AND p.category_id IN (${_ids(cats)}) GROUP BY pr.product_id ORDER BY $_pop DESC LIMIT ${limit * 8}');
     final ids = [for (final r in rows) r['id'] as int];
     if (ids.isEmpty) return [];
     final hits = (await db.rawQuery('${_hitSelect(selected)} WHERE p.id IN (${_ids(ids)}) GROUP BY p.id')).map(_hit).toList();
@@ -242,6 +264,15 @@ class PriceDb {
   Future<List<ProductHit>> byEan(String ean, Set<int> selected) async {
     final rows = await db.rawQuery('${_hitSelect(selected)} WHERE p.ean = ? GROUP BY p.id', [ean]);
     return rows.map(_hit).toList();
+  }
+
+  /// Proizvod sa spiska ili iz omiljenih. Isti barkod može da nosi više proizvoda (komad i kutija): isti naziv,
+  /// inače onaj koji drži najviše lanaca.
+  Future<ProductHit?> resolve(String ean, String name, Set<int> selected) async {
+    final ps = await byEan(ean, selected);
+    if (ps.isEmpty) return null;
+    final same = ps.where((p) => p.name == name).toList();
+    return (same.isEmpty ? ps : same).reduce((a, b) => b.nChains > a.nChains ? b : a);
   }
 
   /// Sve ponude za proizvode, od najjeftinije (po ceni koja važi danas).

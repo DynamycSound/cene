@@ -45,7 +45,7 @@ class _ProductScreenState extends State<ProductScreen> {
     if (!mounted) return;
     setState(() {
       _nearestKm = nearestByChain(stores, loc);
-      _formatKm = _nearestByFormat(stores, loc);
+      _formatKm = nearestByFormat(stores, loc);
     });
   }
 
@@ -74,7 +74,7 @@ class _ProductScreenState extends State<ProductScreen> {
     };
     final open = _showOthers || mine.isEmpty;
     return Scaffold(
-      appBar: AppBar(),
+      appBar: AppBar(actions: [FavoriteButton(p.ean, p.name), gapS]),
       bottomNavigationBar: _AddBar(p),
       body: ListView(padding: const EdgeInsets.only(bottom: 24), children: [
         // slika gore na sredini, ispod naziv, pa proizvođač
@@ -150,7 +150,8 @@ Map<int, double> nearestByChain(List<Store> stores, LatLng pos) {
   return out;
 }
 
-Map<int, double> _nearestByFormat(List<Store> stores, LatLng pos) {
+/// najbliža radnja za svaki cenovnik
+Map<int, double> nearestByFormat(List<Store> stores, LatLng pos) {
   final out = <int, double>{};
   for (final s in stores) {
     if (s.formatId == null) continue;

@@ -148,6 +148,9 @@ class _StoresScreenState extends State<StoresScreen> {
   }
 
   Iterable<Widget> _rows(BuildContext context, List<Chain> chains) sync* {
+    final db = app.store.db!;
+    final used = {for (final f in app.settings.selectedFormatIds(db)) db.formats[f]!.chainId};
+    final far = db.farChains(Locator.last).difference(used);
     for (final (i, c) in chains.indexed) {
       if (i > 0) yield const RowLine(indent: side + 40 + 12);
       final on = app.settings.isSelected(c.slug);
@@ -161,7 +164,9 @@ class _StoresScreenState extends State<StoresScreen> {
                   ? null
                   : km <= _nearKm
                       ? fmtKm(km)
-                      : 'Najbliža na ${fmtKm(km)}';
+                      : on && far.contains(c.id)
+                          ? 'Najbliža na ${fmtKm(km)}, zato se ne računa'
+                          : 'Najbliža na ${fmtKm(km)}';
       yield InkWell(
         onTap: toggle,
         child: Padding(

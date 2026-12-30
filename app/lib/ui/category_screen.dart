@@ -8,7 +8,7 @@ import 'search_screen.dart';
 import 'theme.dart';
 import 'widgets.dart';
 
-/// Proizvodi jedne grupe u izabranim radnjama; prvo oni koje drži najviše lanaca, jer se oni i porede.
+/// Proizvodi jedne grupe u izabranim radnjama: omiljeni, pa oni koji se najviše kupuju.
 class CategoryScreen extends StatefulWidget {
   final CategoryGroup group;
   const CategoryScreen({super.key, required this.group});
@@ -31,7 +31,7 @@ class _CategoryScreenState extends State<CategoryScreen> {
     final db = app.store.db!;
     final seq = ++_seq;
     final names = _part == null ? widget.group.categories : [widget.group.parts[_part]!];
-    final h = await db.byCategory(names, app.settings.selectedFormatIds(db));
+    final h = await db.byCategory(names, app.settings.selectedFormatIds(db), fav: app.settings.favorites.keys.toSet());
     if (mounted && seq == _seq) setState(() => _hits = h);
   }
 

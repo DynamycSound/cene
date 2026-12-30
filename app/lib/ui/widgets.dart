@@ -1,5 +1,6 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../app_state.dart';
@@ -218,22 +219,58 @@ class AddButton extends StatelessWidget {
       );
 }
 
+/// Omiljeno: srce koje se puni. Omiljeni proizvodi su na početnom ekranu i prvi u pretrazi i kategorijama.
+class FavoriteButton extends StatelessWidget {
+  final String ean, name;
+  const FavoriteButton(this.ean, this.name, {super.key});
+
+  @override
+  Widget build(BuildContext context) => ListenableBuilder(
+        listenable: app.settings,
+        builder: (context, _) {
+          final on = app.settings.favorites.containsKey(ean);
+          return IconButton(
+            tooltip: on ? 'Izbaci iz omiljenih' : 'Dodaj u omiljene',
+            isSelected: on,
+            icon: Icon(on ? Icons.favorite : Icons.favorite_border, color: on ? context.cs.primary : null),
+            onPressed: () => toggleFavorite(context, ean, name),
+          );
+        },
+      );
+}
+
+Future<void> toggleFavorite(BuildContext context, String ean, String name) async {
+  HapticFeedback.selectionClick();
+  final messenger = ScaffoldMessenger.of(context);
+  final on = await app.settings.toggleFavorite(ean, name);
+  messenger
+    ..clearSnackBars()
+    ..showSnackBar(SnackBar(
+        duration: const Duration(seconds: 2), content: Text(on ? 'U omiljenim, izlaziće prvo.' : 'Izbačeno iz omiljenih.')));
+}
+
 /// Količina: minus, broj, plus.
 class QtyStepper extends StatelessWidget {
   final int qty;
   final ValueChanged<int> onChanged;
-  const QtyStepper({super.key, required this.qty, required this.onChanged});
+  final bool small; // u redu spiska, ispod cene
+  const QtyStepper({super.key, required this.qty, required this.onChanged, this.small = false});
+
+  ButtonStyle? get _style => small
+      ? IconButton.styleFrom(minimumSize: const Size(44, 40), padding: EdgeInsets.zero, tapTargetSize: MaterialTapTargetSize.shrinkWrap)
+      : null;
 
   @override
   Widget build(BuildContext context) => Row(mainAxisSize: MainAxisSize.min, children: [
         IconButton(
+            style: _style,
             tooltip: qty == 1 ? 'Izbaci' : 'Manje',
             icon: Icon(qty == 1 ? Icons.delete_outline : Icons.remove, size: 22),
             onPressed: () => onChanged(qty - 1)),
         ConstrainedBox(
             constraints: const BoxConstraints(minWidth: 22),
             child: Text('$qty', textAlign: TextAlign.center, style: context.txt.titleMedium)),
-        IconButton(tooltip: 'Više', icon: const Icon(Icons.add, size: 22), onPressed: () => onChanged(qty + 1)),
+        IconButton(style: _style, tooltip: 'Više', icon: const Icon(Icons.add, size: 22), onPressed: () => onChanged(qty + 1)),
       ]);
 }
 
@@ -248,8 +285,11 @@ class ProductTile extends StatelessWidget {
     final o = p.best;
     final price = o?.effective ?? p.bestSelected;
     final per = perUnit(p.name, price ?? p.bestAll);
+    final fav = app.settings.favorites.containsKey(p.ean);
+    final sub = [if (p.brand.isNotEmpty) p.brand, ?per].join(', ');
     return InkWell(
       onTap: onTap,
+      onLongPress: () => toggleFavorite(context, p.ean, p.name),
       child: Padding(
         padding: const EdgeInsets.fromLTRB(side, 10, 8, 10),
         child: Row(children: [
@@ -258,23 +298,68 @@ class ProductTile extends StatelessWidget {
           Expanded(
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
               Text(keepUnits(p.name), maxLines: 2, overflow: TextOverflow.ellipsis, style: context.txt.bodyLarge),
-              if (p.brand.isNotEmpty)
-                Text(p.brand, maxLines: 1, overflow: TextOverflow.ellipsis, style: context.txt.bodySmall),
+              if (sub.isNotEmpty || fav)
+                Row(children: [
+                  if (fav) ...[
+                    Icon(Icons.favorite, size: 14, color: context.cs.primary, semanticLabel: 'Omiljeno'),
+                    const SizedBox(width: 4),
+                  ],
+                  Expanded(child: Text(sub, maxLines: 1, overflow: TextOverflow.ellipsis, style: context.txt.bodySmall)),
+                ]),
               const SizedBox(height: 6),
               if (price != null)
                 Wrap(crossAxisAlignment: WrapCrossAlignment.center, spacing: 8, runSpacing: 2, children: [
                   if (o != null) ChainLogo(o.chain, size: 22),
                   Text(fmtPrice(price), style: context.txt.titleMedium?.copyWith(fontWeight: FontWeight.w800)),
                   if (o != null && o.onSale)
-                    Text(fmtPrice(o.price), style: context.txt.bodySmall?.copyWith(decoration: TextDecoration.lineThrough))
-                  else if (per != null)
-                    Text(per, style: context.txt.bodySmall),
+                    Text(fmtPrice(o.price), style: context.txt.bodySmall?.copyWith(decoration: TextDecoration.lineThrough)),
+                  if (o != null) Text(o.chain.name, style: context.txt.bodySmall),
                 ])
               else
                 Text('od ${fmtPrice(p.bestAll)}', style: context.txt.titleMedium),
             ]),
           ),
           AddButton(p.ean, p.name),
+        ]),
+      ),
+    );
+  }
+}
+
+/// Omiljeni proizvod na početnom ekranu: slika, naziv i gde je sada najjeftiniji.
+class FavoriteCard extends StatelessWidget {
+  final ProductHit p;
+  final VoidCallback onTap;
+  const FavoriteCard(this.p, {super.key, required this.onTap});
+
+  static const width = 128.0;
+
+  @override
+  Widget build(BuildContext context) {
+    final o = p.best;
+    return SizedBox(
+      width: width,
+      child: InkWell(
+        borderRadius: BorderRadius.circular(16),
+        onTap: onTap,
+        onLongPress: () => toggleFavorite(context, p.ean, p.name),
+        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Stack(clipBehavior: Clip.none, children: [
+            ProductImage(url: p.imageBig ?? p.image, ean: p.ean, group: p.group, size: width),
+            Positioned(right: -2, bottom: -2, child: AddButton(p.ean, p.name)),
+          ]),
+          gapS,
+          Row(children: [
+            if (o != null) ...[ChainLogo(o.chain, size: 22), const SizedBox(width: 6)],
+            Expanded(
+              child: Text(o == null ? 'Nema blizu' : fmtPrice(o.effective),
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: o == null ? context.txt.bodySmall : context.txt.titleMedium?.copyWith(fontWeight: FontWeight.w800)),
+            ),
+          ]),
+          const SizedBox(height: 2),
+          Text(keepUnits(p.name), maxLines: 2, overflow: TextOverflow.ellipsis, style: context.txt.bodyMedium),
         ]),
       ),
     );

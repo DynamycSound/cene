@@ -33,6 +33,7 @@ class _SearchScreenState extends State<SearchScreen> {
   String _shown = ''; // upit čiji su rezultati prikazani
   List<ProductHit> _hits = [];
   List<ProductHit> _deals = [];
+  List<ProductHit> _favs = [];
   List<WebProduct> _web = [];
   List<WebShopError> _webErrors = [];
   bool _webLoading = false;
@@ -47,6 +48,7 @@ class _SearchScreenState extends State<SearchScreen> {
     app.settings.addListener(_refresh);
     app.store.addListener(_refresh);
     _loadDeals();
+    _loadFavs();
   }
 
   @override
@@ -61,13 +63,14 @@ class _SearchScreenState extends State<SearchScreen> {
     super.dispose();
   }
 
-  String _dealsFor = '';
+  String _dealsFor = '', _favsFor = '';
   String _key(PriceDb db) => '${db.builtAt}${app.settings.selectedFormatIds(db).toList()..sort()}';
 
   /// promenjen izbor radnji ili nova baza
   void _refresh() {
     if (!mounted || app.store.db == null) return;
     setState(() {});
+    _loadFavs();
     final key = _key(app.store.db!);
     if (key == _dealsFor) return; // napredak preuzimanja javlja promenu stotinu puta
     _loadDeals();
@@ -80,6 +83,22 @@ class _SearchScreenState extends State<SearchScreen> {
     final key = _dealsFor = _key(db);
     final d = await db.deals(app.settings.selectedFormatIds(db));
     if (mounted && key == _dealsFor) setState(() => _deals = d);
+  }
+
+  Future<void> _loadFavs() async {
+    final db = app.store.db;
+    if (db == null) return;
+    final favs = app.settings.favorites;
+    final key = '${_key(db)}${favs.keys.join(',')}';
+    if (key == _favsFor) return;
+    _favsFor = key;
+    final sel = app.settings.selectedFormatIds(db);
+    final out = <ProductHit>[
+      for (final e in favs.entries.toList().reversed) // poslednje dodato prvo
+        ?await db.resolve(e.key, e.value, sel),
+    ];
+    await db.withBest(out, sel);
+    if (mounted && key == _favsFor) setState(() => _favs = out);
   }
 
   void _onText() {
@@ -109,7 +128,7 @@ class _SearchScreenState extends State<SearchScreen> {
     final db = app.store.db!;
     final q = searchText.text.trim();
     final seq = ++_seq;
-    final hits = await db.search(q, app.settings.selectedFormatIds(db));
+    final hits = await db.search(q, app.settings.selectedFormatIds(db), fav: app.settings.favorites.keys.toSet());
     if (!mounted || seq != _seq) return;
     if (_scroll.hasClients && q != _shown) _scroll.jumpTo(0);
     setState(() {
@@ -239,6 +258,22 @@ class _SearchScreenState extends State<SearchScreen> {
               itemBuilder: (_, i) => Center(child: ActionChip(label: Text(recent[i]), onPressed: () => _use(recent[i]))),
             ),
           ),
+        if (_favs.isNotEmpty) ...[
+          const SectionTitle('Omiljeno'),
+          SizedBox(
+            // slika, cena i dva reda naziva; raste sa veličinom slova
+            height: FavoriteCard.width + 16 + MediaQuery.textScalerOf(context).scale(74),
+            child: ListView.separated(
+              key: const PageStorageKey('omiljeno'),
+              scrollDirection: Axis.horizontal,
+              padding: const EdgeInsets.symmetric(horizontal: side),
+              itemCount: _favs.length,
+              separatorBuilder: (_, _) => const SizedBox(width: 12),
+              itemBuilder: (_, i) => FavoriteCard(_favs[i], onTap: () => openProduct(context, _favs[i].id)),
+            ),
+          ),
+          gapM,
+        ],
         Padding(
           padding: const EdgeInsets.fromLTRB(side, 8, side, 0),
           child: GridView.count(

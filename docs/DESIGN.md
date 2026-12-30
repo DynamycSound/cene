@@ -29,6 +29,12 @@ Zeleno je samo ono što se dodiruje ili je izabrano. Crveno je samo greška. Boj
 - Najmanja meta za prst je 48.
 - Slike proizvoda su uvek na beloj podlozi, i u tamnoj temi. Bez slike: prigušena sličica kategorije.
 
+## Pravila iz Stefanovih primedbi
+- Iznos koji ne pokriva ceo spisak se ne prikazuje kao cena spiska. „Maxi 449,95, nema hleb“ zbunjuje; umesto toga plan: šta kupiti u kojoj radnji i koliko ukupno.
+- Cena uz radnju mora da važi baš u toj radnji. Cena sa sajta lanca ili iz radnje u drugom gradu nije najniža cena.
+- Popularno ide prvo (običan hleb, mleko 2,8%), a omiljeno pre svega ostalog.
+- Srce = omiljeno, svuda isto. U redu je malo i zeleno, dugme je samo na ekranu proizvoda; dug pritisak na red radi isto.
+
 ## Tekst
 - Kratko, na „ti“, bez roda gde može („Gde kupuješ?“).
 - Cena ima tvrdi razmak pre „din“, količina pre jedinice (`fmtPrice`, `keepUnits`).

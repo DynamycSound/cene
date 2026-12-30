@@ -1,15 +1,17 @@
 import 'package:flutter/material.dart';
 
 import '../app_state.dart';
+import '../data/location.dart';
 import '../data/models.dart';
 import '../data/shopping_list.dart';
 import '../main.dart';
 import 'map_screen.dart';
+import 'product_screen.dart' show nearestByChain, nearestByFormat;
 import 'search_screen.dart';
 import 'theme.dart';
 import 'widgets.dart';
 
-/// Spisak za kupovinu i odgovor na pitanje gde ga kupiti.
+/// Spisak za kupovinu kao plan: u kojoj radnji se šta kupuje i koliko sve zajedno košta.
 class ListScreen extends StatefulWidget {
   const ListScreen({super.key});
   @override
@@ -17,10 +19,10 @@ class ListScreen extends StatefulWidget {
 }
 
 class _ListScreenState extends State<ListScreen> {
-  BasketResult? _r;
+  TripPlan? _plan;
   Map<ListItem, ProductHit> _products = {};
-  Map<ListItem, Offer> _best = {};
-  bool _showSplit = false;
+  Map<ListItem, Offer> _elsewhere = {}; // najniža cena van izabranih radnji
+  Map<int, double> _km = {}, _formatKm = {};
   int _seq = 0;
 
   @override
@@ -40,38 +42,40 @@ class _ListScreenState extends State<ListScreen> {
     super.dispose();
   }
 
+  double? _kmOf(Offer o) => _formatKm[o.formatId] ?? _km[o.chain.id];
+
   Future<void> _compute() async {
     final db = app.store.db;
     if (db == null) return;
     if (mounted) setState(() {}); // količina i kvačica se vide odmah, zbir stiže za trenutak
     final seq = ++_seq;
     final sel = app.settings.selectedFormatIds(db);
+    final usable = db.usableFormats(Locator.last);
     final items = List.of(app.list.items);
     final byItem = <ListItem, ProductHit>{};
     for (final it in items) {
-      final ps = await db.byEan(it.ean, sel);
-      if (ps.isEmpty) continue;
-      // isti barkod može da nosi više proizvoda (komad i kutija): isti naziv, inače onaj koji drži najviše lanaca
-      final same = ps.where((p) => p.name == it.name).toList();
-      byItem[it] = (same.isEmpty ? ps : same).reduce((a, b) => b.nChains > a.nChains ? b : a);
+      if (await db.resolve(it.ean, it.name, sel) case final p?) byItem[it] = p;
     }
     if (seq != _seq) return;
     // stavka dodata sa starijom bazom dobija današnji (očišćen) naziv; rename javlja promenu i računa se ponovo
     await app.list.rename({for (final e in byItem.entries) e.key: e.value.name});
     if (seq != _seq) return;
     final all = await db.offersFor(byItem.values.map((p) => p.id));
-    final offers = {
-      for (final it in items)
-        it: [...(all[byItem[it]?.id] ?? <Offer>[]).where((o) => sel.contains(o.formatId))],
-    };
-    final r = planBasket(items, offers);
-    if (mounted && seq == _seq) {
-      setState(() {
-        _r = r;
-        _products = byItem;
-        _best = {for (final e in offers.entries) if (e.value.isNotEmpty) e.key: e.value.first};
-      });
+    final loc = Locator.last;
+    final stores = loc == null ? <Store>[] : await db.stores(app.settings.selectedChainIds(db));
+    if (!mounted || seq != _seq) return;
+    if (loc != null) {
+      _km = nearestByChain(stores, loc);
+      _formatKm = nearestByFormat(stores, loc);
     }
+    List<Offer> of(ListItem it, bool Function(int) ok) =>
+        [...(all[byItem[it]?.id] ?? const <Offer>[]).where((o) => ok(o.formatId))];
+    final plan = planTrips(items, {for (final it in items) it: of(it, sel.contains)}, km: (o) => _kmOf(o) ?? 0);
+    setState(() {
+      _plan = plan;
+      _products = byItem;
+      _elsewhere = {for (final it in items) it: ?of(it, usable.contains).firstOrNull};
+    });
   }
 
   void _undo(String text, List<ListItem> before) {
@@ -99,8 +103,12 @@ class _ListScreenState extends State<ListScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final items = [...app.list.items.where((i) => !i.done), ...app.list.items.where((i) => i.done)];
-    final r = _r;
+    final items = app.list.items;
+    final plan = _plan;
+    final trip = plan?.pick(app.settings.stops);
+    // stavka dodata ili izbačena pre nego što stigne nov plan
+    final shown = {for (final s in trip?.stops ?? const <TripStop>[]) for (final l in s.lines) l.$1};
+    final missing = [for (final it in items) if (!shown.contains(it)) it];
     return Scaffold(
       appBar: AppBar(title: const Text('Spisak'), actions: [
         if (items.isNotEmpty)
@@ -117,34 +125,100 @@ class _ListScreenState extends State<ListScreen> {
           ? EmptyHint(
               picture: 'voce',
               title: 'Spisak je prazan',
-              text: 'Dodaj šta ti treba i videćeš u kojoj radnji ceo račun izađe najmanje.',
+              text: 'Dodaj šta ti treba i videćeš šta da kupiš u kojoj radnji da sve zajedno izađe najmanje.',
               action: FilledButton(onPressed: () => currentTab.value = 0, child: const Text('Nađi proizvod')))
-          : ListView(padding: const EdgeInsets.only(bottom: 32), children: [
-              for (final (i, it) in items.indexed) ...[
-                if (i > 0) const RowLine(indent: 56),
-                _item(context, it),
-              ],
-              if (r != null) ..._plan(context, r),
-            ]),
+          : plan == null
+              ? const SizedBox.shrink() // prvi račun traje tren; vrteška bi samo zatreperila
+              : ListView(padding: const EdgeInsets.only(bottom: 32), children: [
+                  if (trip != null) ...[
+                    if (plan.trips.length > 1) _Choices(plan.trips, trip),
+                    _summary(context, plan, trip),
+                    for (final s in trip.stops) ..._stop(context, s, items),
+                  ],
+                  if (missing.isNotEmpty) ...[
+                    SectionTitle(trip == null ? 'Ničega nema u tvojim radnjama' : 'Ovoga nema u tvojim radnjama'),
+                    for (final (i, it) in missing.indexed) ...[
+                      if (i > 0) const RowLine(indent: 56),
+                      _item(context, it, null),
+                    ],
+                    Padding(
+                      padding: const EdgeInsets.fromLTRB(8, 4, 8, 0),
+                      child: Align(
+                          alignment: Alignment.centerLeft,
+                          child: TextButton(onPressed: () => currentTab.value = 3, child: const Text('Izaberi još radnji'))),
+                    ),
+                  ],
+                  if (trip != null) ..._others(context, plan, trip),
+                ]),
     );
   }
 
-  Widget _item(BuildContext context, ListItem it) {
-    final o = _best[it];
+  Widget _summary(BuildContext context, TripPlan plan, Trip trip) {
+    final one = plan.trips.first;
+    final saving = one.total - trip.total;
+    final muted = context.txt.bodyMedium?.copyWith(color: context.boje.muted);
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(side, 16, side, 0),
+      child: Wrap(spacing: 14, runSpacing: 8, crossAxisAlignment: WrapCrossAlignment.center, children: [
+        PriceTag(trip.total, size: 28),
+        Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Text([for (final s in trip.stops) s.chain.name].join(' + '), style: context.txt.titleMedium),
+          if (saving >= 1 && one.stops.length == 1) Text('${fmtPrice(saving)} manje nego u jednoj radnji', style: muted),
+        ]),
+      ]),
+    );
+  }
+
+  Iterable<Widget> _stop(BuildContext context, TripStop s, List<ListItem> items) sync* {
+    final km = _kmOf(s.lines.first.$2);
+    final sub = [
+      if (km != null) fmtKm(km),
+      if (s.formatName != null && s.formatName != s.chain.name) 'cene za ${s.formatName}',
+    ].join(', ');
+    yield InkWell(
+      onTap: () => Navigator.push(
+          context, MaterialPageRoute(builder: (_) => MapScreen(onlyChainId: s.chain.id, title: s.chain.name))),
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(side, 24, side, 8),
+        child: Row(children: [
+          ChainLogo(s.chain, size: 40),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Text(s.chain.name, style: context.txt.titleLarge),
+              if (sub.isNotEmpty) Text(sub, style: context.txt.bodySmall),
+            ]),
+          ),
+          Icon(Icons.map_outlined, semanticLabel: 'Na mapi', color: context.cs.primary),
+          const SizedBox(width: 16),
+          Text(fmtPrice(s.total), style: context.txt.titleLarge),
+        ]),
+      ),
+    );
+    final lines = [for (final l in s.lines) if (items.contains(l.$1)) l];
+    for (final (i, (it, o)) in lines.indexed) {
+      if (i > 0) yield const RowLine(indent: 56);
+      yield _item(context, it, o);
+    }
+  }
+
+  Widget _item(BuildContext context, ListItem it, Offer? o) {
     final p = _products[it];
+    final other = _elsewhere[it];
+    final small = context.txt.bodySmall;
     return Dismissible(
       key: ObjectKey(it),
       background: ColoredBox(color: context.boje.soft),
       onDismissed: (_) => _remove(it),
       child: Padding(
-        padding: const EdgeInsets.fromLTRB(4, 4, 8, 4),
+        padding: const EdgeInsets.fromLTRB(4, 4, side, 4),
         child: Row(children: [
           Checkbox(value: it.done, onChanged: (v) => app.list.setDone(it, v ?? false)),
           Expanded(
             child: InkWell(
               onTap: p == null ? null : () => openProduct(context, p.id),
               child: Padding(
-                padding: const EdgeInsets.symmetric(vertical: 6),
+                padding: const EdgeInsets.symmetric(vertical: 8),
                 child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                   Text(keepUnits(it.name),
                       maxLines: 2,
@@ -152,131 +226,86 @@ class _ListScreenState extends State<ListScreen> {
                       style: context.txt.bodyLarge?.copyWith(
                           color: it.done ? context.boje.muted : null,
                           decoration: it.done ? TextDecoration.lineThrough : null)),
-                  if (!it.done)
-                    Text(
-                        o == null
-                            ? (_r == null ? '' : 'Nema ga u tvojim radnjama')
-                            : 'od ${fmtPrice(o.effective)}, ${o.chain.name}',
-                        style: context.txt.bodySmall),
+                  if (o != null && it.qty > 1)
+                    Text('${it.qty} × ${fmtPrice(o.effective)}', style: small)
+                  else if (o == null && other != null)
+                    Text('${other.chain.name} ga ima za ${fmtPrice(other.effective)}', style: small),
                 ]),
               ),
             ),
           ),
-          if (!it.done) QtyStepper(qty: it.qty, onChanged: (n) => n == 0 ? _remove(it) : app.list.setQty(it, n)),
+          const SizedBox(width: 8),
+          Column(crossAxisAlignment: CrossAxisAlignment.end, mainAxisSize: MainAxisSize.min, children: [
+            if (o != null) Text(fmtPrice(o.effective * it.qty), style: context.txt.titleMedium),
+            if (!it.done) QtyStepper(qty: it.qty, onChanged: (n) => n == 0 ? _remove(it) : app.list.setQty(it, n), small: true),
+          ]),
         ]),
       ),
     );
   }
 
-  List<Widget> _plan(BuildContext context, BasketResult r) {
-    final b = r.bestSingle;
-    if (b == null) {
-      return [
-        Padding(
-          padding: const EdgeInsets.fromLTRB(side, 24, side, 16),
-          child: Text('Ništa sa spiska nije nađeno u tvojim radnjama.', style: context.txt.bodyLarge),
-        ),
-        Padding(
-          padding: const EdgeInsets.symmetric(horizontal: side),
-          child: FilledButton(onPressed: () => currentTab.value = 3, child: const Text('Izaberi još radnji')),
-        ),
-      ];
-    }
-    final muted = context.txt.bodyMedium?.copyWith(color: context.boje.muted);
-    final here = r.split.length - (b.missing.length - r.nowhere.length); // stavke koje ova radnja ima
-    final saving = b.missing.length == r.nowhere.length ? b.total - r.splitTotal : 0.0;
-    final chains = <Chain, List<SplitLine>>{};
-    for (final l in r.split) {
-      chains.putIfAbsent(l.offer.chain, () => []).add(l);
-    }
-    // precizno: fali samo ono što druga tvoja radnja ima
-    final missing = b.missing.where((m) => !r.nowhere.contains(m)).toList();
-    return [
-      const SectionTitle('Kupi ovde'),
-      Padding(
-        padding: const EdgeInsets.fromLTRB(side, 4, side, 8),
-        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Wrap(spacing: 14, runSpacing: 10, crossAxisAlignment: WrapCrossAlignment.center, children: [
-            PriceTag(b.total, size: 28),
-            Row(mainAxisSize: MainAxisSize.min, children: [
-              ChainLogo(b.chain, size: 36),
-              const SizedBox(width: 10),
-              Flexible(child: Text(b.label, style: context.txt.titleLarge)),
-            ]),
-          ]),
-          gapS,
-          Text(
-              missing.isEmpty
-                  ? (app.list.items.length == 1 || r.nowhere.isNotEmpty ? '$here od ${app.list.items.length} sa spiska' : 'Ima sve sa spiska')
-                  : 'Nema: ${missing.join(', ')}',
-              style: context.txt.bodyLarge),
-          if (b.formatName != null) Text('Cene iz radnji „${b.formatName}“', style: muted),
-        ]),
-      ),
-      ListTile(
-        contentPadding: const EdgeInsets.symmetric(horizontal: side),
-        title: Text('Najbliža ${b.label} na mapi', style: context.txt.titleSmall?.copyWith(color: context.cs.primary)),
-        trailing: Icon(Icons.map_outlined, color: context.cs.primary),
-        onTap: () => Navigator.push(
-            context, MaterialPageRoute(builder: (_) => MapScreen(onlyChainId: b.chain.id, title: b.label))),
-      ),
-      if (chains.length > 1) ...[
-        const Divider(indent: side, endIndent: side),
-        ListTile(
-          contentPadding: const EdgeInsets.symmetric(horizontal: side),
-          title: Text(saving > 0.5
-              ? 'Uštedi još ${fmtPrice(saving)} ako obiđeš ${plural(chains.length, 'radnju', 'radnje', 'radnji')}'
-              : 'Sve po najnižoj ceni u ${plural(chains.length, 'radnji', 'radnje', 'radnji')}'),
-          subtitle: Text('ukupno ${fmtPrice(r.splitTotal)}', style: muted),
-          trailing: Icon(_showSplit ? Icons.expand_less : Icons.expand_more),
-          onTap: () => setState(() => _showSplit = !_showSplit),
-        ),
-        if (_showSplit)
-          for (final e in chains.entries)
-            Padding(
-              padding: const EdgeInsets.fromLTRB(side, 8, side, 8),
-              child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                ChainLogo(e.key, size: 36),
-                const SizedBox(width: 12),
-                Expanded(
-                  child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                    Text(e.key.name, style: context.txt.titleMedium),
-                    for (final l in e.value)
-                      Padding(
-                        padding: const EdgeInsets.only(top: 4),
-                        child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                          Expanded(child: Text('${l.qty > 1 ? '${l.qty} × ' : ''}${keepUnits(l.item)}')),
-                          const SizedBox(width: 12),
-                          Text(fmtPrice(l.offer.effective * l.qty)),
-                        ]),
-                      ),
-                  ]),
-                ),
-              ]),
-            ),
-      ],
-      if (r.stores.length > 1) ...[
-        const SectionTitle('U drugim radnjama'),
-        for (final (i, s) in r.stores.skip(1).indexed) ...[
-          if (i > 0) const RowLine(indent: side + 36 + 12),
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: side, vertical: 10),
-            child: Row(children: [
-              ChainLogo(s.chain, size: 36),
-              const SizedBox(width: 12),
-              Expanded(
-                child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                  Text(s.label, style: context.txt.bodyLarge),
-                  if (s.missing.isNotEmpty)
-                    Text('Nema: ${s.missing.join(', ')}', maxLines: 2, overflow: TextOverflow.ellipsis, style: context.txt.bodySmall),
-                ]),
-              ),
-              const SizedBox(width: 12),
-              Text(fmtPrice(s.total), style: context.txt.titleMedium),
-            ]),
-          ),
-        ],
-      ],
+  /// samo radnje koje imaju ceo spisak: iznos bez hleba nije cena spiska
+  Iterable<Widget> _others(BuildContext context, TripPlan plan, Trip trip) sync* {
+    final others = [
+      for (final t in plan.single)
+        if (trip.stops.length > 1 || t.stops.first.chain != trip.stops.first.chain) t,
     ];
+    if (others.isEmpty) return;
+    yield const SectionTitle('Ceo spisak na jednom mestu');
+    for (final (i, t) in others.take(5).indexed) {
+      final s = t.stops.first;
+      final km = _kmOf(s.lines.first.$2);
+      if (i > 0) yield const RowLine(indent: side + 36 + 12);
+      yield Padding(
+        padding: const EdgeInsets.symmetric(horizontal: side, vertical: 10),
+        child: Row(children: [
+          ChainLogo(s.chain, size: 36),
+          const SizedBox(width: 12),
+          Expanded(child: Text(km == null ? s.chain.name : '${s.chain.name}, ${fmtKm(km)}', style: context.txt.bodyLarge)),
+          const SizedBox(width: 12),
+          Text(fmtPrice(t.total), style: context.txt.titleMedium),
+        ]),
+      );
+    }
   }
+}
+
+/// Koliko radnji da se obiđe; ispod svake mogućnosti piše koliko tada sve košta.
+class _Choices extends StatelessWidget {
+  final List<Trip> trips;
+  final Trip picked;
+  const _Choices(this.trips, this.picked);
+
+  @override
+  Widget build(BuildContext context) => Padding(
+        padding: const EdgeInsets.fromLTRB(side, 4, side, 0),
+        child: Row(children: [
+          for (final (i, t) in trips.indexed) ...[
+            if (i > 0) gapS,
+            Expanded(
+              child: Semantics(
+                selected: t == picked,
+                button: true,
+                child: Material(
+                  color: t == picked ? context.cs.secondaryContainer : context.boje.soft,
+                  borderRadius: BorderRadius.circular(14),
+                  clipBehavior: Clip.antiAlias,
+                  child: InkWell(
+                    onTap: () => app.settings.setStops(t.stops.length),
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 10),
+                      child: Column(children: [
+                        Text(plural(t.stops.length, 'radnja', 'radnje', 'radnji'),
+                            style: context.txt.bodySmall
+                                ?.copyWith(color: t == picked ? context.cs.primary : null, fontWeight: FontWeight.w600)),
+                        FittedBox(fit: BoxFit.scaleDown, child: Text(fmtPrice(t.total), style: context.txt.titleMedium)),
+                      ]),
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          ],
+        ]),
+      );
 }

@@ -25,6 +25,11 @@ _ABBR = {"ster": "sterilizovano", "dugot": "dugotrajno", "dugotr": "dugotrajno",
          "kis": "kiselo", "pavl": "pavlaka", "ng": "negazirana", "negaz": "negazirana", "gaz": "gazirana",
          "min": "mineralna", "krav": "kravica", "pas": "pasterizovano", "smrz": "smrznuto",
          "sv": "svinjski", "jun": "juneći", "pil": "pileći"}
+# pakovanje pića: „pb“ i „nb“ zna samo onaj ko puni police
+_PACK = {"pb": "povratna flaša", "nb": "nepovratna flaša", "npb": "nepovratna flaša", "can": "limenka", "lim": "limenka"}
+# brendovi koje svi lanci pišu bez kvačica
+_BRANDS = {"zajecarsko": "Zaječarsko", "stark": "Štark", "knjaz milos": "Knjaz Miloš", "najlepse zelje": "Najlepše želje",
+           "niksicko": "Nikšićko", "valjevsko": "Valjevsko", "secerko": "Šećerko", "polimark": "Polimark"}
 _ACRONYMS = {"uht", "bio", "xxl", "xl", "xs", "dm", "eko", "cbd", "led", "usb", "edp", "edt"}
 _L = "a-zžćčšđ"
 _N = r"\d+(?:[.,]\d+)?"
@@ -93,7 +98,11 @@ def pick_brand(brands: list[str]) -> str:
     c = Counter(fold(b) for b in good)
     top = c.most_common(1)[0][0]
     forms = [b for b in good if fold(b) == top]
+    if top in _BRANDS:
+        return _BRANDS[top]
     mixed = [b for b in forms if b != b.upper()]
+    if marked := [b for b in mixed if b.lower() != fold(b)]:
+        return Counter(marked).most_common(1)[0][0]  # „Šumadija“, i kad većina piše „Sumadija“
     if mixed:
         return Counter(mixed).most_common(1)[0][0]
     return " ".join(w if len(w) <= 2 else w.capitalize() for w in forms[0].lower().split())
@@ -112,7 +121,9 @@ def clean_name(names: list[str], brand: str = "", brand_words: set[str] = frozen
     """[names] – po jedan naziv po lancu, [brand] – izabrani brend (njegove reči se uvek vade iz naziva).
     [brand_words] – reči iz polja „robna marka“ ostalih lanaca (distributeri, proizvođači): vade se ako ih
     ne piše većina lanaca u nazivu. [generic] – reči koje se nikad ne vade („voda“ iz brenda „Prolom voda“)."""
-    names = [n for n in dict.fromkeys(n.strip() for n in names) if n]
+    # jaja „NP10/1“, „10/ 1“ su 10 komada; kod ostale robe je „24/1“ broj u kutiji i ne znači ništa kupcu
+    egg = lambda n: re.sub(r"(\d+)\s?/\s?1(?!\d)", r" \1 kom", n) if re.search(r"\bjaja\b", fold(n)) else n
+    names = [n for n in dict.fromkeys(egg(n).strip() for n in names) if n]
     if not names:
         return ""
     toks = [tokens(n) for n in names]
@@ -179,6 +190,13 @@ def clean_name(names: list[str], brand: str = "", brand_words: set[str] = frozen
             return w.lower()
         return w
 
+    # „0,33 l pivo svetlo“ -> „Pivo svetlo 0,33 l“
+    first = 0
+    while first < len(kept) - 1 and kept[first].kind == "qty" and not kept[first].text.endswith("%"):
+        first += 1
+    kept = kept[first:] + kept[:first]
+    drink = any(t.kind == "qty" and t.text.endswith(" l") for t in kept)
+
     out, seen = [], set()
     prev = None
     for t in kept:
@@ -188,7 +206,10 @@ def clean_name(names: list[str], brand: str = "", brand_words: set[str] = frozen
         if t.kind != "word":
             out.append(t.text)
         elif t.key == "mm" and prev is not None and prev.text.endswith("%"):
-            out.append("m.m.")  # mlečne masti
+            pass  # „2,8% mlečne masti“: svako zna šta je 2,8%
+        elif drink and t.key in _PACK:
+            if not any(w.startswith(_PACK[t.key][:6]) for w in out) and not any(k.key.startswith("limenk") for k in kept):
+                out.append(_PACK[t.key])
         elif t.key in _ABBR and t.text.endswith("."):
             out.append(_ABBR[t.key])
         elif t.key in _ACRONYMS:
