@@ -1552,6 +1552,206 @@
 {
 "chain": "aman",
 "format": null,
+"name": "Aman",
+"address": "Mihaila Avramovića 28",
+"city": "Belgrade",
+"lat": 44.766834,
+"lon": 20.46195,
+"osm_id": null
+},
+{
+"chain": "aman",
+"format": null,
+"name": "Aman",
+"address": "Vojvode Stepe 184",
+"city": "Belgrade",
+"lat": 44.772339,
+"lon": 20.476143,
+"osm_id": null
+},
+{
+"chain": "aman",
+"format": null,
+"name": "Aman",
+"address": "Požeška",
+"city": "Belgrade",
+"lat": 44.773727,
+"lon": 20.414141,
+"osm_id": null
+},
+{
+"chain": "aman",
+"format": null,
+"name": "Aman",
+"address": "Mis Irbijeve 15",
+"city": "Belgrade",
+"lat": 44.787935,
+"lon": 20.509259,
+"osm_id": null
+},
+{
+"chain": "aman",
+"format": null,
+"name": "Aman",
+"address": "Lomina",
+"city": "Belgrade",
+"lat": 44.812004,
+"lon": 20.457468,
+"osm_id": null
+},
+{
+"chain": "aman",
+"format": null,
+"name": "Aman",
+"address": "Uralska",
+"city": "Belgrade",
+"lat": 44.815235,
+"lon": 20.519176,
+"osm_id": null
+},
+{
+"chain": "aman",
+"format": null,
+"name": "Aman",
+"address": "Bulevar Milutina Milankovića 186",
+"city": "Belgrade",
+"lat": 44.824104,
+"lon": 20.404677,
+"osm_id": null
+},
+{
+"chain": "aman",
+"format": null,
+"name": "Aman",
+"address": "Vrtlarska 55",
+"city": "Belgrade",
+"lat": 44.841423,
+"lon": 20.405947,
+"osm_id": null
+},
+{
+"chain": "aman",
+"format": null,
+"name": "Aman",
+"address": "Cara Dušana 268",
+"city": "Belgrade",
+"lat": 44.859688,
+"lon": 20.37631,
+"osm_id": null
+},
+{
+"chain": "aman",
+"format": null,
+"name": "Aman",
+"address": "Belarica 58. Nova",
+"city": "Belgrade",
+"lat": 44.89469,
+"lon": 20.303785,
+"osm_id": null
+},
+{
+"chain": "aman",
+"format": null,
+"name": "Aman Plus",
+"address": "Tošin bunar 172",
+"city": "Belgrade",
+"lat": 44.827297,
+"lon": 20.397273,
+"osm_id": null
+},
+{
+"chain": "aman",
+"format": null,
+"name": "Aman",
+"address": "Bulevar oslobođenja 110",
+"city": "Beograd",
+"lat": 44.75819,
+"lon": 20.48049,
+"osm_id": null
+},
+{
+"chain": "aman",
+"format": null,
+"name": "Aman",
+"address": "Đuke Dinić 2",
+"city": "Beograd",
+"lat": 44.80159,
+"lon": 20.485214,
+"osm_id": null
+},
+{
+"chain": "aman",
+"format": null,
+"name": "Aman",
+"address": "Vlajkovićeva",
+"city": "Beograd",
+"lat": 44.812731,
+"lon": 20.465873,
+"osm_id": null
+},
+{
+"chain": "aman",
+"format": null,
+"name": "Aman",
+"address": "Bulevar umetnosti 35–37",
+"city": "Beograd",
+"lat": 44.813799,
+"lon": 20.410349,
+"osm_id": null
+},
+{
+"chain": "aman",
+"format": null,
+"name": "Aman",
+"address": "Bulevar Mihajla Pupina 10z",
+"city": "Beograd",
+"lat": 44.823006,
+"lon": 20.42078,
+"osm_id": null
+},
+{
+"chain": "aman",
+"format": null,
+"name": "Aman",
+"address": "Njegoševa 21",
+"city": "Nova Pazova",
+"lat": 44.942711,
+"lon": 20.217692,
+"osm_id": null
+},
+{
+"chain": "aman",
+"format": null,
+"name": "Aman",
+"address": "Francuska 2",
+"city": "Paraćin",
+"lat": 43.852722,
+"lon": 21.413465,
+"osm_id": null
+},
+{
+"chain": "aman",
+"format": null,
+"name": "Aman",
+"address": "lole ribara",
+"city": "Požarevac",
+"lat": 44.619778,
+"lon": 21.178832,
+"osm_id": null
+},
+{
+"chain": "aman",
+"format": null,
+"name": "Aman",
+"address": "72 Smederevska",
+"city": "Smederevo",
+"lat": 44.542355,
+"lon": 20.977358,
+"osm_id": null
+},
+{
+"chain": "aman",
+"format": null,
 "name": "Аман",
 "address": "Милоша Обилића 57",
 "city": "Sremska Mitrovica",
@@ -1762,12 +1962,42 @@
 {
 "chain": "aman",
 "format": null,
+"name": "Aman 060",
+"address": "Zrenjaninski put 84c",
+"city": "Палилула",
+"lat": 44.853451,
+"lon": 20.484065,
+"osm_id": null
+},
+{
+"chain": "aman",
+"format": null,
 "name": "Аман",
 "address": "Деспота Ђурђа",
 "city": "Смедерево",
 "lat": 44.667425,
 "lon": 20.925477,
 "osm_id": "w504516276"
+},
+{
+"chain": "aman",
+"format": null,
+"name": "Aman",
+"address": "Sportska",
+"city": "Сомбор",
+"lat": 45.76277,
+"lon": 19.117469,
+"osm_id": null
+},
+{
+"chain": "aman",
+"format": null,
+"name": "Aman 202, Sremska Mitrovica",
+"address": "Marka Aurelija",
+"city": "Сремска Митровица",
+"lat": 44.97073,
+"lon": 19.637975,
+"osm_id": null
 },
 {
 "chain": "aman",
@@ -6602,6 +6832,16 @@
 {
 "chain": "apotekarska-ustanova-benu",
 "format": null,
+"name": "Apoteka Benu",
+"address": "Vojvode Mišića 117",
+"city": "Obrenovac",
+"lat": 44.653156,
+"lon": 20.193066,
+"osm_id": null
+},
+{
+"chain": "apotekarska-ustanova-benu",
+"format": null,
 "name": "Apoteka BENU",
 "address": "Novoseljanski put 39Đ, Pančevo",
 "city": "Pancevo",
@@ -7162,6 +7402,96 @@
 {
 "chain": "aroma",
 "format": null,
+"name": "Aroma",
+"address": "Улица Бирчанинова 34",
+"city": "Београд",
+"lat": 44.802162,
+"lon": 20.46349,
+"osm_id": null
+},
+{
+"chain": "aroma",
+"format": null,
+"name": "Aroma 11",
+"address": "10 Браће Југовића",
+"city": "Београд",
+"lat": 44.818207,
+"lon": 20.460506,
+"osm_id": null
+},
+{
+"chain": "aroma",
+"format": null,
+"name": "Aroma 46",
+"address": "13 Хусинских рудара",
+"city": "Београд",
+"lat": 44.813957,
+"lon": 20.51863,
+"osm_id": null
+},
+{
+"chain": "aroma",
+"format": null,
+"name": "Aroma 55",
+"address": "Bulevar patrijarha Germana 76, Београд, Србија",
+"city": "Београд",
+"lat": 44.700962,
+"lon": 20.501503,
+"osm_id": null
+},
+{
+"chain": "aroma",
+"format": null,
+"name": "Aroma 67",
+"address": "91 Матице српске",
+"city": "Београд",
+"lat": 44.785973,
+"lon": 20.531104,
+"osm_id": null
+},
+{
+"chain": "aroma",
+"format": null,
+"name": "City 19",
+"address": "5 Пожаревачка",
+"city": "Београд",
+"lat": 44.802025,
+"lon": 20.479253,
+"osm_id": null
+},
+{
+"chain": "aroma",
+"format": null,
+"name": "City 21",
+"address": "15 Милоја Ђака",
+"city": "Београд",
+"lat": 44.765059,
+"lon": 20.458035,
+"osm_id": null
+},
+{
+"chain": "aroma",
+"format": null,
+"name": "City 49",
+"address": "16 Будимска",
+"city": "Београд",
+"lat": 44.817978,
+"lon": 20.472925,
+"osm_id": null
+},
+{
+"chain": "aroma",
+"format": null,
+"name": "City 89",
+"address": "13 Bulevar Vudroa Vilsona",
+"city": "Београд",
+"lat": 44.810558,
+"lon": 20.453471,
+"osm_id": null
+},
+{
+"chain": "aroma",
+"format": null,
 "name": "City Market",
 "address": "Бистричка 21",
 "city": "Београд",
@@ -7338,6 +7668,56 @@
 "lat": 44.796199,
 "lon": 20.477262,
 "osm_id": "n13017602664"
+},
+{
+"chain": "aroma",
+"format": null,
+"name": "Aroma 50",
+"address": "Рујанска, Златибор, Србија",
+"city": "Златибор",
+"lat": 43.726927,
+"lon": 19.682161,
+"osm_id": null
+},
+{
+"chain": "aroma",
+"format": null,
+"name": "Aroma 88",
+"address": "1A Vojački put",
+"city": "Нова Пазова",
+"lat": 44.95463,
+"lon": 20.200198,
+"osm_id": null
+},
+{
+"chain": "aroma",
+"format": null,
+"name": "City 35",
+"address": "25a Браће Рибникар",
+"city": "Нови Сад",
+"lat": 45.247719,
+"lon": 19.836024,
+"osm_id": null
+},
+{
+"chain": "aroma",
+"format": null,
+"name": "Aroma 61",
+"address": "69 Кнеза Михаила Обреновића",
+"city": "Панчево",
+"lat": 44.871946,
+"lon": 20.663028,
+"osm_id": null
+},
+{
+"chain": "aroma",
+"format": null,
+"name": "City 85",
+"address": "10 Карађорђева",
+"city": "Панчево",
+"lat": 44.872107,
+"lon": 20.644552,
+"osm_id": null
 },
 {
 "chain": "bb-trade",
@@ -8262,6 +8642,46 @@
 {
 "chain": "bb-trade",
 "format": null,
+"name": "PerSu Marketi",
+"address": "Улица Светог Саве 82",
+"city": "Жабаљ",
+"lat": 45.472908,
+"lon": 20.069596,
+"osm_id": null
+},
+{
+"chain": "bb-trade",
+"format": null,
+"name": "PerSu market - BBT 135",
+"address": "Miloša Crnjanskog 12",
+"city": "Житиште",
+"lat": 45.566727,
+"lon": 20.714032,
+"osm_id": null
+},
+{
+"chain": "bb-trade",
+"format": null,
+"name": "PerSu Market",
+"address": "Vuka Karadžića 19",
+"city": "Кикинда",
+"lat": 45.670856,
+"lon": 20.462795,
+"osm_id": null
+},
+{
+"chain": "bb-trade",
+"format": null,
+"name": "PerSu market - BBT 133",
+"address": "Žarka Zrenjanina 51",
+"city": "Кикинда",
+"lat": 45.831257,
+"lon": 20.453488,
+"osm_id": null
+},
+{
+"chain": "bb-trade",
+"format": null,
 "name": "PerSu",
 "address": "Саве Ковачевића 146",
 "city": "Клек",
@@ -8282,12 +8702,52 @@
 {
 "chain": "bb-trade",
 "format": null,
+"name": "Persu Market",
+"address": "Karađorđeva 4a",
+"city": "Нова Црња",
+"lat": 45.74452,
+"lon": 20.787214,
+"osm_id": null
+},
+{
+"chain": "bb-trade",
+"format": null,
+"name": "PerSu Marketi",
+"address": "Bulevar Kralja Petra I bb",
+"city": "Нови Сад",
+"lat": 45.261517,
+"lon": 19.836015,
+"osm_id": null
+},
+{
+"chain": "bb-trade",
+"format": null,
+"name": "PerSu Marketi",
+"address": "Улица Јанка Чмелика 66",
+"city": "Нови Сад",
+"lat": 45.366627,
+"lon": 19.725039,
+"osm_id": null
+},
+{
+"chain": "bb-trade",
+"format": null,
 "name": "PerSu",
 "address": "Светог Василија Острошког 46",
 "city": "Равни Тополовац",
 "lat": 45.46018,
 "lon": 20.567916,
 "osm_id": "w607935661"
+},
+{
+"chain": "bb-trade",
+"format": null,
+"name": "Persu",
+"address": "Petra Drapšina 12",
+"city": "Србобран",
+"lat": 45.507317,
+"lon": 19.929394,
+"osm_id": null
 },
 {
 "chain": "bb-trade",
@@ -8688,6 +9148,46 @@
 "lat": 44.046621,
 "lon": 22.11784,
 "osm_id": "w513627685"
+},
+{
+"chain": "beltorg",
+"format": null,
+"name": "Svetofor",
+"address": "Pančevo",
+"city": "Панчево",
+"lat": 44.869907,
+"lon": 20.67224,
+"osm_id": null
+},
+{
+"chain": "beltorg",
+"format": null,
+"name": "Svetofor Čačak Ljubić",
+"address": "Улица Милана Милошевића 24",
+"city": "Чачак",
+"lat": 43.900379,
+"lon": 20.355955,
+"osm_id": null
+},
+{
+"chain": "cash-carry-plus-kula",
+"format": null,
+"name": "Plus Cash & Carry",
+"address": "E75 20",
+"city": "Београд",
+"lat": 44.834248,
+"lon": 20.365735,
+"osm_id": null
+},
+{
+"chain": "cash-carry-plus-kula",
+"format": null,
+"name": "Plus Cash and Carry",
+"address": "Svetozara Miletića 1",
+"city": "Кула",
+"lat": 45.605213,
+"lon": 19.549083,
+"osm_id": null
 },
 {
 "chain": "cutura",
@@ -9932,6 +10432,126 @@
 {
 "chain": "dm",
 "format": null,
+"name": "dm drogerie markt",
+"address": "28 Iđoški Put",
+"city": "Bečej",
+"lat": 45.623875,
+"lon": 20.022027,
+"osm_id": null
+},
+{
+"chain": "dm",
+"format": null,
+"name": "dm drogerie markt",
+"address": "11 Cara Lazara",
+"city": "Futog",
+"lat": 45.238144,
+"lon": 19.702677,
+"osm_id": null
+},
+{
+"chain": "dm",
+"format": null,
+"name": "dm drogerie markt",
+"address": "109 Milojka Veljovića",
+"city": "Gornji Milanovac",
+"lat": 44.031755,
+"lon": 20.47243,
+"osm_id": null
+},
+{
+"chain": "dm",
+"format": null,
+"name": "dm drogerie markt",
+"address": "31E Pane Đukića",
+"city": "Niš",
+"lat": 43.332081,
+"lon": 21.919622,
+"osm_id": null
+},
+{
+"chain": "dm",
+"format": null,
+"name": "dm drogerie markt",
+"address": "1Đ Blagoja Parovića",
+"city": "Niš (Medijana)",
+"lat": 43.324099,
+"lon": 21.913161,
+"osm_id": null
+},
+{
+"chain": "dm",
+"format": null,
+"name": "dm drogerie markt",
+"address": "BB Rifata Burdževića",
+"city": "Novi Pazar",
+"lat": 43.141096,
+"lon": 20.514818,
+"osm_id": null
+},
+{
+"chain": "dm",
+"format": null,
+"name": "dm",
+"address": "Vojvode Mišića 36V, TC Aman",
+"city": "Obrenovac",
+"lat": 44.652836,
+"lon": 20.184399,
+"osm_id": null
+},
+{
+"chain": "dm",
+"format": null,
+"name": "dm drogerie markt",
+"address": "25A Đačkog bataljona",
+"city": "Obrenovac",
+"lat": 44.648487,
+"lon": 20.188289,
+"osm_id": null
+},
+{
+"chain": "dm",
+"format": null,
+"name": "dm drogerie markt",
+"address": "13 Vojvode Mišića",
+"city": "Valjevo",
+"lat": 44.26972,
+"lon": 19.884027,
+"osm_id": null
+},
+{
+"chain": "dm",
+"format": null,
+"name": "dm drogerie markt",
+"address": "5 Vojvode Janka Stojićevića",
+"city": "Šabac",
+"lat": 44.748714,
+"lon": 19.706781,
+"osm_id": null
+},
+{
+"chain": "dm",
+"format": null,
+"name": "dm drogerie markt",
+"address": "4 Zapadna transverzala I",
+"city": "Šabac",
+"lat": 44.753967,
+"lon": 19.663583,
+"osm_id": null
+},
+{
+"chain": "dm",
+"format": null,
+"name": "dm drogerie markt",
+"address": "Knjaz, Улица Гарашка 13",
+"city": "Аранђеловац",
+"lat": 44.307369,
+"lon": 20.556488,
+"osm_id": null
+},
+{
+"chain": "dm",
+"format": null,
 "name": "dm",
 "address": "Маријане Грегоран 58",
 "city": "Београд",
@@ -10032,6 +10652,46 @@
 {
 "chain": "dm",
 "format": null,
+"name": "dm drogerie markt",
+"address": "Ustanička 64a RKB",
+"city": "Београд",
+"lat": 44.785931,
+"lon": 20.480637,
+"osm_id": null
+},
+{
+"chain": "dm",
+"format": null,
+"name": "dm drogerie markt Srbija",
+"address": "Улица Јакуба Кубуровића 8",
+"city": "Београд",
+"lat": 44.841558,
+"lon": 20.403319,
+"osm_id": null
+},
+{
+"chain": "dm",
+"format": null,
+"name": "dm drogerie markt Srbija",
+"address": "Улица Милоша Великог 5",
+"city": "Горњи Милановац",
+"lat": 44.020916,
+"lon": 20.460329,
+"osm_id": null
+},
+{
+"chain": "dm",
+"format": null,
+"name": "dm drogerie markt",
+"address": "TC BIG, Dušana Popovića 39a",
+"city": "Краљево",
+"lat": 43.716091,
+"lon": 20.693735,
+"osm_id": null
+},
+{
+"chain": "dm",
+"format": null,
 "name": "dm",
 "address": "",
 "city": "Ниш",
@@ -10098,6 +10758,46 @@
 "lat": 44.869285,
 "lon": 20.659521,
 "osm_id": "w1392981420"
+},
+{
+"chain": "dm",
+"format": null,
+"name": "dm drogerie markt",
+"address": "Kralja Petra I 15 Centar",
+"city": "Сомбор",
+"lat": 45.771814,
+"lon": 19.116659,
+"osm_id": null
+},
+{
+"chain": "dm",
+"format": null,
+"name": "dm drogerie markt Srbija",
+"address": "Улица Светосавска 13",
+"city": "Стара Пазова",
+"lat": 44.985138,
+"lon": 20.162244,
+"osm_id": null
+},
+{
+"chain": "dm",
+"format": null,
+"name": "dm drogerie markt",
+"address": "Darinke Radović 33",
+"city": "Чукарица",
+"lat": 44.730585,
+"lon": 20.382873,
+"osm_id": null
+},
+{
+"chain": "dm",
+"format": null,
+"name": "dm drogerie markt Srbija",
+"address": "Улица Јована Цвијића 1a",
+"city": "Шабац",
+"lat": 44.751072,
+"lon": 19.691309,
+"osm_id": null
 },
 {
 "chain": "europrom",
@@ -10238,6 +10938,46 @@
 "lat": 44.372891,
 "lon": 19.593076,
 "osm_id": "w926583396"
+},
+{
+"chain": "fortuna-market",
+"format": null,
+"name": "Fortuna Market",
+"address": "Knjaza Miloša",
+"city": "Aranđelovac",
+"lat": 44.306213,
+"lon": 20.561483,
+"osm_id": null
+},
+{
+"chain": "fortuna-market",
+"format": null,
+"name": "Fortuna Lamele",
+"address": "Cara Dušana bb",
+"city": "Аранђеловац",
+"lat": 44.31147,
+"lon": 20.561544,
+"osm_id": null
+},
+{
+"chain": "fortuna-market",
+"format": null,
+"name": "Fortuna Market Centar",
+"address": "Kneza Mihaila bb",
+"city": "Аранђеловац",
+"lat": 44.302792,
+"lon": 20.576403,
+"osm_id": null
+},
+{
+"chain": "fortuna-market",
+"format": null,
+"name": "Fortuna extra diskont",
+"address": "Ilije Garašanina bb",
+"city": "Аранђеловац",
+"lat": 44.314716,
+"lon": 20.546155,
+"osm_id": null
 },
 {
 "chain": "gigatron",
@@ -10773,11 +11513,41 @@
 "chain": "gigatron",
 "format": null,
 "name": "Gigatron",
+"address": "TC ZIRA",
+"city": "Belgrade",
+"lat": 44.808632,
+"lon": 20.48218,
+"osm_id": null
+},
+{
+"chain": "gigatron",
+"format": null,
+"name": "Gigatron 7",
+"address": "Immo Center",
+"city": "Belgrade",
+"lat": 44.807848,
+"lon": 20.386593,
+"osm_id": null
+},
+{
+"chain": "gigatron",
+"format": null,
+"name": "Gigatron",
 "address": "Милоша Обреновића 84",
 "city": "Obrenovac",
 "lat": 44.652423,
 "lon": 20.199544,
 "osm_id": "n12345659776"
+},
+{
+"chain": "gigatron",
+"format": null,
+"name": "Gigatron",
+"address": "Karađorđeva 113",
+"city": "Valjevo",
+"lat": 44.27021,
+"lon": 19.88826,
+"osm_id": null
 },
 {
 "chain": "gigatron",
@@ -10808,6 +11578,26 @@
 "lat": 44.798009,
 "lon": 20.478219,
 "osm_id": "n12669649864"
+},
+{
+"chain": "gigatron",
+"format": null,
+"name": "Gigatron Doo",
+"address": "Antifasisticke borbe",
+"city": "Београд",
+"lat": 44.813807,
+"lon": 20.425364,
+"osm_id": null
+},
+{
+"chain": "gigatron",
+"format": null,
+"name": "Gigatron G35",
+"address": "SC Karaburma, Mirijevski Bulevar 18b",
+"city": "Београд",
+"lat": 44.811325,
+"lon": 20.522279,
+"osm_id": null
 },
 {
 "chain": "gigatron",
@@ -12513,11 +13303,71 @@
 "chain": "gomex",
 "format": null,
 "name": "Gomex",
+"address": "Braće Barnić 106",
+"city": "Melenci",
+"lat": 45.511051,
+"lon": 20.305738,
+"osm_id": null
+},
+{
+"chain": "gomex",
+"format": null,
+"name": "Gomex",
+"address": "Alekse Šantića 2",
+"city": "Novi Sad",
+"lat": 45.245092,
+"lon": 19.835435,
+"osm_id": null
+},
+{
+"chain": "gomex",
+"format": null,
+"name": "Gomex",
+"address": "Tome Živanovića 28",
+"city": "Paracin",
+"lat": 43.86647,
+"lon": 21.40696,
+"osm_id": null
+},
+{
+"chain": "gomex",
+"format": null,
+"name": "Gomex",
+"address": "Trg Republike 4",
+"city": "Smederevo",
+"lat": 44.665085,
+"lon": 20.925486,
+"osm_id": null
+},
+{
+"chain": "gomex",
+"format": null,
+"name": "Gomex",
 "address": "Албанске споменице 8",
 "city": "Veliko Gradište",
 "lat": 44.761181,
 "lon": 21.515566,
 "osm_id": "n11396826226"
+},
+{
+"chain": "gomex",
+"format": null,
+"name": "Gomex",
+"address": "Albanske spomenice 8",
+"city": "Veliko Gradište",
+"lat": 44.759056,
+"lon": 21.522189,
+"osm_id": null
+},
+{
+"chain": "gomex",
+"format": null,
+"name": "Gomex",
+"address": "Cara Lazara 43",
+"city": "Vladimirovac",
+"lat": 45.034111,
+"lon": 20.867971,
+"osm_id": null
 },
 {
 "chain": "gomex",
@@ -14831,6 +15681,66 @@
 },
 {
 "chain": "idea",
+"format": "RODA",
+"name": "Roda",
+"address": "Trg bratstva i jedinstva 6",
+"city": "Bačka Palanka",
+"lat": 45.252642,
+"lon": 19.382222,
+"osm_id": null
+},
+{
+"chain": "idea",
+"format": "IDEA",
+"name": "IDEA Store",
+"address": "Jovana Avakumovica",
+"city": "Belgrade",
+"lat": 44.818607,
+"lon": 20.480208,
+"osm_id": null
+},
+{
+"chain": "idea",
+"format": "IDEA",
+"name": "iDEA",
+"address": "Smederevski put 12",
+"city": "Belgrade",
+"lat": 44.72438,
+"lon": 20.607929,
+"osm_id": null
+},
+{
+"chain": "idea",
+"format": "IDEA",
+"name": "iDEA",
+"address": "Turgenjevljeva 10",
+"city": "Belgrade",
+"lat": 44.783482,
+"lon": 20.416843,
+"osm_id": null
+},
+{
+"chain": "idea",
+"format": "IDEA",
+"name": "iDEA",
+"address": "Višnjički venac 73a",
+"city": "Belgrade",
+"lat": 44.816647,
+"lon": 20.539885,
+"osm_id": null
+},
+{
+"chain": "idea",
+"format": "IDEA",
+"name": "iDEA Super",
+"address": "Partizanske avijacije bb",
+"city": "Belgrade",
+"lat": 44.817936,
+"lon": 20.383925,
+"osm_id": null
+},
+{
+"chain": "idea",
 "format": "IDEA",
 "name": "iDEA",
 "address": "Трг ослобођења 2",
@@ -14838,6 +15748,26 @@
 "lat": 44.078571,
 "lon": 22.099816,
 "osm_id": "n14063435324"
+},
+{
+"chain": "idea",
+"format": "IDEA",
+"name": "IDEA",
+"address": "Trg srpskih dobrovoljaca 53",
+"city": "Kikinda",
+"lat": 45.832325,
+"lon": 20.468743,
+"osm_id": null
+},
+{
+"chain": "idea",
+"format": "RODA",
+"name": "Roda",
+"address": "Zorana Đinđića",
+"city": "Kragujevac",
+"lat": 44.013144,
+"lon": 20.918077,
+"osm_id": null
 },
 {
 "chain": "idea",
@@ -14858,6 +15788,26 @@
 "lat": 45.264102,
 "lon": 19.849432,
 "osm_id": "w1274918362"
+},
+{
+"chain": "idea",
+"format": "IDEA",
+"name": "IDEA square garden",
+"address": "Rumenački Put 57",
+"city": "Novi Sad",
+"lat": 45.272953,
+"lon": 19.804662,
+"osm_id": null
+},
+{
+"chain": "idea",
+"format": "RODA",
+"name": "Roda",
+"address": "Narodnog fronta 73",
+"city": "Novi Sad",
+"lat": 45.237808,
+"lon": 19.829523,
+"osm_id": null
 },
 {
 "chain": "idea",
@@ -14898,6 +15848,36 @@
 "lat": 44.970911,
 "lon": 19.61553,
 "osm_id": "w1052241832"
+},
+{
+"chain": "idea",
+"format": "IDEA",
+"name": "IDEA Super",
+"address": "Novosadska 429",
+"city": "Temerin",
+"lat": 45.419773,
+"lon": 19.889616,
+"osm_id": null
+},
+{
+"chain": "idea",
+"format": "IDEA",
+"name": "iDEA Super",
+"address": "Улица Радмила Ђорђевића Радића 1",
+"city": "Јагодина",
+"lat": 43.971235,
+"lon": 21.269772,
+"osm_id": null
+},
+{
+"chain": "idea",
+"format": "IDEA",
+"name": "iDEA",
+"address": "Улица Карађорђева 43",
+"city": "Ћуприја",
+"lat": 43.934669,
+"lon": 21.369648,
+"osm_id": null
 },
 {
 "chain": "idea",
@@ -15082,6 +16062,16 @@
 {
 "chain": "idea",
 "format": "IDEA",
+"name": "IDEA organic",
+"address": "Улица Краља Петра 39",
+"city": "Београд",
+"lat": 44.820183,
+"lon": 20.455159,
+"osm_id": null
+},
+{
+"chain": "idea",
+"format": "IDEA",
 "name": "Idea",
 "address": "Светог Николе 43",
 "city": "Београд",
@@ -15092,12 +16082,32 @@
 {
 "chain": "idea",
 "format": "IDEA",
+"name": "Idea Bn Bos",
+"address": "Приземље, Batajnički Drum 1",
+"city": "Београд",
+"lat": 44.862659,
+"lon": 20.367435,
+"osm_id": null
+},
+{
+"chain": "idea",
+"format": "IDEA",
 "name": "Idea HoReCa Centar",
 "address": "Цара Николаја II 11",
 "city": "Београд",
 "lat": 44.79781,
 "lon": 20.475637,
 "osm_id": "n13015175591"
+},
+{
+"chain": "idea",
+"format": "MERCATOR",
+"name": "Mercator HQ",
+"address": "Аутопут за Загреб 4",
+"city": "Београд",
+"lat": 44.828844,
+"lon": 20.368694,
+"osm_id": null
 },
 {
 "chain": "idea",
@@ -15121,6 +16131,36 @@
 },
 {
 "chain": "idea",
+"format": "RODA",
+"name": "Roda Cash and Carry Zmaj",
+"address": "Zemun, Auto put 18, E70 18",
+"city": "Београд",
+"lat": 44.83231,
+"lon": 20.374765,
+"osm_id": null
+},
+{
+"chain": "idea",
+"format": "IDEA",
+"name": "iDEA",
+"address": "Nikole Grulovića 4a",
+"city": "Београд",
+"lat": 44.761831,
+"lon": 20.531704,
+"osm_id": null
+},
+{
+"chain": "idea",
+"format": "IDEA",
+"name": "iDEA super",
+"address": "Булевар Михајла Пупина 4",
+"city": "Београд",
+"lat": 44.815777,
+"lon": 20.436741,
+"osm_id": null
+},
+{
+"chain": "idea",
 "format": "IDEA",
 "name": "IDEA",
 "address": "Обилићева 1b",
@@ -15138,6 +16178,16 @@
 "lat": 44.270528,
 "lon": 19.886537,
 "osm_id": "n3086218476"
+},
+{
+"chain": "idea",
+"format": "IDEA",
+"name": "iDEA super",
+"address": "Vojvode Mišića bb",
+"city": "Горњи Милановац",
+"lat": 44.022247,
+"lon": 20.463817,
+"osm_id": null
 },
 {
 "chain": "idea",
@@ -15168,6 +16218,26 @@
 "lat": 44.843426,
 "lon": 20.411964,
 "osm_id": "n3087193543"
+},
+{
+"chain": "idea",
+"format": "RODA",
+"name": "Roda Cash & Carry",
+"address": "Улица Тиосава Карапанџића 4",
+"city": "Краљево",
+"lat": 43.641785,
+"lon": 20.665535,
+"osm_id": null
+},
+{
+"chain": "idea",
+"format": "RODA",
+"name": "Roda",
+"address": "Bruski put 20",
+"city": "Крушевац",
+"lat": 43.568501,
+"lon": 21.336036,
+"osm_id": null
 },
 {
 "chain": "idea",
@@ -15372,6 +16442,16 @@
 {
 "chain": "idea",
 "format": "IDEA",
+"name": "iDEA",
+"address": "Улица Радних акција 67",
+"city": "Чукарица",
+"lat": 44.729826,
+"lon": 20.381235,
+"osm_id": null
+},
+{
+"chain": "idea",
+"format": "IDEA",
 "name": "IDEA Super",
 "address": "Цара Душана 39",
 "city": "Шид",
@@ -15428,6 +16508,46 @@
 "lat": 44.056125,
 "lon": 22.106768,
 "osm_id": "n7644468241"
+},
+{
+"chain": "kengur",
+"format": null,
+"name": "Kengur",
+"address": "Novosadski put bb",
+"city": "Zrenjanin",
+"lat": 45.377769,
+"lon": 20.353974,
+"osm_id": null
+},
+{
+"chain": "kengur",
+"format": null,
+"name": "Kengur",
+"address": "Улица Патријарха Димитрија 14",
+"city": "Београд",
+"lat": 44.740555,
+"lon": 20.439268,
+"osm_id": null
+},
+{
+"chain": "kengur",
+"format": null,
+"name": "Kengur",
+"address": "omladinskih brigada",
+"city": "Београд",
+"lat": 44.822578,
+"lon": 20.409926,
+"osm_id": null
+},
+{
+"chain": "kengur",
+"format": null,
+"name": "Kengur",
+"address": "Bulevar cara Lazara 25b",
+"city": "Нови Сад",
+"lat": 45.242844,
+"lon": 19.838674,
+"osm_id": null
 },
 {
 "chain": "konovo",
@@ -15742,6 +16862,66 @@
 {
 "chain": "laguna",
 "format": null,
+"name": "Laguna",
+"address": "Vareška 4",
+"city": "Belgrade",
+"lat": 44.750622,
+"lon": 20.450282,
+"osm_id": null
+},
+{
+"chain": "laguna",
+"format": null,
+"name": "Laguna",
+"address": "Stari Korzo 2",
+"city": "Požarevac",
+"lat": 44.603298,
+"lon": 21.183345,
+"osm_id": null
+},
+{
+"chain": "laguna",
+"format": null,
+"name": "Laguna",
+"address": "Segedinski put 88a",
+"city": "Subotica",
+"lat": 46.102547,
+"lon": 19.710935,
+"osm_id": null
+},
+{
+"chain": "laguna",
+"format": null,
+"name": "Laguna",
+"address": "Autoput za Novi sad 124-126",
+"city": "Zemun",
+"lat": 44.867777,
+"lon": 20.346267,
+"osm_id": null
+},
+{
+"chain": "laguna",
+"format": null,
+"name": "Laguna",
+"address": "Glavna 20",
+"city": "Београд",
+"lat": 44.844019,
+"lon": 20.412016,
+"osm_id": null
+},
+{
+"chain": "laguna",
+"format": null,
+"name": "Laguna",
+"address": "Булевар Милутина Миланковића 86c",
+"city": "Београд",
+"lat": 44.809334,
+"lon": 20.414284,
+"osm_id": null
+},
+{
+"chain": "laguna",
+"format": null,
 "name": "Лагуна",
 "address": "Кнеза Михаила 48",
 "city": "Београд",
@@ -15778,6 +16958,16 @@
 "lat": 44.802605,
 "lon": 20.481646,
 "osm_id": "n14052395554"
+},
+{
+"chain": "laguna",
+"format": null,
+"name": "Laguna",
+"address": "Omladinska",
+"city": "Краљево",
+"lat": 43.724617,
+"lon": 20.684871,
+"osm_id": null
 },
 {
 "chain": "laguna",
@@ -16688,6 +17878,16 @@
 "lat": 43.934028,
 "lon": 21.383176,
 "osm_id": "w1082498959"
+},
+{
+"chain": "lidl",
+"format": null,
+"name": "Lidl",
+"address": "58 Somborski put",
+"city": "Subotica",
+"lat": 46.091713,
+"lon": 19.648329,
+"osm_id": null
 },
 {
 "chain": "lidl",
@@ -18832,6 +20032,16 @@
 {
 "chain": "lilly",
 "format": null,
+"name": "Lilly Drogerie",
+"address": "Miloša Velikog 52",
+"city": "Kraljevo",
+"lat": 43.722225,
+"lon": 20.691015,
+"osm_id": null
+},
+{
+"chain": "lilly",
+"format": null,
 "name": "Apoteka Lilly Drogerie",
 "address": "Vidovdanska 100",
 "city": "Kruševac",
@@ -18942,6 +20152,16 @@
 {
 "chain": "lilly",
 "format": null,
+"name": "Lilly Drogerie",
+"address": "Puškinova 16",
+"city": "Novi Sad",
+"lat": 45.245605,
+"lon": 19.831954,
+"osm_id": null
+},
+{
+"chain": "lilly",
+"format": null,
 "name": "Apoteka Lilly Drogerie",
 "address": "Vožda Karađorđa 1",
 "city": "Paraćin",
@@ -19017,6 +20237,16 @@
 "city": "Sremčica",
 "lat": 44.677029,
 "lon": 20.390153,
+"osm_id": null
+},
+{
+"chain": "lilly",
+"format": null,
+"name": "Lilly",
+"address": "14, Svetosavska",
+"city": "Stara Pazova",
+"lat": 44.994286,
+"lon": 20.151625,
 "osm_id": null
 },
 {
@@ -19212,6 +20442,16 @@
 {
 "chain": "lilly",
 "format": null,
+"name": "Lilly drogerie",
+"address": "Улица Милоша Обреновића 144",
+"city": "Обреновац",
+"lat": 44.654266,
+"lon": 20.203661,
+"osm_id": null
+},
+{
+"chain": "lilly",
+"format": null,
 "name": "Lilly",
 "address": "Трг слободе 2",
 "city": "Суботица",
@@ -19338,16 +20578,6 @@
 "lat": 43.32081,
 "lon": 21.917161,
 "osm_id": "n13650654701"
-},
-{
-"chain": "matijevic",
-"format": null,
-"name": "Matijević",
-"address": "Булевар деспота Стефана 128",
-"city": "",
-"lat": 44.81727,
-"lon": 20.485315,
-"osm_id": "n14531509701"
 },
 {
 "chain": "matijevic",
@@ -19878,6 +21108,16 @@
 "lat": 45.483984,
 "lon": 20.551869,
 "osm_id": "n14415634303"
+},
+{
+"chain": "matijevic",
+"format": null,
+"name": "Матијевић",
+"address": "Булевар деспота Стефана 128",
+"city": "",
+"lat": 44.81727,
+"lon": 20.485315,
+"osm_id": "n14531509701"
 },
 {
 "chain": "matijevic",
@@ -23993,6 +25233,56 @@
 "chain": "maxi",
 "format": "Maxi",
 "name": "Maxi",
+"address": "Kneza Mihaila 33/F",
+"city": "Aranđelovac",
+"lat": 44.306087,
+"lon": 20.568199,
+"osm_id": null
+},
+{
+"chain": "maxi",
+"format": "Maxi",
+"name": "Maxi",
+"address": "Zelena bb",
+"city": "Becej",
+"lat": 45.612507,
+"lon": 20.047466,
+"osm_id": null
+},
+{
+"chain": "maxi",
+"format": "Maxi",
+"name": "Maxi",
+"address": "Kružni put 2b",
+"city": "Belgrade",
+"lat": 44.724388,
+"lon": 20.607922,
+"osm_id": null
+},
+{
+"chain": "maxi",
+"format": "Maxi",
+"name": "Maxi",
+"address": "Šejkina bb",
+"city": "Beograd",
+"lat": 44.798439,
+"lon": 20.528055,
+"osm_id": null
+},
+{
+"chain": "maxi",
+"format": "Maxi",
+"name": "Maxi",
+"address": "Milinka Kušića 54",
+"city": "Ivanjica",
+"lat": 43.582478,
+"lon": 20.227718,
+"osm_id": null
+},
+{
+"chain": "maxi",
+"format": "Maxi",
+"name": "Maxi",
 "address": "Књажевачка",
 "city": "Niš",
 "lat": 43.329586,
@@ -24008,6 +25298,16 @@
 "lat": 43.561576,
 "lon": 19.536911,
 "osm_id": "n4010633220"
+},
+{
+"chain": "maxi",
+"format": "Maxi",
+"name": "Maxi",
+"address": "Trg Koste Trifkovića 8",
+"city": "Sombor",
+"lat": 45.772846,
+"lon": 19.111951,
+"osm_id": null
 },
 {
 "chain": "maxi",
@@ -24038,6 +25338,16 @@
 "lat": 44.751098,
 "lon": 20.480742,
 "osm_id": "n6328616482"
+},
+{
+"chain": "maxi",
+"format": "Maxi",
+"name": "Maxi",
+"address": "Kralja Petra 101 Backa Palanka 21400",
+"city": "Бачка Паланка",
+"lat": 45.249653,
+"lon": 19.39984,
+"osm_id": null
 },
 {
 "chain": "maxi",
@@ -24462,6 +25772,16 @@
 {
 "chain": "maxi",
 "format": "Shop and Go",
+"name": "Shop & Go",
+"address": "Zaplanjska 35",
+"city": "Београд",
+"lat": 44.777405,
+"lon": 20.488568,
+"osm_id": null
+},
+{
+"chain": "maxi",
+"format": "Shop and Go",
 "name": "Shop&Go",
 "address": "Љуба Вучковића 3",
 "city": "Београд",
@@ -24638,6 +25958,16 @@
 "lat": 44.639026,
 "lon": 20.520748,
 "osm_id": "w679769736"
+},
+{
+"chain": "maxi",
+"format": "Maxi",
+"name": "Maxi",
+"address": "Trg Heroja 37",
+"city": "Смедеревска Паланка",
+"lat": 44.368145,
+"lon": 20.956352,
+"osm_id": null
 },
 {
 "chain": "maxi",
@@ -24862,6 +26192,16 @@
 {
 "chain": "medius-nova-pazova",
 "format": null,
+"name": "Medius",
+"address": "Šangajska 89/B",
+"city": "Земун",
+"lat": 44.89982,
+"lon": 20.256694,
+"osm_id": null
+},
+{
+"chain": "medius-nova-pazova",
+"format": null,
 "name": "MEDIUS",
 "address": "",
 "city": "Стара Пазова",
@@ -24932,12 +26272,32 @@
 {
 "chain": "metro",
 "format": null,
+"name": "Metro",
+"address": "Severna transverzala 19, 15000 Šabac",
+"city": "",
+"lat": 44.782869,
+"lon": 19.679605,
+"osm_id": null
+},
+{
+"chain": "metro",
+"format": null,
 "name": "Metro Strela",
 "address": "",
 "city": "",
 "lat": 44.864564,
 "lon": 20.660089,
 "osm_id": "n8371890240"
+},
+{
+"chain": "metro",
+"format": null,
+"name": "Metro",
+"address": "Segedinski put 142",
+"city": "Subotica",
+"lat": 46.102953,
+"lon": 19.72644,
+"osm_id": null
 },
 {
 "chain": "metro",
@@ -26963,6 +28323,16 @@
 "chain": "planeta-sport",
 "format": null,
 "name": "Planeta Sport",
+"address": "Bulevar kralja Aleksandra 105",
+"city": "Beograd",
+"lat": 44.802639,
+"lon": 20.486659,
+"osm_id": null
+},
+{
+"chain": "planeta-sport",
+"format": null,
+"name": "Planeta Sport",
 "address": "Књаза Милоша 212",
 "city": "Аранђеловац",
 "lat": 44.307339,
@@ -26983,11 +28353,51 @@
 "chain": "planeta-sport",
 "format": null,
 "name": "Planeta Sport",
+"address": "Zaplanjska 32",
+"city": "Београд",
+"lat": 44.775124,
+"lon": 20.490345,
+"osm_id": null
+},
+{
+"chain": "planeta-sport",
+"format": null,
+"name": "Planeta Sport",
+"address": "Улица Кнеза Михаила 21",
+"city": "Београд",
+"lat": 44.816654,
+"lon": 20.458197,
+"osm_id": null
+},
+{
+"chain": "planeta-sport",
+"format": null,
+"name": "Planeta Sport",
+"address": "Улица Данила Киша 12",
+"city": "Бечеј",
+"lat": 45.615662,
+"lon": 20.047076,
+"osm_id": null
+},
+{
+"chain": "planeta-sport",
+"format": null,
+"name": "Planeta Sport",
 "address": "Алберта Ајнштајна 4",
 "city": "Бор",
 "lat": 44.059018,
 "lon": 22.105082,
 "osm_id": "n13476839569"
+},
+{
+"chain": "planeta-sport",
+"format": null,
+"name": "Planeta Sport",
+"address": "Kralja Aleksandra I Karađorđevića 12",
+"city": "Зрењанин",
+"lat": 45.379936,
+"lon": 20.392925,
+"osm_id": null
 },
 {
 "chain": "planeta-sport",
@@ -27008,6 +28418,66 @@
 "lat": 44.010638,
 "lon": 20.915395,
 "osm_id": "n11149742096"
+},
+{
+"chain": "planeta-sport",
+"format": null,
+"name": "Planeta Sport",
+"address": "Trg srpskih ratnika 18",
+"city": "Краљево",
+"lat": 43.724072,
+"lon": 20.686715,
+"osm_id": null
+},
+{
+"chain": "planeta-sport",
+"format": null,
+"name": "Planeta Sport",
+"address": "Ulica AVNOJ-a, Lamela J",
+"city": "Нови Пазар",
+"lat": 43.142559,
+"lon": 20.517612,
+"osm_id": null
+},
+{
+"chain": "planeta-sport",
+"format": null,
+"name": "Planeta Sport",
+"address": "Branka Radičevića 44",
+"city": "Пријепоље",
+"lat": 43.388773,
+"lon": 19.646736,
+"osm_id": null
+},
+{
+"chain": "planeta-sport",
+"format": null,
+"name": "Planeta Sport",
+"address": "Prvog srpskog ustanka 102",
+"city": "Смедеревска Паланка",
+"lat": 44.364868,
+"lon": 20.959803,
+"osm_id": null
+},
+{
+"chain": "planeta-sport",
+"format": null,
+"name": "Planeta Sport",
+"address": "Улица Краља Петра I Карађорђевића 30",
+"city": "Сомбор",
+"lat": 45.772312,
+"lon": 19.115977,
+"osm_id": null
+},
+{
+"chain": "planeta-sport",
+"format": null,
+"name": "Planeta Sport",
+"address": "Улица Димитрија Туцовића 62",
+"city": "Ужице",
+"lat": 43.855972,
+"lon": 19.840471,
+"osm_id": null
 },
 {
 "chain": "podunavlje",
@@ -27258,6 +28728,26 @@
 "lat": 45.468373,
 "lon": 19.457674,
 "osm_id": "w671926548"
+},
+{
+"chain": "podunavlje",
+"format": null,
+"name": "Podunavlje Kalos",
+"address": "Vukice Mitrović 2",
+"city": "Бачка Паланка",
+"lat": 45.244164,
+"lon": 19.401639,
+"osm_id": null
+},
+{
+"chain": "podunavlje",
+"format": null,
+"name": "Podunavlje ad",
+"address": "Jugoslovenske Armije 42",
+"city": "Бачка Паланка",
+"lat": 45.247753,
+"lon": 19.386808,
+"osm_id": null
 },
 {
 "chain": "podunavlje",
@@ -27778,6 +29268,16 @@
 "lat": 44.818283,
 "lon": 20.37509,
 "osm_id": "n7114419642"
+},
+{
+"chain": "qvattro-company",
+"format": null,
+"name": "Сунце Маркет",
+"address": "☀️",
+"city": "Belgrade",
+"lat": 44.820789,
+"lon": 20.464923,
+"osm_id": null
 },
 {
 "chain": "ric",
@@ -28570,6 +30070,26 @@
 "osm_id": "w262581892"
 },
 {
+"chain": "sumadija",
+"format": null,
+"name": "Sumadija Market 25",
+"address": "Triše Kaclerovića 27a",
+"city": "Београд",
+"lat": 44.786366,
+"lon": 20.471698,
+"osm_id": null
+},
+{
+"chain": "sumadija",
+"format": null,
+"name": "Sumadija Market 40",
+"address": "",
+"city": "Београд",
+"lat": 44.788311,
+"lon": 20.509106,
+"osm_id": null
+},
+{
 "chain": "tehnomanija",
 "format": null,
 "name": "Tehnomanija",
@@ -29032,6 +30552,16 @@
 {
 "chain": "tehnomanija",
 "format": null,
+"name": "Tehnomanija",
+"address": "Durmitorska 2",
+"city": "Belgrade",
+"lat": 44.801693,
+"lon": 20.451516,
+"osm_id": null
+},
+{
+"chain": "tehnomanija",
+"format": null,
 "name": "Техноманија",
 "address": "Књаза Милоша 11",
 "city": "Алексинац",
@@ -29048,6 +30578,36 @@
 "lat": 44.796294,
 "lon": 20.489463,
 "osm_id": "n5870638187"
+},
+{
+"chain": "tehnomanija",
+"format": null,
+"name": "Tehnomanija",
+"address": "Dr Agostina Neta 3",
+"city": "Београд",
+"lat": 44.80373,
+"lon": 20.404286,
+"osm_id": null
+},
+{
+"chain": "tehnomanija",
+"format": null,
+"name": "Tehnomanija",
+"address": "Студентски трг 4",
+"city": "Београд",
+"lat": 44.818546,
+"lon": 20.458408,
+"osm_id": null
+},
+{
+"chain": "tehnomanija",
+"format": null,
+"name": "Tehnomanija",
+"address": "TC Ušće, Bulevar Mihajla Pupina 4",
+"city": "Београд",
+"lat": 44.815369,
+"lon": 20.437659,
+"osm_id": null
 },
 {
 "chain": "tehnomanija",
@@ -29098,6 +30658,36 @@
 "lat": 43.313698,
 "lon": 21.934682,
 "osm_id": "w280889724"
+},
+{
+"chain": "tehnomanija",
+"format": null,
+"name": "Tehnomanija",
+"address": "Bulevar vojvode Stepe 36",
+"city": "Нови Сад",
+"lat": 45.257917,
+"lon": 19.800572,
+"osm_id": null
+},
+{
+"chain": "tehnomanija",
+"format": null,
+"name": "Tehnomanija",
+"address": "Зрењанински пут 103Б",
+"city": "Палилула",
+"lat": 44.864708,
+"lon": 20.475851,
+"osm_id": null
+},
+{
+"chain": "tehnomanija",
+"format": null,
+"name": "Tehnomanija",
+"address": "Banjička 3 lokal 1.7, Banjička 3",
+"city": "Ужице",
+"lat": 43.848314,
+"lon": 19.852827,
+"osm_id": null
 },
 {
 "chain": "tekijanka",
@@ -29298,6 +30888,16 @@
 "lat": 43.830475,
 "lon": 21.958569,
 "osm_id": "n13305543940"
+},
+{
+"chain": "tekijanka",
+"format": null,
+"name": "Tekijanka",
+"address": "Kneza Mihajla Obrenović 3/13",
+"city": "Кладово",
+"lat": 44.611422,
+"lon": 22.609279,
+"osm_id": null
 },
 {
 "chain": "tekijanka",
@@ -31202,12 +32802,102 @@
 {
 "chain": "univerexport",
 "format": null,
+"name": "Univerexport",
+"address": "Majora Zorana Radosavljevića 46",
+"city": "Batajnica",
+"lat": 44.903872,
+"lon": 20.278296,
+"osm_id": null
+},
+{
+"chain": "univerexport",
+"format": null,
+"name": "Univerexport",
+"address": "Auto-put za Novi Sad 124-126",
+"city": "Belgrade",
+"lat": 44.868153,
+"lon": 20.347061,
+"osm_id": null
+},
+{
+"chain": "univerexport",
+"format": null,
 "name": "UniverExport",
 "address": "Ђорђа Никшића Јохана 33",
 "city": "Novi Sad",
 "lat": 45.258252,
 "lon": 19.807187,
 "osm_id": "n11736545956"
+},
+{
+"chain": "univerexport",
+"format": null,
+"name": "Univerexport",
+"address": "Stevana Milovanova BB",
+"city": "Novi Sad",
+"lat": 45.258438,
+"lon": 19.852854,
+"osm_id": null
+},
+{
+"chain": "univerexport",
+"format": null,
+"name": "Univerexport",
+"address": "Nikole Pašića 25",
+"city": "Novi Sad",
+"lat": 45.258537,
+"lon": 19.846047,
+"osm_id": null
+},
+{
+"chain": "univerexport",
+"format": null,
+"name": "Univerexport",
+"address": "Rumenački put 29",
+"city": "Novi Sad",
+"lat": 45.269585,
+"lon": 19.8089,
+"osm_id": null
+},
+{
+"chain": "univerexport",
+"format": null,
+"name": "Univerexport",
+"address": "Rumenački put 29",
+"city": "Novi Sad",
+"lat": 45.274435,
+"lon": 19.802042,
+"osm_id": null
+},
+{
+"chain": "univerexport",
+"format": null,
+"name": "Univerexport",
+"address": "Sentandrejski put 165",
+"city": "Novi Sad",
+"lat": 45.286692,
+"lon": 19.825644,
+"osm_id": null
+},
+{
+"chain": "univerexport",
+"format": null,
+"name": "Univerexport",
+"address": "Svetosavska 110",
+"city": "Stara Pazova",
+"lat": 44.985672,
+"lon": 20.169653,
+"osm_id": null
+},
+{
+"chain": "univerexport",
+"format": null,
+"name": "Univerexport",
+"address": "Kralja Petra I Karađorđevića",
+"city": "Stara Pazova",
+"lat": 44.986477,
+"lon": 20.157829,
+"osm_id": null
 },
 {
 "chain": "univerexport",
@@ -31273,6 +32963,16 @@
 "chain": "univerexport",
 "format": null,
 "name": "Univerexport",
+"address": "Omladinski trg 17",
+"city": "Вршац",
+"lat": 45.117542,
+"lon": 21.310652,
+"osm_id": null
+},
+{
+"chain": "univerexport",
+"format": null,
+"name": "Univerexport",
 "address": "Југ Богдана 25",
 "city": "Инђија",
 "lat": 45.047122,
@@ -31313,6 +33013,16 @@
 "chain": "univerexport",
 "format": null,
 "name": "Univerexport",
+"address": "Miloša Velikog 76a",
+"city": "Кикинда",
+"lat": 45.820541,
+"lon": 20.475176,
+"osm_id": null
+},
+{
+"chain": "univerexport",
+"format": null,
+"name": "Univerexport",
 "address": "ЈНА 6",
 "city": "Ковин",
 "lat": 44.740602,
@@ -31343,11 +33053,41 @@
 "chain": "univerexport",
 "format": null,
 "name": "Univerexport",
+"address": "Kralja Petra I bb",
+"city": "Нови Сад",
+"lat": 45.305069,
+"lon": 19.943183,
+"osm_id": null
+},
+{
+"chain": "univerexport",
+"format": null,
+"name": "Univerexport",
+"address": "Улица Иришка 1",
+"city": "Рума",
+"lat": 45.008762,
+"lon": 19.831701,
+"osm_id": null
+},
+{
+"chain": "univerexport",
+"format": null,
+"name": "Univerexport",
 "address": "Новосадска 531g",
 "city": "Темерин",
 "lat": 45.42115,
 "lon": 19.892821,
 "osm_id": "n13106068194"
+},
+{
+"chain": "univerexport",
+"format": null,
+"name": "Univerexport",
+"address": "Narodnog fronta bb",
+"city": "Темерин",
+"lat": 45.415287,
+"lon": 19.895551,
+"osm_id": null
 },
 {
 "chain": "uspon",
@@ -31672,6 +33412,36 @@
 {
 "chain": "yuhor",
 "format": null,
+"name": "Yuhor dućan",
+"address": "Koste Glavinića 2b",
+"city": "Belgrade",
+"lat": 44.79575,
+"lon": 20.44362,
+"osm_id": null
+},
+{
+"chain": "yuhor",
+"format": null,
+"name": "YUHOR",
+"address": "Kablovska bb",
+"city": "Jagodina",
+"lat": 43.977898,
+"lon": 21.277381,
+"osm_id": null
+},
+{
+"chain": "yuhor",
+"format": null,
+"name": "YUHOR",
+"address": "Kablovska bb",
+"city": "Jagodina",
+"lat": 43.971441,
+"lon": 21.291219,
+"osm_id": null
+},
+{
+"chain": "yuhor",
+"format": null,
 "name": "Yuhor Dućan",
 "address": "Булевар краља Александра",
 "city": "Topola",
@@ -31718,5 +33488,15 @@
 "lat": 45.130556,
 "lon": 20.070546,
 "osm_id": "w1419645020"
+},
+{
+"chain": "zam",
+"format": null,
+"name": "Zam",
+"address": "Zeleznicka",
+"city": "Valjevo",
+"lat": 44.273884,
+"lon": 19.886074,
+"osm_id": null
 }
 ]
