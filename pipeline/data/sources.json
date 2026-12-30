@@ -1318,5 +1318,61 @@
    "VRSTA_CENOVNIKA"
   ],
   "delimiter": ";"
+ },
+ {
+  "dataset_id": "6ad4c219024e6f2e2b3576dd",
+  "dataset": "Ценовници производа према Правилнику о условима, садржају и начину објављивања ценовника - Aksa d.o.o",
+  "org_id": "69f1bb54159cb0f7c8cd2d14",
+  "org": "Aksa d.o.o",
+  "resource_id": "97e9893b-f995-40d4-be19-5707e4631872",
+  "url": "https://aksa.keprom.rs/cene_proizvoda_aksa.csv",
+  "last_modified": "2026-11-17T10:32:17.599000+00:00",
+  "columns": [
+   "KATEGORIJA",
+   "NAZIV KATEGORIJE",
+   "Naziv proizvoda",
+   "Robna marka",
+   "Barkod proizvoda",
+   "Jedinica mere",
+   "Naziv trgovca - formata",
+   "Datum cenovnika",
+   "Redovna cena",
+   "Cena po jedinici mere",
+   "Snižena cena",
+   "Datum početka sniženja",
+   "Datum kraja sniženja",
+   "Stopa PDV",
+   "VRSTA_CENOVNIKA"
+  ],
+  "delimiter": ";",
+  "failing_since": "2026-12-30"
+ },
+ {
+  "dataset_id": "68f1db0682d3fdfbdceeabcb",
+  "dataset": " Ценовници производа према Правилнику о условима, садржају и начину објављивања ценовника - Leon Conditors DOO",
+  "org_id": "68f0ac8976c7b843748ee027",
+  "org": "Leon Conditors DOO",
+  "resource_id": "893df1b6-c7ae-4a3a-8c1d-98bc45b7684a",
+  "url": "https://www.leon.co.rs/cenovnik/cene-proizvoda-leon.csv",
+  "last_modified": "2026-10-22T07:44:45.355000+00:00",
+  "columns": [
+   "KATEGORIJA",
+   "NAZIV KATEGORIJE",
+   "Naziv proizvoda",
+   "Robna marka",
+   "Barkod proizvoda",
+   "Jedinica mere",
+   "Naziv trgovca - formata",
+   "Datum cenovnika",
+   "Redovna cena",
+   "Cena po jedinici mere",
+   "Snižena cena",
+   "Datum početka sniženja",
+   "Datum kraja sniženja",
+   "Stopa PDV",
+   "VRSTA_CENOVNIKA"
+  ],
+  "delimiter": ";",
+  "failing_since": "2026-12-30"
  }
 ]
