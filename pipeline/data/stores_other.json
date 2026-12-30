@@ -73,6 +73,14 @@
 },
 {
 "kind": "apoteka",
+"name": "Dion Pharma",
+"address": "Mare Lončar 2",
+"city": "Прешево",
+"lat": 42.304445,
+"lon": 21.652402
+},
+{
+"kind": "apoteka",
 "name": "Apoteka Dr.Max",
 "address": "15.novembra 121, lokal 6",
 "city": "Preševo",
@@ -560,6 +568,14 @@
 "lon": 21.768438
 },
 {
+"kind": "drogerija",
+"name": "Parfimerija \"White - Star\"",
+"address": "Улица Карађорђа Петровића 215",
+"city": "Бујановац",
+"lat": 42.462175,
+"lon": 21.769211
+},
+{
 "kind": "apoteka",
 "name": "Apoteka Beladona",
 "address": "Karađorđa Petrovića 312",
@@ -680,6 +696,14 @@
 "lon": 21.905056
 },
 {
+"kind": "voce",
+"name": "Voce Promet",
+"address": "Rodoljuba Colakovica 43",
+"city": "Врање",
+"lat": 42.529301,
+"lon": 21.903007
+},
+{
 "kind": "apoteka",
 "name": "Apoteka Lek",
 "address": "Partizanski put 53/1",
@@ -792,6 +816,14 @@
 "lon": 21.90905
 },
 {
+"kind": "apoteka",
+"name": "Ruska Apoteka Tajne Sibira",
+"address": "Kralja Stefana Prvovenčanog 185",
+"city": "Врање",
+"lat": 42.548212,
+"lon": 21.899675
+},
+{
 "kind": "market",
 "name": "",
 "address": "",
@@ -886,6 +918,14 @@
 "city": "",
 "lat": 42.551625,
 "lon": 21.910626
+},
+{
+"kind": "drogerija",
+"name": "Parfimerija Kristabell",
+"address": "Kralja Stefana Prvovenčanog 156",
+"city": "Врање",
+"lat": 42.55168,
+"lon": 21.898758
 },
 {
 "kind": "market",
@@ -1062,6 +1102,14 @@
 "city": "",
 "lat": 42.554276,
 "lon": 21.900808
+},
+{
+"kind": "pekara",
+"name": "pekara SLAVENS",
+"address": "Kneza Miloša 9",
+"city": "Врање",
+"lat": 42.554298,
+"lon": 21.897564
 },
 {
 "kind": "pekara",
@@ -1449,6 +1497,14 @@
 },
 {
 "kind": "apoteka",
+"name": "Apoteka Kršenković",
+"address": "Улица Димитрија Туцовића 98",
+"city": "Ужице",
+"lat": 42.749031,
+"lon": 21.964416
+},
+{
+"kind": "apoteka",
 "name": "Apoteka Farmedik",
 "address": "Crna trava bb",
 "city": "Crna Trava",
@@ -1648,6 +1704,14 @@
 "lon": 21.739983
 },
 {
+"kind": "pekara",
+"name": "Piterija & Pekara 5 Plus",
+"address": "Cara Dušana",
+"city": "Лебане",
+"lat": 42.91946,
+"lon": 21.738635
+},
+{
 "kind": "market",
 "name": "Brza Hrana Monna",
 "address": "",
@@ -1798,6 +1862,14 @@
 "city": "",
 "lat": 42.963997,
 "lon": 22.12691
+},
+{
+"kind": "pekara",
+"name": "Pekara Žito",
+"address": "Dušanova 32",
+"city": "Власотинце",
+"lat": 42.964046,
+"lon": 22.12649
 },
 {
 "kind": "mesara",
@@ -2352,6 +2424,14 @@
 "lon": 21.924284
 },
 {
+"kind": "apoteka",
+"name": "Apoteka Sadovic",
+"address": "Omladinska",
+"city": "Тутин",
+"lat": 42.989334,
+"lon": 20.33615
+},
+{
 "kind": "tehnika",
 "name": "Бели лабуд",
 "address": "",
@@ -2633,6 +2713,14 @@
 },
 {
 "kind": "apoteka",
+"name": "Apoteka Ana",
+"address": "Prvomajska bb",
+"city": "Лесковац",
+"lat": 42.994528,
+"lon": 21.935131
+},
+{
+"kind": "apoteka",
 "name": "",
 "address": "",
 "city": "",
@@ -2672,6 +2760,14 @@
 "lon": 21.945557
 },
 {
+"kind": "market",
+"name": "Abc trgovina",
+"address": "Kralja Petra Prvog br.2",
+"city": "Лесковац",
+"lat": 42.996141,
+"lon": 21.955797
+},
+{
 "kind": "apoteka",
 "name": "Apoteka Medika",
 "address": "Bulevar oslobođenja 162A",
@@ -2697,11 +2793,27 @@
 },
 {
 "kind": "apoteka",
+"name": "Apoteka Sveti Sava",
+"address": "Bulevar Oslobodjenja 22",
+"city": "Лесковац",
+"lat": 42.996338,
+"lon": 21.949469
+},
+{
+"kind": "apoteka",
 "name": "Apoteka Belmedik centar",
 "address": "Bulevar oslobođenja 46",
 "city": "Leskovac",
 "lat": 42.996357,
 "lon": 21.950007
+},
+{
+"kind": "pekara",
+"name": "Pekara Badem",
+"address": "Bulevar Oslobodjenja 25",
+"city": "Лесковац",
+"lat": 42.996464,
+"lon": 21.945682
 },
 {
 "kind": "apoteka",
@@ -3177,11 +3289,27 @@
 },
 {
 "kind": "apoteka",
+"name": "Bioteka Holistika - Ruska Apoteka",
+"address": "Balkanska",
+"city": "Димитровград",
+"lat": 43.013853,
+"lon": 22.772701
+},
+{
+"kind": "apoteka",
 "name": "Apoteka Snežana",
 "address": "Balkanska 59",
 "city": "Dimitrovgrad",
 "lat": 43.014191,
 "lon": 22.774222
+},
+{
+"kind": "pekara",
+"name": "Butik peciva Ogi#Pekara Ogi Dimitrovgrad",
+"address": "Balkanska 55",
+"city": "Димитровград",
+"lat": 43.014214,
+"lon": 22.774639
 },
 {
 "kind": "apoteka",
@@ -3294,6 +3422,14 @@
 "city": "",
 "lat": 43.050954,
 "lon": 20.387011
+},
+{
+"kind": "market",
+"name": "FN Market",
+"address": "Ratka Pavlovića 70",
+"city": "Бабушница",
+"lat": 43.06127,
+"lon": 22.418692
 },
 {
 "kind": "pekara",
@@ -3430,6 +3566,14 @@
 "city": "",
 "lat": 43.120626,
 "lon": 21.257032
+},
+{
+"kind": "pekara",
+"name": "Flori pekara",
+"address": "Кеј Скопских Жртава 233",
+"city": "Нови Пазар",
+"lat": 43.123629,
+"lon": 20.500084
 },
 {
 "kind": "market",
@@ -3750,6 +3894,14 @@
 "city": "",
 "lat": 43.137792,
 "lon": 21.271024
+},
+{
+"kind": "apoteka",
+"name": "Apoteka L-Zanapharm",
+"address": "Mitrovačka 48a",
+"city": "Нови Пазар",
+"lat": 43.137838,
+"lon": 20.509382
 },
 {
 "kind": "kuca",
@@ -4144,6 +4296,14 @@
 "lon": 21.271479
 },
 {
+"kind": "mesara",
+"name": "Mesara Beko Novi Pazar",
+"address": "Stevana Nemanje 16",
+"city": "Нови Пазар",
+"lat": 43.141727,
+"lon": 20.518371
+},
+{
 "kind": "apoteka",
 "name": "Apoteka Bosfor",
 "address": "Kej 12 Srpske brigade 1",
@@ -4190,6 +4350,14 @@
 "city": "Novi Pazar",
 "lat": 43.142306,
 "lon": 20.516545
+},
+{
+"kind": "pekara",
+"name": "Pekara alisa pek",
+"address": "sjenicka",
+"city": "Нови Пазар",
+"lat": 43.142565,
+"lon": 20.511189
 },
 {
 "kind": "market",
@@ -4305,6 +4473,14 @@
 },
 {
 "kind": "pekara",
+"name": "Poslastičarnica Hani",
+"address": "Moskovska 11",
+"city": "Нови Пазар",
+"lat": 43.145584,
+"lon": 20.521952
+},
+{
+"kind": "pekara",
 "name": "Torte Sani",
 "address": "Иванча 103",
 "city": "Novi Pazar",
@@ -4350,6 +4526,14 @@
 "city": "Novi Pazar",
 "lat": 43.147494,
 "lon": 20.52074
+},
+{
+"kind": "pekara",
+"name": "Pekara flora",
+"address": "Save Kovačevića bb",
+"city": "Нови Пазар",
+"lat": 43.147839,
+"lon": 20.528794
 },
 {
 "kind": "tehnika",
@@ -4406,6 +4590,14 @@
 "city": "",
 "lat": 43.14917,
 "lon": 22.591864
+},
+{
+"kind": "pekara",
+"name": "Kafe Poslastičara Rekord",
+"address": "Улица Момчила Милутиновића 6",
+"city": "Пирот",
+"lat": 43.150322,
+"lon": 22.589611
 },
 {
 "kind": "apoteka",
@@ -4497,6 +4689,14 @@
 },
 {
 "kind": "apoteka",
+"name": "Apoteka Mitić",
+"address": "Dragoševa",
+"city": "Пирот",
+"lat": 43.156799,
+"lon": 22.586723
+},
+{
+"kind": "apoteka",
 "name": "Apoteka Antić",
 "address": "Lava Tolstoja 1b",
 "city": "Pirot",
@@ -4544,6 +4744,14 @@
 "lon": 22.564286
 },
 {
+"kind": "pekara",
+"name": "Poslastičarnica Bombica",
+"address": "Peta 1 Pirot",
+"city": "Пирот",
+"lat": 43.15852,
+"lon": 22.564264
+},
+{
 "kind": "apoteka",
 "name": "Maelia",
 "address": "",
@@ -4558,6 +4766,14 @@
 "city": "",
 "lat": 43.158781,
 "lon": 22.587535
+},
+{
+"kind": "pekara",
+"name": "Poslastičarnica Mladost",
+"address": "Улица Николе Пашића",
+"city": "Пирот",
+"lat": 43.159615,
+"lon": 22.589083
 },
 {
 "kind": "apoteka",
@@ -5480,6 +5696,14 @@
 "lon": 21.588544
 },
 {
+"kind": "pekara",
+"name": "Pekara MINA",
+"address": "Улица Југ-Богданова 134",
+"city": "Прокупље",
+"lat": 43.233917,
+"lon": 21.586546
+},
+{
 "kind": "market",
 "name": "Кинеска робна кућа",
 "address": "",
@@ -5568,6 +5792,14 @@
 "lon": 21.852487
 },
 {
+"kind": "apoteka",
+"name": "Apoteka Neven Malošište",
+"address": "Трг Светог Илије 10",
+"city": "Дољевац",
+"lat": 43.238298,
+"lon": 21.852269
+},
+{
 "kind": "market",
 "name": "Невен",
 "address": "",
@@ -5606,6 +5838,14 @@
 "city": "",
 "lat": 43.239465,
 "lon": 21.60181
+},
+{
+"kind": "apoteka",
+"name": "Apoteka Djordjevic",
+"address": "Улица Ратка Павловића 179",
+"city": "Прокупље",
+"lat": 43.239567,
+"lon": 21.602179
 },
 {
 "kind": "apoteka",
@@ -5688,6 +5928,22 @@
 "lon": 21.604389
 },
 {
+"kind": "market",
+"name": "Str Leca",
+"address": "Улица Озренска 11",
+"city": "Прокупље",
+"lat": 43.243212,
+"lon": 21.593672
+},
+{
+"kind": "pekara",
+"name": "Pekara'OLIMP'",
+"address": "Улица Ђуревачка 23",
+"city": "Прокупље",
+"lat": 43.243748,
+"lon": 21.609911
+},
+{
 "kind": "apoteka",
 "name": "Fili",
 "address": "",
@@ -5702,6 +5958,14 @@
 "city": "Prokuplje",
 "lat": 43.246799,
 "lon": 21.597065
+},
+{
+"kind": "apoteka",
+"name": "VUKAN AGRO Apoteka",
+"address": "Jug Bogdanovac bb",
+"city": "Merosina",
+"lat": 43.258194,
+"lon": 21.648445
 },
 {
 "kind": "apoteka",
@@ -5798,6 +6062,14 @@
 "city": "",
 "lat": 43.272098,
 "lon": 20.001793
+},
+{
+"kind": "mesara",
+"name": "Mesara Mahmutović",
+"address": "M8",
+"city": "Сјеница",
+"lat": 43.272194,
+"lon": 20.006393
 },
 {
 "kind": "market",
@@ -5942,6 +6214,14 @@
 "city": "",
 "lat": 43.273201,
 "lon": 20.003983
+},
+{
+"kind": "pekara",
+"name": "Kobra Poslasticara",
+"address": "Save Kovačevića bb",
+"city": "Сјеница",
+"lat": 43.273331,
+"lon": 20.002412
 },
 {
 "kind": "market",
@@ -6118,6 +6398,14 @@
 "city": "",
 "lat": 43.280127,
 "lon": 19.994044
+},
+{
+"kind": "pekara",
+"name": "Pekara Cik",
+"address": "Улица Игора Никића 50А",
+"city": "Рашка",
+"lat": 43.280243,
+"lon": 20.624119
 },
 {
 "kind": "market",
@@ -6536,6 +6824,14 @@
 "lon": 21.904863
 },
 {
+"kind": "pekara",
+"name": "Pekara Jovca",
+"address": "Bilecska",
+"city": "Ниш",
+"lat": 43.308201,
+"lon": 21.926442
+},
+{
 "kind": "apoteka",
 "name": "Apoteka Biolek",
 "address": "Bojana Mitrovića 38z",
@@ -6712,6 +7008,14 @@
 "lon": 21.900602
 },
 {
+"kind": "pekara",
+"name": "Stari Pekar",
+"address": "Bulevar Svetog cara Konstantina Rd 42g",
+"city": "Ниш",
+"lat": 43.31076,
+"lon": 21.9319
+},
+{
 "kind": "apoteka",
 "name": "Apoteka Forte",
 "address": "Njegoševa 10",
@@ -6766,6 +7070,14 @@
 "city": "",
 "lat": 43.311854,
 "lon": 21.900711
+},
+{
+"kind": "pekara",
+"name": "pekara plus",
+"address": "Njegoševa",
+"city": "Niš",
+"lat": 43.311913,
+"lon": 21.893763
 },
 {
 "kind": "pekara",
@@ -6886,6 +7198,14 @@
 "city": "Ниш",
 "lat": 43.312752,
 "lon": 21.899452
+},
+{
+"kind": "pekara",
+"name": "Pekara Mios",
+"address": "Božidarčeva 4",
+"city": "Ниш",
+"lat": 43.312754,
+"lon": 21.898024
 },
 {
 "kind": "apoteka",
@@ -7312,6 +7632,14 @@
 "lon": 21.894467
 },
 {
+"kind": "pekara",
+"name": "Pekara Mićko",
+"address": "Dimitrija Tucovića 27",
+"city": "Ниш",
+"lat": 43.315557,
+"lon": 21.876041
+},
+{
 "kind": "apoteka",
 "name": "Apoteka Astra lek",
 "address": "Obilićev Venac 119",
@@ -7528,6 +7856,14 @@
 "lon": 21.818397
 },
 {
+"kind": "voce",
+"name": "Piljara ,,LULE\"  Nis",
+"address": "Sumadijska ulica'",
+"city": "Ниш",
+"lat": 43.316641,
+"lon": 21.883432
+},
+{
 "kind": "market",
 "name": "Viva",
 "address": "",
@@ -7574,6 +7910,14 @@
 "city": "Ниш",
 "lat": 43.316704,
 "lon": 21.898182
+},
+{
+"kind": "apoteka",
+"name": "Goodwill Apoteka | Ogranak 12",
+"address": "Obilićev venac 3",
+"city": "Niš",
+"lat": 43.316753,
+"lon": 21.894085
 },
 {
 "kind": "pice",
@@ -8200,6 +8544,14 @@
 "lon": 21.924576
 },
 {
+"kind": "drogerija",
+"name": "Jasmin parfimerije",
+"address": "Византијски булевар 2",
+"city": "Ниш",
+"lat": 43.319187,
+"lon": 21.920659
+},
+{
 "kind": "tehnika",
 "name": "Vip Virtikom",
 "address": "Војводе Вука 13",
@@ -8368,6 +8720,14 @@
 "lon": 21.903033
 },
 {
+"kind": "pekara",
+"name": "Pekara Grof",
+"address": "Uroša Predića 9",
+"city": "Ниш",
+"lat": 43.320162,
+"lon": 21.913059
+},
+{
 "kind": "mesara",
 "name": "Печењара Крстић",
 "address": "",
@@ -8496,12 +8856,28 @@
 "lon": 21.89525
 },
 {
+"kind": "pice",
+"name": "Vinica Grkovic Podrum Vina i Rakije",
+"address": "Ratka Pavlovića 124",
+"city": "Ниш",
+"lat": 43.320602,
+"lon": 21.948176
+},
+{
 "kind": "kuca",
 "name": "Pet Shop",
 "address": "",
 "city": "",
 "lat": 43.320639,
 "lon": 21.915691
+},
+{
+"kind": "apoteka",
+"name": "Goodwill Apoteka - Ogranak 1",
+"address": "Vožda Karađorđa 43/a",
+"city": "Niš",
+"lat": 43.320679,
+"lon": 21.901417
 },
 {
 "kind": "mesara",
@@ -8574,6 +8950,14 @@
 "city": "Ниш",
 "lat": 43.320779,
 "lon": 21.916988
+},
+{
+"kind": "drogerija",
+"name": "Mimi Co Drogerija",
+"address": "Bulevar Nemanjića 33",
+"city": "Ниш",
+"lat": 43.32078,
+"lon": 21.916702
 },
 {
 "kind": "kuca",
@@ -8912,6 +9296,14 @@
 "lon": 21.893804
 },
 {
+"kind": "apoteka",
+"name": "Apoteka Herba Pharm",
+"address": "Sedmi juli 28",
+"city": "Ниш",
+"lat": 43.323956,
+"lon": 21.903099
+},
+{
 "kind": "market",
 "name": "Viva",
 "address": "",
@@ -9118,6 +9510,14 @@
 "city": "",
 "lat": 43.324408,
 "lon": 21.910993
+},
+{
+"kind": "pekara",
+"name": "Pekara Zoka",
+"address": "Bulevar 12. februara",
+"city": "Ниш",
+"lat": 43.324413,
+"lon": 21.889921
 },
 {
 "kind": "market",
@@ -9350,6 +9750,14 @@
 "city": "Ниш",
 "lat": 43.329328,
 "lon": 21.927551
+},
+{
+"kind": "apoteka",
+"name": "Apoteka Goodwill",
+"address": "Knjaževačka 118/A",
+"city": "Niš",
+"lat": 43.329426,
+"lon": 21.928516
 },
 {
 "kind": "market",
@@ -9598,6 +10006,14 @@
 "city": "",
 "lat": 43.337303,
 "lon": 21.912207
+},
+{
+"kind": "market",
+"name": "Supermarket Beni",
+"address": "Studenička",
+"city": "Ниш",
+"lat": 43.337311,
+"lon": 21.921329
 },
 {
 "kind": "kuca",
@@ -10582,6 +10998,14 @@
 "city": "",
 "lat": 43.458841,
 "lon": 19.82144
+},
+{
+"kind": "pekara",
+"name": "Pekara Kljajić",
+"address": "29 Novembra 111",
+"city": "Александровац",
+"lat": 43.459364,
+"lon": 21.042711
 },
 {
 "kind": "pekara",
@@ -12464,6 +12888,14 @@
 "lon": 21.126225
 },
 {
+"kind": "pekara",
+"name": "SAN pekara i poslastičara",
+"address": "Ulica Kneza Miloša bb",
+"city": "Крушевац",
+"lat": 43.574028,
+"lon": 21.341522
+},
+{
 "kind": "tehnika",
 "name": "ВД софт",
 "address": "",
@@ -12512,12 +12944,28 @@
 "lon": 21.349319
 },
 {
+"kind": "pekara",
+"name": "Poslastičarnica Anđela",
+"address": "Dositejeva",
+"city": "Крушевац",
+"lat": 43.577099,
+"lon": 21.332657
+},
+{
 "kind": "apoteka",
 "name": "Apoteka Dr.Max",
 "address": "Poručnika Božidara bb",
 "city": "Kruševac",
 "lat": 43.577146,
 "lon": 21.334816
+},
+{
+"kind": "apoteka",
+"name": "Galenska laboratorija, Zdravstvena ustanova Apoteka Kruševac",
+"address": "Улица Ћирила и Методија 34",
+"city": "Крушевац",
+"lat": 43.577312,
+"lon": 21.329472
 },
 {
 "kind": "tehnika",
@@ -12649,11 +13097,27 @@
 },
 {
 "kind": "apoteka",
+"name": "Apoteka VESIĆ Kruševac",
+"address": "Улица Доситејева 1",
+"city": "Крушевац",
+"lat": 43.579117,
+"lon": 21.331611
+},
+{
+"kind": "apoteka",
 "name": "Apoteka Marković",
 "address": "Trg Fontana 20",
 "city": "Kruševac",
 "lat": 43.579624,
 "lon": 21.330757
+},
+{
+"kind": "pice",
+"name": "SCHMEKERS Vinoteka",
+"address": "Topličina 10",
+"city": "Крушевац",
+"lat": 43.580044,
+"lon": 21.328148
 },
 {
 "kind": "apoteka",
@@ -12936,6 +13400,14 @@
 "lon": 21.327167
 },
 {
+"kind": "apoteka",
+"name": "ZU Apoteka \"Viva-Dijab\"",
+"address": "Улица 12. јануара 17",
+"city": "Прибој",
+"lat": 43.584023,
+"lon": 19.522541
+},
+{
 "kind": "market",
 "name": "",
 "address": "",
@@ -13126,6 +13598,14 @@
 "city": "",
 "lat": 43.597973,
 "lon": 21.056297
+},
+{
+"kind": "market",
+"name": "DAAG market",
+"address": "Miljka Savića 86",
+"city": "Ивањица",
+"lat": 43.599098,
+"lon": 20.223941
 },
 {
 "kind": "market",
@@ -13416,6 +13896,14 @@
 "lon": 21.006525
 },
 {
+"kind": "pekara",
+"name": "Caffe poslastičarnica Delfin",
+"address": "RS, 37240, Miodraga Čajetinca Čajke 5",
+"city": "Трстеник",
+"lat": 43.618912,
+"lon": 20.997485
+},
+{
 "kind": "apoteka",
 "name": "Apoteka Aleksandar pharm",
 "address": "Živadina Apostolovića 7",
@@ -13648,6 +14136,14 @@
 "lon": 20.89507
 },
 {
+"kind": "market",
+"name": "Market Tea",
+"address": "the roundabout, Kneza Miloša 27, near, Kneza Miloša 27",
+"city": "Врњачка Бања",
+"lat": 43.62587,
+"lon": 20.895712
+},
+{
 "kind": "apoteka",
 "name": "Apoteka Aleksandar pharm",
 "address": "Velibora Markovića 2",
@@ -13678,6 +14174,14 @@
 "city": "",
 "lat": 43.627731,
 "lon": 20.89407
+},
+{
+"kind": "pekara",
+"name": "Pekara Aurora",
+"address": "37 Kneza Miloša",
+"city": "Врњачка Бања",
+"lat": 43.627766,
+"lon": 20.898053
 },
 {
 "kind": "kuca",
@@ -13928,12 +14432,28 @@
 "lon": 21.877364
 },
 {
+"kind": "pekara",
+"name": "Pekara Uzor",
+"address": "Улица Алексе Маркишића 2",
+"city": "Сокобања",
+"lat": 43.644817,
+"lon": 21.870401
+},
+{
 "kind": "tehnika",
 "name": "A1 prodajno mesto",
 "address": "",
 "city": "",
 "lat": 43.645,
 "lon": 21.87854
+},
+{
+"kind": "pekara",
+"name": "Market&Pekara Uzor Pijaca",
+"address": "Kneza Miloša 2a",
+"city": "Сокобања",
+"lat": 43.645828,
+"lon": 21.875528
 },
 {
 "kind": "mesara",
@@ -14432,6 +14952,14 @@
 "lon": 19.834837
 },
 {
+"kind": "mesara",
+"name": "Mesara Nid",
+"address": "Beogradska 36",
+"city": "Краљево",
+"lat": 43.720812,
+"lon": 20.692254
+},
+{
 "kind": "market",
 "name": "",
 "address": "",
@@ -14496,6 +15024,14 @@
 "lon": 20.690651
 },
 {
+"kind": "pekara",
+"name": "UKUS poslastičara",
+"address": "Miloša Velikog 19",
+"city": "Краљево",
+"lat": 43.722797,
+"lon": 20.688848
+},
+{
 "kind": "apoteka",
 "name": "Apoteka Radosavljević",
 "address": "Cara Dušana 89",
@@ -14510,6 +15046,22 @@
 "city": "",
 "lat": 43.722967,
 "lon": 20.690786
+},
+{
+"kind": "drogerija",
+"name": "Jasmin Parfimerija",
+"address": "Miloša Velikog 10",
+"city": "Краљево",
+"lat": 43.723059,
+"lon": 20.6881
+},
+{
+"kind": "pekara",
+"name": "Пекара Маја",
+"address": "Karađorđeva 233",
+"city": "Краљево",
+"lat": 43.723063,
+"lon": 20.651121
 },
 {
 "kind": "market",
@@ -14536,6 +15088,14 @@
 "lon": 20.695984
 },
 {
+"kind": "apoteka",
+"name": "Апотека ,,Центар\"",
+"address": "Југ Богданова 112",
+"city": "Краљево",
+"lat": 43.7237,
+"lon": 20.695601
+},
+{
 "kind": "tehnika",
 "name": "Tehnomedia",
 "address": "Цара Лазара 42",
@@ -14550,6 +15110,14 @@
 "city": "",
 "lat": 43.724038,
 "lon": 20.687081
+},
+{
+"kind": "pekara",
+"name": "Pekara Stamil-S",
+"address": "Улица Југ-Богданова 106",
+"city": "Краљево",
+"lat": 43.724049,
+"lon": 20.695423
 },
 {
 "kind": "market",
@@ -14664,6 +15232,14 @@
 "lon": 19.696647
 },
 {
+"kind": "pekara",
+"name": "Pekara Zlatibor",
+"address": "Miladina Pećinara 127 G",
+"city": "Чајетина",
+"lat": 43.724876,
+"lon": 19.696205
+},
+{
 "kind": "market",
 "name": "Katica",
 "address": "Марина Мариновића 40",
@@ -14728,12 +15304,36 @@
 "lon": 19.697483
 },
 {
+"kind": "apoteka",
+"name": "SOpharmacy",
+"address": "Vojvode Putnika 51",
+"city": "Kraljevo",
+"lat": 43.725296,
+"lon": 20.695615
+},
+{
+"kind": "pekara",
+"name": "Pekara \"7. Juli\"",
+"address": "Dositejeva 40",
+"city": "Краљево",
+"lat": 43.725307,
+"lon": 20.699103
+},
+{
 "kind": "market",
 "name": "DriveCafe",
 "address": "Краља Александра Обреновића 70",
 "city": "",
 "lat": 43.725312,
 "lon": 19.706237
+},
+{
+"kind": "pekara",
+"name": "Poslastičarnica Proleće",
+"address": "Slobode",
+"city": "Варварин",
+"lat": 43.725344,
+"lon": 21.367064
 },
 {
 "kind": "apoteka",
@@ -14768,6 +15368,14 @@
 "lon": 20.687785
 },
 {
+"kind": "pekara",
+"name": "Bakery Ana",
+"address": "34/4, Karađorđeva 36000",
+"city": "Краљево",
+"lat": 43.725639,
+"lon": 20.678681
+},
+{
 "kind": "apoteka",
 "name": "Apoteka Dr.Max",
 "address": "Glavaševa 1",
@@ -14790,6 +15398,22 @@
 "city": "",
 "lat": 43.725734,
 "lon": 20.719681
+},
+{
+"kind": "apoteka",
+"name": "Apoteka Zeneva",
+"address": "Karađorđeva 71-51",
+"city": "Краљево",
+"lat": 43.725792,
+"lon": 20.676311
+},
+{
+"kind": "mesara",
+"name": "Месара Матијевић | Mesara Matijević",
+"address": "Oktobarskih žrtava 46",
+"city": "Краљево",
+"lat": 43.725792,
+"lon": 20.689269
 },
 {
 "kind": "pice",
@@ -14830,6 +15454,30 @@
 "city": "",
 "lat": 43.726115,
 "lon": 20.718263
+},
+{
+"kind": "mesara",
+"name": "Месара ,,Сан\"",
+"address": "Tanaska Rajića 8B",
+"city": "Kraljevo",
+"lat": 43.726341,
+"lon": 20.681139
+},
+{
+"kind": "mesara",
+"name": "Mesara Karađorđeva",
+"address": "Karađorđeva 178",
+"city": "Краљево",
+"lat": 43.726418,
+"lon": 20.665812
+},
+{
+"kind": "apoteka",
+"name": "Apoteka Iva",
+"address": "Вила Језеро бб",
+"city": "Чајетина",
+"lat": 43.726534,
+"lon": 19.698975
 },
 {
 "kind": "voce",
@@ -15000,6 +15648,14 @@
 "lon": 19.694233
 },
 {
+"kind": "pekara",
+"name": "Pekara \"Makso\"",
+"address": "Braće Jovanović 82",
+"city": "Краљево",
+"lat": 43.731653,
+"lon": 20.64652
+},
+{
 "kind": "kuca",
 "name": "Технометал",
 "address": "",
@@ -15046,6 +15702,14 @@
 "city": "Дракчићи",
 "lat": 43.735654,
 "lon": 20.618716
+},
+{
+"kind": "pekara",
+"name": "Pekara Maja",
+"address": "Tiosava Karapandžića 36000",
+"city": "Краљево",
+"lat": 43.736431,
+"lon": 20.663331
 },
 {
 "kind": "market",
@@ -15504,6 +16168,14 @@
 "lon": 21.960093
 },
 {
+"kind": "pekara",
+"name": "Pekara Ivanović",
+"address": "Mihaila Radulovića bb",
+"city": "Пожега",
+"lat": 43.833282,
+"lon": 20.03723
+},
+{
 "kind": "market",
 "name": "",
 "address": "",
@@ -15544,6 +16216,14 @@
 "lon": 19.802797
 },
 {
+"kind": "mesara",
+"name": "Mesara Nid",
+"address": "Tavnik 419",
+"city": "Краљево",
+"lat": 43.841133,
+"lon": 20.605698
+},
+{
 "kind": "market",
 "name": "DriveCafe",
 "address": "",
@@ -15582,6 +16262,14 @@
 "city": "Sevojno",
 "lat": 43.845288,
 "lon": 19.899456
+},
+{
+"kind": "pekara",
+"name": "Pekara Zunic",
+"address": "Kralja Aleksandra 6",
+"city": "Пожега",
+"lat": 43.845718,
+"lon": 20.034356
 },
 {
 "kind": "apoteka",
@@ -17577,6 +18265,14 @@
 },
 {
 "kind": "pekara",
+"name": "Poslastičarnica Una",
+"address": "Užičke republike 22",
+"city": "Ужице",
+"lat": 43.857101,
+"lon": 19.834195
+},
+{
+"kind": "pekara",
 "name": "Somun M plus",
 "address": "",
 "city": "",
@@ -17630,6 +18326,14 @@
 "city": "",
 "lat": 43.857406,
 "lon": 19.842237
+},
+{
+"kind": "pekara",
+"name": "Duga Poslasticara",
+"address": "Улица Вожда Карађорђа 46",
+"city": "Параћин",
+"lat": 43.857426,
+"lon": 21.411628
 },
 {
 "kind": "apoteka",
@@ -17744,6 +18448,14 @@
 "lon": 20.137417
 },
 {
+"kind": "pice",
+"name": "Diskont Pica Simokom",
+"address": "Knez Mihajla 33",
+"city": "Параћин",
+"lat": 43.858025,
+"lon": 21.417046
+},
+{
 "kind": "market",
 "name": "Dijamant",
 "address": "",
@@ -17806,6 +18518,14 @@
 "city": "",
 "lat": 43.858368,
 "lon": 19.841023
+},
+{
+"kind": "mesara",
+"name": "Gala Mesara II",
+"address": "Bore Petrovica 5B",
+"city": "Параћин",
+"lat": 43.858368,
+"lon": 21.410837
 },
 {
 "kind": "voce",
@@ -17952,6 +18672,14 @@
 "lon": 19.83962
 },
 {
+"kind": "drogerija",
+"name": "Neven parfimerija",
+"address": "kralja petraI,lamela 30",
+"city": "Параћин",
+"lat": 43.859505,
+"lon": 21.412482
+},
+{
 "kind": "pekara",
 "name": "Pons",
 "address": "",
@@ -17992,12 +18720,28 @@
 "lon": 19.840479
 },
 {
+"kind": "mesara",
+"name": "Moja Mesara",
+"address": "Vojvode Mišića bb",
+"city": "Параћин",
+"lat": 43.859779,
+"lon": 21.417418
+},
+{
 "kind": "apoteka",
 "name": "Apoteka Vida",
 "address": "Nemanjina 81",
 "city": "Užice",
 "lat": 43.85979,
 "lon": 19.849041
+},
+{
+"kind": "pekara",
+"name": "Pekara Novi Mlin",
+"address": "74 68 RS 35250",
+"city": "Параћин",
+"lat": 43.859802,
+"lon": 21.418318
 },
 {
 "kind": "apoteka",
@@ -18086,6 +18830,14 @@
 "city": "",
 "lat": 43.860667,
 "lon": 20.137751
+},
+{
+"kind": "apoteka",
+"name": "Apoteka Braća Filipović",
+"address": "Bore Petrovića bb",
+"city": "Параћин",
+"lat": 43.860798,
+"lon": 21.407799
 },
 {
 "kind": "market",
@@ -18392,6 +19144,14 @@
 "lon": 20.358841
 },
 {
+"kind": "apoteka",
+"name": "SOpharmacy",
+"address": "Dr Dragiše Mišovića 144",
+"city": "Cacak",
+"lat": 43.879734,
+"lon": 20.358667
+},
+{
 "kind": "market",
 "name": "DriveCafe",
 "address": "",
@@ -18400,12 +19160,28 @@
 "lon": 20.32957
 },
 {
+"kind": "apoteka",
+"name": "Apoteka Djurdjevak",
+"address": "Bulevar Oslobođenja 13А",
+"city": "Чачак",
+"lat": 43.880898,
+"lon": 20.355337
+},
+{
 "kind": "market",
 "name": "Viva",
 "address": "",
 "city": "",
 "lat": 43.8809,
 "lon": 20.373022
+},
+{
+"kind": "apoteka",
+"name": "Apoteka Ana",
+"address": "Tome Zivanovica bb",
+"city": "Paracin",
+"lat": 43.881317,
+"lon": 21.387714
 },
 {
 "kind": "kuca",
@@ -18438,6 +19214,14 @@
 "city": "",
 "lat": 43.882816,
 "lon": 20.332151
+},
+{
+"kind": "pekara",
+"name": "pekara Vučković",
+"address": "Булевар Вука Караџића 92",
+"city": "Чачак",
+"lat": 43.883348,
+"lon": 20.330149
 },
 {
 "kind": "market",
@@ -18600,6 +19384,14 @@
 "lon": 20.313574
 },
 {
+"kind": "pekara",
+"name": "Poslastičarnica Karmen Čačak",
+"address": "Улица Светозара Марковића 27",
+"city": "Чачак",
+"lat": 43.887367,
+"lon": 20.347809
+},
+{
 "kind": "apoteka",
 "name": "Apoteka Nikolić",
 "address": "Nemanjina brpj 3",
@@ -18720,6 +19512,14 @@
 "lon": 20.370004
 },
 {
+"kind": "drogerija",
+"name": "Jasmin parfimerije",
+"address": "Улица Доктора Кужеља 29",
+"city": "Чачак",
+"lat": 43.890612,
+"lon": 20.351939
+},
+{
 "kind": "market",
 "name": "Trgovinska radnja Narcis",
 "address": "",
@@ -18784,12 +19584,28 @@
 "lon": 20.370168
 },
 {
+"kind": "mesara",
+"name": "Mesara 2M",
+"address": "Vojvode Stepe 130",
+"city": "Чачак",
+"lat": 43.891483,
+"lon": 20.338661
+},
+{
 "kind": "market",
 "name": "",
 "address": "Мала река 200",
 "city": "",
 "lat": 43.892125,
 "lon": 19.558279
+},
+{
+"kind": "market",
+"name": "Prodavnica Raj",
+"address": "Мајора Маринковића Пига 6",
+"city": "Чачак",
+"lat": 43.892323,
+"lon": 20.340952
 },
 {
 "kind": "apoteka",
@@ -18856,6 +19672,14 @@
 "lon": 20.059036
 },
 {
+"kind": "market",
+"name": "Moravski Market",
+"address": "Bate Jankovića 48",
+"city": "Чачак",
+"lat": 43.894348,
+"lon": 20.349874
+},
+{
 "kind": "apoteka",
 "name": "Apoteka Neven",
 "address": "Gruža bb",
@@ -18870,6 +19694,14 @@
 "city": "",
 "lat": 43.895215,
 "lon": 20.771507
+},
+{
+"kind": "voce",
+"name": "Гајбица - Воће и Поврће",
+"address": "Зелена пијаца локал 55",
+"city": "Краљево",
+"lat": 43.895447,
+"lon": 20.350181
 },
 {
 "kind": "market",
@@ -18902,6 +19734,14 @@
 "city": "",
 "lat": 43.896006,
 "lon": 20.353037
+},
+{
+"kind": "apoteka",
+"name": "Apoteka Adonis 13",
+"address": "Ljube Nešića 88",
+"city": "Зајечар",
+"lat": 43.897316,
+"lon": 22.285645
 },
 {
 "kind": "market",
@@ -19142,6 +19982,14 @@
 "city": "",
 "lat": 43.90185,
 "lon": 20.354835
+},
+{
+"kind": "pekara",
+"name": "Pekara Mr. Bin",
+"address": "Ljube Nešića 17",
+"city": "Зајечар",
+"lat": 43.902012,
+"lon": 22.279757
 },
 {
 "kind": "kuca",
@@ -19440,6 +20288,14 @@
 "lon": 20.34197
 },
 {
+"kind": "apoteka",
+"name": "Apoteka Alfapharm",
+"address": "Dobrivoja Radosavljevića BB",
+"city": "Зајечар",
+"lat": 43.907,
+"lon": 22.263197
+},
+{
 "kind": "market",
 "name": "Tri plus 3",
 "address": "",
@@ -19454,6 +20310,14 @@
 "city": "",
 "lat": 43.908541,
 "lon": 22.288786
+},
+{
+"kind": "mesara",
+"name": "Živinocentar mesare",
+"address": "Улица Станоја Гачића 111",
+"city": "Зајечар",
+"lat": 43.909035,
+"lon": 22.247277
 },
 {
 "kind": "market",
@@ -19558,6 +20422,14 @@
 "city": "",
 "lat": 43.919852,
 "lon": 19.426109
+},
+{
+"kind": "mesara",
+"name": "Месара \"Марина\" Лесковац",
+"address": "Улица Кнеза Милоша 154",
+"city": "Ћуприја",
+"lat": 43.920437,
+"lon": 21.374111
 },
 {
 "kind": "kuca",
@@ -19694,6 +20566,14 @@
 "city": "",
 "lat": 43.929592,
 "lon": 19.89678
+},
+{
+"kind": "pekara",
+"name": "LM poslastičarnica",
+"address": "Улица Карађорђева 102",
+"city": "Ћуприја",
+"lat": 43.930237,
+"lon": 21.371421
 },
 {
 "kind": "market",
@@ -19838,6 +20718,14 @@
 "city": "",
 "lat": 43.93412,
 "lon": 21.37734
+},
+{
+"kind": "apoteka",
+"name": "Apoteka Livada",
+"address": "Улица Карађорђева 43",
+"city": "Ћуприја",
+"lat": 43.93417,
+"lon": 21.371052
 },
 {
 "kind": "pekara",
@@ -20136,6 +21024,14 @@
 "lon": 19.568138
 },
 {
+"kind": "drogerija",
+"name": "Drogerija Žad",
+"address": "Улица Кнеза Милана Обреновића 6",
+"city": "Бајина Башта",
+"lat": 43.970768,
+"lon": 19.567101
+},
+{
 "kind": "pekara",
 "name": "Романса",
 "address": "",
@@ -20240,6 +21136,14 @@
 "lon": 19.564791
 },
 {
+"kind": "apoteka",
+"name": "Apoteka Tarafarm",
+"address": "Svetosavska 14",
+"city": "Бајина Башта",
+"lat": 43.971949,
+"lon": 19.566647
+},
+{
 "kind": "pekara",
 "name": "Кикан",
 "address": "",
@@ -20336,6 +21240,14 @@
 "lon": 19.555139
 },
 {
+"kind": "pekara",
+"name": "Pekara Babuska",
+"address": "Kneginje Milice",
+"city": "Јагодина",
+"lat": 43.975479,
+"lon": 21.264121
+},
+{
 "kind": "apoteka",
 "name": "Dragobraća",
 "address": "",
@@ -20425,6 +21337,14 @@
 },
 {
 "kind": "pekara",
+"name": "Vaša pekara",
+"address": "Kneginje Milice 52",
+"city": "Јагодина",
+"lat": 43.97752,
+"lon": 21.261711
+},
+{
+"kind": "pekara",
 "name": "Обрадовић",
 "address": "Миленка Топаловића 72",
 "city": "",
@@ -20478,6 +21398,14 @@
 "city": "",
 "lat": 43.978608,
 "lon": 21.24877
+},
+{
+"kind": "apoteka",
+"name": "Apoteka Neven",
+"address": "Kneginje Milice 16",
+"city": "Јагодина",
+"lat": 43.978773,
+"lon": 21.260345
 },
 {
 "kind": "apoteka",
@@ -20896,6 +21824,14 @@
 "lon": 20.877128
 },
 {
+"kind": "mesara",
+"name": "Mesara Nikolić",
+"address": "Jovana Jovanovića Zmaja bb",
+"city": "Косјерић",
+"lat": 43.995792,
+"lon": 19.9089
+},
+{
 "kind": "apoteka",
 "name": "Apoteka Dr.Max",
 "address": "Čegarska 39",
@@ -21128,6 +22064,14 @@
 "lon": 20.889305
 },
 {
+"kind": "pekara",
+"name": "Pekara Bisa2 Bresnica",
+"address": "Улица Др Јована Ристића 136",
+"city": "Крагујевац",
+"lat": 44.003038,
+"lon": 20.929677
+},
+{
 "kind": "market",
 "name": "Swisslion cash&carry",
 "address": "",
@@ -21158,6 +22102,14 @@
 "city": "Kragujevac",
 "lat": 44.003853,
 "lon": 20.928337
+},
+{
+"kind": "drogerija",
+"name": "Jasmin parfimerije",
+"address": "Булевар Краљице Марије 56",
+"city": "Крагујевац",
+"lat": 44.004028,
+"lon": 20.892313
 },
 {
 "kind": "pekara",
@@ -21206,6 +22158,14 @@
 "city": "Kragujevac",
 "lat": 44.005412,
 "lon": 20.903305
+},
+{
+"kind": "pekara",
+"name": "Pekara Rafaelo",
+"address": "Stojana Protića 74",
+"city": "Крагујевац",
+"lat": 44.005665,
+"lon": 20.918669
 },
 {
 "kind": "apoteka",
@@ -21648,6 +22608,14 @@
 "lon": 20.914635
 },
 {
+"kind": "pekara",
+"name": "Pekara Oskar",
+"address": "Улица 27. марта 13",
+"city": "Крагујевац",
+"lat": 44.010296,
+"lon": 20.916125
+},
+{
 "kind": "market",
 "name": "Second Hand",
 "address": "",
@@ -21702,6 +22670,14 @@
 "city": "",
 "lat": 44.010553,
 "lon": 20.91972
+},
+{
+"kind": "pekara",
+"name": "Pekara Biser",
+"address": "Улица Краља Петра I Карађорђевића 22",
+"city": "Крагујевац",
+"lat": 44.010614,
+"lon": 20.919627
 },
 {
 "kind": "pekara",
@@ -21790,6 +22766,14 @@
 "city": "",
 "lat": 44.011073,
 "lon": 20.911997
+},
+{
+"kind": "pekara",
+"name": "Figaro pekara",
+"address": "Bb",
+"city": "Крагујевац",
+"lat": 44.011101,
+"lon": 20.911983
 },
 {
 "kind": "apoteka",
@@ -22776,6 +23760,14 @@
 "lon": 20.457169
 },
 {
+"kind": "pekara",
+"name": "Pekara Goldie",
+"address": "Улица Црвеног крста 22",
+"city": "Крагујевац",
+"lat": 44.020267,
+"lon": 20.917741
+},
+{
 "kind": "market",
 "name": "",
 "address": "",
@@ -22984,6 +23976,14 @@
 "lon": 20.926782
 },
 {
+"kind": "apoteka",
+"name": "Apoteka Gornji Milanovac",
+"address": "Улица Велимира Рајића 42",
+"city": "Горњи Милановац",
+"lat": 44.024832,
+"lon": 20.461499
+},
+{
 "kind": "pekara",
 "name": "Vanilica & company",
 "address": "Takovska 1",
@@ -23070,6 +24070,14 @@
 "city": "",
 "lat": 44.026638,
 "lon": 20.858319
+},
+{
+"kind": "pekara",
+"name": "MecMeksi - Pekara i Fast Food",
+"address": "Улица Кнеза Александра 70",
+"city": "Горњи Милановац",
+"lat": 44.026802,
+"lon": 20.463139
 },
 {
 "kind": "apoteka",
@@ -24688,6 +25696,14 @@
 "lon": 22.094056
 },
 {
+"kind": "pekara",
+"name": "Pekara Nino",
+"address": "Ive Lole Ribara 24",
+"city": "Bor",
+"lat": 44.082119,
+"lon": 22.09654
+},
+{
 "kind": "market",
 "name": "",
 "address": "",
@@ -24760,6 +25776,14 @@
 "lon": 22.548832
 },
 {
+"kind": "market",
+"name": "Mini market Pepa”",
+"address": "Divčibare bb",
+"city": "",
+"lat": 44.101847,
+"lon": 19.991128
+},
+{
 "kind": "pekara",
 "name": "Aki",
 "address": "",
@@ -24774,6 +25798,14 @@
 "city": "",
 "lat": 44.105075,
 "lon": 19.992454
+},
+{
+"kind": "pekara",
+"name": "Stara pekara",
+"address": "Divčibare bb",
+"city": "Divčibare",
+"lat": 44.105289,
+"lon": 19.992835
 },
 {
 "kind": "market",
@@ -24960,6 +25992,14 @@
 "lon": 21.079087
 },
 {
+"kind": "pekara",
+"name": "Gold Star Poslastičarnica",
+"address": "",
+"city": "Баточина",
+"lat": 44.153002,
+"lon": 21.082521
+},
+{
 "kind": "voce",
 "name": "Jovanović",
 "address": "Краља Петра I 24",
@@ -25137,6 +26177,22 @@
 },
 {
 "kind": "pekara",
+"name": "Pekara Aćimović",
+"address": "Улица Хиландарска 3",
+"city": "Љубовија",
+"lat": 44.184986,
+"lon": 19.377252
+},
+{
+"kind": "voce",
+"name": "Gradska Piljara Đurđević Lapovo",
+"address": "Улица Његошева 51",
+"city": "Лапово",
+"lat": 44.184992,
+"lon": 21.105299
+},
+{
+"kind": "pekara",
 "name": "Vanilica & company",
 "address": "Краља Петра првог 4",
 "city": "Lapovo",
@@ -25166,6 +26222,14 @@
 "city": "",
 "lat": 44.18611,
 "lon": 19.376364
+},
+{
+"kind": "pekara",
+"name": "Nova Pekara Strip",
+"address": "Улица Карађорђева 10",
+"city": "Љубовија",
+"lat": 44.187378,
+"lon": 19.383331
 },
 {
 "kind": "apoteka",
@@ -25454,6 +26518,14 @@
 "city": "",
 "lat": 44.217549,
 "lon": 20.228082
+},
+{
+"kind": "mesara",
+"name": "Pecenjara Mesara Kovačević",
+"address": "Banja Vrujci bb",
+"city": "Мионица",
+"lat": 44.218067,
+"lon": 20.151308
 },
 {
 "kind": "market",
@@ -26129,11 +27201,27 @@
 },
 {
 "kind": "apoteka",
+"name": "Apoteke Lirafarma",
+"address": "Naselje oslobodioci Valjeva bb",
+"city": "Valjevo",
+"lat": 44.237696,
+"lon": 19.871522
+},
+{
+"kind": "apoteka",
 "name": "Fili",
 "address": "",
 "city": "",
 "lat": 44.238163,
 "lon": 21.112828
+},
+{
+"kind": "apoteka",
+"name": "SOpharmacy",
+"address": "Visokog Stevana bb",
+"city": "Svilajnac",
+"lat": 44.238268,
+"lon": 21.174939
 },
 {
 "kind": "apoteka",
@@ -26217,7 +27305,7 @@
 },
 {
 "kind": "pekara",
-"name": "Пекара \"Оно право\"",
+"name": "Пекара „Оно право”",
 "address": "",
 "city": "",
 "lat": 44.253681,
@@ -26520,6 +27608,14 @@
 "lon": 19.890026
 },
 {
+"kind": "pekara",
+"name": "Bakery Vladar",
+"address": "Kneza Mihaila 39",
+"city": "Ваљево",
+"lat": 44.266491,
+"lon": 19.890031
+},
+{
 "kind": "apoteka",
 "name": "Apoteka Novofarm",
 "address": "Kneza Milhaila 37",
@@ -26590,6 +27686,14 @@
 "city": "",
 "lat": 44.267891,
 "lon": 19.890171
+},
+{
+"kind": "pice",
+"name": "Vinoteka Dardaneli",
+"address": "Birčaninova 58",
+"city": "Ваљево",
+"lat": 44.26823,
+"lon": 19.883674
 },
 {
 "kind": "pekara",
@@ -26814,6 +27918,14 @@
 "city": "",
 "lat": 44.271077,
 "lon": 19.892061
+},
+{
+"kind": "voce",
+"name": "Piljarnica kod Gala",
+"address": "Улица Карађорђева 122",
+"city": "Ваљево",
+"lat": 44.271097,
+"lon": 19.896009
 },
 {
 "kind": "tehnika",
@@ -27056,6 +28168,14 @@
 "lon": 19.890621
 },
 {
+"kind": "pice",
+"name": "Wine Store Mosaic Wine",
+"address": "Pantićeva 77",
+"city": "Ваљево",
+"lat": 44.27243,
+"lon": 19.887627
+},
+{
 "kind": "market",
 "name": "Vega",
 "address": "",
@@ -27142,6 +28262,14 @@
 "city": "",
 "lat": 44.273722,
 "lon": 19.924818
+},
+{
+"kind": "pice",
+"name": "Diskont pica \"Djukic\"",
+"address": "Mišarska",
+"city": "Valjevo",
+"lat": 44.273767,
+"lon": 19.889631
 },
 {
 "kind": "apoteka",
@@ -27232,6 +28360,14 @@
 "lon": 19.889314
 },
 {
+"kind": "drogerija",
+"name": "Parfimerija Maja",
+"address": "Vuka Karadžića",
+"city": "Valjevo",
+"lat": 44.276323,
+"lon": 19.893155
+},
+{
 "kind": "tehnika",
 "name": "Itecom",
 "address": "Владике Николаја 79",
@@ -27312,6 +28448,14 @@
 "lon": 19.891568
 },
 {
+"kind": "apoteka",
+"name": "Vegafarma Tri lipe",
+"address": "Vojvode Mišića 86",
+"city": "Ваљево",
+"lat": 44.278599,
+"lon": 19.88322
+},
+{
 "kind": "market",
 "name": "",
 "address": "Палих бораца",
@@ -27344,6 +28488,14 @@
 "lon": 19.915757
 },
 {
+"kind": "apoteka",
+"name": "Biljna Apoteka Yucca",
+"address": "Насеље 5. пук 1",
+"city": "Ваљево",
+"lat": 44.281069,
+"lon": 19.888387
+},
+{
 "kind": "kuca",
 "name": "",
 "address": "",
@@ -27374,6 +28526,14 @@
 "city": "",
 "lat": 44.281955,
 "lon": 20.24967
+},
+{
+"kind": "pekara",
+"name": "Pekara Beljić",
+"address": "Улица Саве Допуђе 1",
+"city": "Ваљево",
+"lat": 44.283947,
+"lon": 19.913449
 },
 {
 "kind": "apoteka",
@@ -27430,6 +28590,14 @@
 "city": "Душановац",
 "lat": 44.292959,
 "lon": 22.525485
+},
+{
+"kind": "pekara",
+"name": "Pekara ЂОКИЋ",
+"address": "Краља Петра Првог бр 53",
+"city": "Осечина",
+"lat": 44.294273,
+"lon": 19.537255
 },
 {
 "kind": "market",
@@ -27512,6 +28680,14 @@
 "lon": 20.569799
 },
 {
+"kind": "apoteka",
+"name": "ZU Apoteka Jupiter",
+"address": "Kneza Mihaila",
+"city": "Аранђеловац",
+"lat": 44.302624,
+"lon": 20.576413
+},
+{
 "kind": "market",
 "name": "DriveCafe",
 "address": "",
@@ -27566,6 +28742,14 @@
 "city": "",
 "lat": 44.304885,
 "lon": 20.573202
+},
+{
+"kind": "drogerija",
+"name": "Parfimerija VENERA",
+"address": "Knjaza Miloša 215",
+"city": "Аранђеловац",
+"lat": 44.30545,
+"lon": 20.56304
 },
 {
 "kind": "apoteka",
@@ -27768,6 +28952,14 @@
 "lon": 20.553653
 },
 {
+"kind": "pekara",
+"name": "Pekara REŠ",
+"address": "253, Miloša Velikog",
+"city": "Велика Плана",
+"lat": 44.324982,
+"lon": 21.079307
+},
+{
 "kind": "apoteka",
 "name": "Fili",
 "address": "",
@@ -27894,6 +29086,14 @@
 "city": "",
 "lat": 44.334244,
 "lon": 21.07628
+},
+{
+"kind": "pekara",
+"name": "Pekara kod oraca",
+"address": "Улица Милоша Великог 103",
+"city": "Велика Плана",
+"lat": 44.334309,
+"lon": 21.076706
 },
 {
 "kind": "pekara",
@@ -28096,6 +29296,14 @@
 "lon": 20.957286
 },
 {
+"kind": "pekara",
+"name": "Skroz Dobra Pekara",
+"address": "Ulica Prvog Srpskog Ustanka 83",
+"city": "Смедеревска Паланка",
+"lat": 44.365028,
+"lon": 20.960176
+},
+{
 "kind": "apoteka",
 "name": "ZU Loznica",
 "address": "",
@@ -28262,6 +29470,14 @@
 "city": "",
 "lat": 44.366472,
 "lon": 20.956978
+},
+{
+"kind": "pekara",
+"name": "Pekara PRVA",
+"address": "Šulejićeva bb",
+"city": "Смедеревска Паланка",
+"lat": 44.366997,
+"lon": 20.960324
 },
 {
 "kind": "market",
@@ -28464,6 +29680,14 @@
 "lon": 19.598083
 },
 {
+"kind": "market",
+"name": "Osaka k.d. - Supermarket",
+"address": "Улица Карађорђева 127",
+"city": "Осечина",
+"lat": 44.373615,
+"lon": 19.597795
+},
+{
 "kind": "mesara",
 "name": "Два брата",
 "address": "",
@@ -28486,6 +29710,14 @@
 "city": "Mali Zvornik",
 "lat": 44.375211,
 "lon": 19.10637
+},
+{
+"kind": "pekara",
+"name": "Pekara Milanović",
+"address": "Улица Српских владара 219",
+"city": "Петровац на Млави",
+"lat": 44.375523,
+"lon": 21.420859
 },
 {
 "kind": "apoteka",
@@ -28768,6 +30000,14 @@
 "lon": 20.258027
 },
 {
+"kind": "mesara",
+"name": "Mesara Šindjelić",
+"address": "Železnička 11",
+"city": "Лазаревац",
+"lat": 44.384319,
+"lon": 20.246142
+},
+{
 "kind": "market",
 "name": "Family Market",
 "address": "Обрада Радивојевића",
@@ -28942,6 +30182,14 @@
 "city": "",
 "lat": 44.391487,
 "lon": 20.279235
+},
+{
+"kind": "apoteka",
+"name": "Apoteka \"Zdravlje\"",
+"address": "Улица Вука Караџића 1",
+"city": "Мали Зворник",
+"lat": 44.395298,
+"lon": 19.115799
 },
 {
 "kind": "market",
@@ -29158,6 +30406,14 @@
 "city": "",
 "lat": 44.421183,
 "lon": 21.935378
+},
+{
+"kind": "pekara",
+"name": "Pekara  \"MIG\" Majdanpek",
+"address": "Trg Oslobođenja bb",
+"city": "Мајданпек",
+"lat": 44.421722,
+"lon": 21.936113
 },
 {
 "kind": "apoteka",
@@ -29528,6 +30784,14 @@
 "lon": 20.696002
 },
 {
+"kind": "pekara",
+"name": "Pekara DENIS D2 Gimnazija",
+"address": "Kralja Aleksandra Obrenovića 31",
+"city": "Младеновац",
+"lat": 44.442074,
+"lon": 20.693633
+},
+{
 "kind": "apoteka",
 "name": "Apoteka Biopharm",
 "address": "Pambukovica bb",
@@ -29704,12 +30968,28 @@
 "lon": 19.48342
 },
 {
+"kind": "drogerija",
+"name": "Parfimerija Milkica",
+"address": "Kralja Petra prvog br 22",
+"city": "Уб",
+"lat": 44.45578,
+"lon": 20.075181
+},
+{
 "kind": "pekara",
 "name": "Vanilica & company",
 "address": "Краља Петра 1. Ослободиоца 40",
 "city": "Уб",
 "lat": 44.456514,
 "lon": 20.074745
+},
+{
+"kind": "pekara",
+"name": "Poslasticarnica Dolce Mondo",
+"address": "ул.Вука Караџића број 30",
+"city": "Уб",
+"lat": 44.456947,
+"lon": 20.072373
 },
 {
 "kind": "apoteka",
@@ -29944,6 +31224,14 @@
 "lon": 21.079609
 },
 {
+"kind": "pekara",
+"name": "Pekara Sezam",
+"address": "Улица Луке Лазаревића 3",
+"city": "Коцељева",
+"lat": 44.475452,
+"lon": 19.812761
+},
+{
 "kind": "market",
 "name": "",
 "address": "",
@@ -29998,6 +31286,22 @@
 "city": "Kučevo",
 "lat": 44.477629,
 "lon": 21.667643
+},
+{
+"kind": "pekara",
+"name": "Merlin Pekara",
+"address": "Улица Светог Саве 33",
+"city": "Кучево",
+"lat": 44.479057,
+"lon": 21.663791
+},
+{
+"kind": "pekara",
+"name": "Pekara MD",
+"address": "Улица Светог Саве 83",
+"city": "Кучево",
+"lat": 44.479069,
+"lon": 21.668167
 },
 {
 "kind": "market",
@@ -30288,6 +31592,14 @@
 "lon": 20.395138
 },
 {
+"kind": "pekara",
+"name": "Pekara Sopot",
+"address": "Kneza Miloša 37",
+"city": "Sopot",
+"lat": 44.521885,
+"lon": 20.574809
+},
+{
 "kind": "market",
 "name": "DriveCafe",
 "address": "",
@@ -30350,6 +31662,14 @@
 "city": "",
 "lat": 44.528669,
 "lon": 19.223806
+},
+{
+"kind": "pice",
+"name": "Vinoteka 15 Milja",
+"address": "Žikice Jovanovića 17",
+"city": "Лозница",
+"lat": 44.529543,
+"lon": 19.224108
 },
 {
 "kind": "market",
@@ -30688,6 +32008,14 @@
 "lon": 19.224448
 },
 {
+"kind": "mesara",
+"name": "Mesara Petrovic",
+"address": "Vojvode Putnika 68",
+"city": "Лозница",
+"lat": 44.535044,
+"lon": 19.231019
+},
+{
 "kind": "apoteka",
 "name": "Loznica I",
 "address": "",
@@ -30758,6 +32086,14 @@
 "city": "",
 "lat": 44.536181,
 "lon": 19.237158
+},
+{
+"kind": "mesara",
+"name": "Mesara Petrovic",
+"address": "",
+"city": "Лозница",
+"lat": 44.536453,
+"lon": 19.242061
 },
 {
 "kind": "market",
@@ -30832,12 +32168,28 @@
 "lon": 21.394724
 },
 {
+"kind": "pekara",
+"name": "Pekara Fiorini",
+"address": "Улица Смедеревска 80",
+"city": "Смедерево",
+"lat": 44.542458,
+"lon": 20.975921
+},
+{
 "kind": "apoteka",
 "name": "",
 "address": "",
 "city": "",
 "lat": 44.542498,
 "lon": 20.977587
+},
+{
+"kind": "pekara",
+"name": "Pekara Vasiljevic Loznica",
+"address": "Svetog Save Bb",
+"city": "Лозница",
+"lat": 44.542725,
+"lon": 19.224463
 },
 {
 "kind": "market",
@@ -31032,6 +32384,14 @@
 "lon": 20.42897
 },
 {
+"kind": "pekara",
+"name": "Pekara Srbija Sapine-Pozarevac",
+"address": "šumadijska bb",
+"city": "Pozarevac",
+"lat": 44.574047,
+"lon": 21.36852
+},
+{
 "kind": "market",
 "name": "Mini Market",
 "address": "",
@@ -31192,6 +32552,14 @@
 "lon": 20.416672
 },
 {
+"kind": "pekara",
+"name": "Pekara Dino Plus",
+"address": "krajla perta pervog bb\\n",
+"city": "Smederevo",
+"lat": 44.582283,
+"lon": 21.005949
+},
+{
 "kind": "apoteka",
 "name": "Apoteka Dioika3",
 "address": "Moše Pijade 7",
@@ -31222,6 +32590,14 @@
 "city": "",
 "lat": 44.583172,
 "lon": 20.736966
+},
+{
+"kind": "market",
+"name": "Nena Komerc V Supermarket",
+"address": "1. MAJA BR.2, 11431, Kolari, Podunavski county, 1. Maja",
+"city": "Смедерево",
+"lat": 44.583279,
+"lon": 20.900783
 },
 {
 "kind": "market",
@@ -31366,6 +32742,14 @@
 "city": "",
 "lat": 44.601321,
 "lon": 20.452837
+},
+{
+"kind": "pekara",
+"name": "Pekara NINI",
+"address": "Doljanska 1",
+"city": "Обреновац",
+"lat": 44.602688,
+"lon": 20.10507
 },
 {
 "kind": "apoteka",
@@ -31656,6 +33040,14 @@
 "lon": 19.784675
 },
 {
+"kind": "pekara",
+"name": "Pekara Duda",
+"address": "Jovana Šerbanovića",
+"city": "Пожаревац",
+"lat": 44.618004,
+"lon": 21.187979
+},
+{
 "kind": "market",
 "name": "Styline market",
 "address": "",
@@ -31710,6 +33102,14 @@
 "city": "",
 "lat": 44.620228,
 "lon": 21.18387
+},
+{
+"kind": "apoteka",
+"name": "Apoteka Kod Doma Zdravlja",
+"address": "Jovana Šerbanovića",
+"city": "Пожаревац",
+"lat": 44.620613,
+"lon": 21.189351
 },
 {
 "kind": "apoteka",
@@ -31768,6 +33168,14 @@
 "lon": 21.184806
 },
 {
+"kind": "drogerija",
+"name": "Jasmin parfimerija",
+"address": "Stari Korzo 3",
+"city": "Пожаревац",
+"lat": 44.621387,
+"lon": 21.185226
+},
+{
 "kind": "apoteka",
 "name": "Apoteka Beladona",
 "address": "Veljka Dugoševića 8",
@@ -31806,6 +33214,14 @@
 "city": "",
 "lat": 44.622099,
 "lon": 19.900466
+},
+{
+"kind": "pekara",
+"name": "Poslasticarnica Slatki Trg",
+"address": "Veljka Dugoševića 27",
+"city": "Пожаревац",
+"lat": 44.622177,
+"lon": 21.183729
 },
 {
 "kind": "apoteka",
@@ -31952,6 +33368,14 @@
 "lon": 19.961486
 },
 {
+"kind": "pekara",
+"name": "Pekara Svako Jutro",
+"address": "Улица Братства и јединства 88",
+"city": "Пожаревац",
+"lat": 44.628437,
+"lon": 21.184599
+},
+{
 "kind": "apoteka",
 "name": "Apoteka rska usanova Dioika",
 "address": "Vučka Milićevića 9/19",
@@ -32070,6 +33494,14 @@
 "city": "Smederevo",
 "lat": 44.641361,
 "lon": 20.954346
+},
+{
+"kind": "mesara",
+"name": "Месара МАКИ",
+"address": "Kolarski Put 146",
+"city": "Смедерево",
+"lat": 44.644186,
+"lon": 20.922789
 },
 {
 "kind": "pekara",
@@ -32728,6 +34160,14 @@
 "lon": 20.270557
 },
 {
+"kind": "pekara",
+"name": "Poslastičarnica Saša",
+"address": "Vuka Karadžića 95/B",
+"city": "Обреновац",
+"lat": 44.656708,
+"lon": 20.202727
+},
+{
 "kind": "apoteka",
 "name": "Apoteka O2",
 "address": "Vuka Karadžića 82-84",
@@ -32816,12 +34256,28 @@
 "lon": 20.213219
 },
 {
+"kind": "pekara",
+"name": "Pekara Božur",
+"address": "Улица Краља Александра I 55",
+"city": "Обреновац",
+"lat": 44.658302,
+"lon": 20.201231
+},
+{
 "kind": "market",
 "name": "",
 "address": "",
 "city": "",
 "lat": 44.658916,
 "lon": 19.84387
+},
+{
+"kind": "mesara",
+"name": "Mesara LOLA",
+"address": "Ćir Antina 6",
+"city": "Смедерево",
+"lat": 44.659258,
+"lon": 20.899231
 },
 {
 "kind": "apoteka",
@@ -32846,6 +34302,14 @@
 "city": "Obrenovac",
 "lat": 44.660799,
 "lon": 20.203685
+},
+{
+"kind": "pekara",
+"name": "Pekara kod Nusica",
+"address": "Trg Nikole Krge 6",
+"city": "Смедерево",
+"lat": 44.661263,
+"lon": 20.934043
 },
 {
 "kind": "market",
@@ -32968,6 +34432,14 @@
 "lon": 20.591828
 },
 {
+"kind": "drogerija",
+"name": "Parfimerija Andreja",
+"address": "",
+"city": "Смедерево",
+"lat": 44.663261,
+"lon": 20.928262
+},
+{
 "kind": "market",
 "name": "DriveCafe",
 "address": "",
@@ -33080,6 +34552,22 @@
 "lon": 20.924704
 },
 {
+"kind": "drogerija",
+"name": "Parfimerija Nevena",
+"address": "Karađorđeva 12",
+"city": "Смедерево",
+"lat": 44.664963,
+"lon": 20.924423
+},
+{
+"kind": "pekara",
+"name": "Pekara Stari grad",
+"address": "Knez Mihailova",
+"city": "Smederevo",
+"lat": 44.665401,
+"lon": 20.927903
+},
+{
 "kind": "apoteka",
 "name": "Apoteka Nena pharm",
 "address": "Branislava Nušića 8",
@@ -33110,6 +34598,14 @@
 "city": "Obrenovac",
 "lat": 44.666227,
 "lon": 20.197184
+},
+{
+"kind": "pekara",
+"name": "Poslasticarnica Dzass",
+"address": "Улица Немањина 101",
+"city": "Обреновац",
+"lat": 44.667282,
+"lon": 20.191871
 },
 {
 "kind": "apoteka",
@@ -33360,6 +34856,14 @@
 "lon": 20.05247
 },
 {
+"kind": "pekara",
+"name": "Pekara Orex",
+"address": "Beogradska 68",
+"city": "Чукарица",
+"lat": 44.682348,
+"lon": 20.384738
+},
+{
 "kind": "market",
 "name": "",
 "address": "",
@@ -33382,6 +34886,14 @@
 "city": "",
 "lat": 44.686928,
 "lon": 19.741252
+},
+{
+"kind": "pekara",
+"name": "Skroz dobra pekara",
+"address": "Mihaila Kovačevića 2",
+"city": "Чукарица",
+"lat": 44.687614,
+"lon": 20.381514
 },
 {
 "kind": "apoteka",
@@ -33566,6 +35078,14 @@
 "city": "",
 "lat": 44.705912,
 "lon": 20.519461
+},
+{
+"kind": "pekara",
+"name": "Pekara Caffe' Pausa",
+"address": "General zdanova",
+"city": "Вождовац",
+"lat": 44.706139,
+"lon": 20.508422
 },
 {
 "kind": "market",
@@ -33848,6 +35368,14 @@
 "lon": 21.17318
 },
 {
+"kind": "pekara",
+"name": "Trgovina & Pekara Jelena",
+"address": "Djurakovo-Popovac",
+"city": "Veliko Gradiste",
+"lat": 44.716318,
+"lon": 21.392431
+},
+{
 "kind": "market",
 "name": "",
 "address": "",
@@ -33880,12 +35408,28 @@
 "lon": 21.17606
 },
 {
+"kind": "apoteka",
+"name": "Apoteka Meduza",
+"address": "Josipa Telarevića 21",
+"city": "Београд",
+"lat": 44.71896,
+"lon": 20.451496
+},
+{
 "kind": "market",
 "name": "Sunce",
 "address": "Палих бораца",
 "city": "",
 "lat": 44.719003,
 "lon": 20.451825
+},
+{
+"kind": "pekara",
+"name": "Poslastičarnica Slatki Šegrt",
+"address": "📍Ivana Milutinovića 70 , Borča",
+"city": "Belgrade",
+"lat": 44.719542,
+"lon": 20.486329
 },
 {
 "kind": "market",
@@ -34104,6 +35648,14 @@
 "lon": 20.368427
 },
 {
+"kind": "market",
+"name": "Market Orašac",
+"address": "Serdar Janka Vukotića 1a",
+"city": "Београд",
+"lat": 44.727383,
+"lon": 20.42577
+},
+{
 "kind": "apoteka",
 "name": "Apoteka Dr.Max",
 "address": "Starih ratnika 14a",
@@ -34214,6 +35766,14 @@
 "city": "",
 "lat": 44.729928,
 "lon": 20.37772
+},
+{
+"kind": "apoteka",
+"name": "Apoteka Beograd",
+"address": "Улица 11. крајишке дивизије 57А",
+"city": "Београд",
+"lat": 44.730072,
+"lon": 20.421799
 },
 {
 "kind": "market",
@@ -34432,6 +35992,14 @@
 "lon": 20.419173
 },
 {
+"kind": "apoteka",
+"name": "Biljna Apoteka HerbStore",
+"address": "Улица Владимира Карића 46",
+"city": "Шабац",
+"lat": 44.737612,
+"lon": 19.691671
+},
+{
 "kind": "market",
 "name": "",
 "address": "",
@@ -34502,6 +36070,14 @@
 "city": "",
 "lat": 44.73901,
 "lon": 19.674021
+},
+{
+"kind": "apoteka",
+"name": "Bio apoteka Gavrilović",
+"address": "Smederevski put 17",
+"city": "Гроцка",
+"lat": 44.739079,
+"lon": 20.608425
 },
 {
 "kind": "kuca",
@@ -34582,6 +36158,14 @@
 "city": "Београд",
 "lat": 44.740073,
 "lon": 20.427073
+},
+{
+"kind": "apoteka",
+"name": "Apoteka Beograd",
+"address": "Улица Браће Живојиновић 15",
+"city": "Београд",
+"lat": 44.740112,
+"lon": 20.507719
 },
 {
 "kind": "apoteka",
@@ -34864,6 +36448,14 @@
 "lon": 20.604672
 },
 {
+"kind": "pekara",
+"name": "Pekara Kod Šurde",
+"address": "Save Kovačevića 1",
+"city": "Гроцка",
+"lat": 44.744101,
+"lon": 20.595589
+},
+{
 "kind": "market",
 "name": "Valdis",
 "address": "Липа",
@@ -34968,6 +36560,14 @@
 "lon": 19.694631
 },
 {
+"kind": "mesara",
+"name": "Mesara As",
+"address": "Pilota Mihaila Petrovića 7a",
+"city": "Belgrade",
+"lat": 44.745262,
+"lon": 20.43703
+},
+{
 "kind": "market",
 "name": "Roma-Al",
 "address": "",
@@ -35046,6 +36646,14 @@
 "city": "",
 "lat": 44.746595,
 "lon": 20.429432
+},
+{
+"kind": "mesara",
+"name": "Premium Mesara Jokić",
+"address": "Улица Проте Стаматовића 122",
+"city": "Сурчин",
+"lat": 44.746918,
+"lon": 20.266111
 },
 {
 "kind": "mesara",
@@ -35448,6 +37056,14 @@
 "lon": 20.416976
 },
 {
+"kind": "pice",
+"name": "OURS Vinoteka & Rakija Shop",
+"address": "Ilije Stojadinovica 63",
+"city": "Београд",
+"lat": 44.74929,
+"lon": 20.430565
+},
+{
 "kind": "apoteka",
 "name": "Star Pharmacy",
 "address": "",
@@ -35510,6 +37126,14 @@
 "city": "Beograd",
 "lat": 44.749713,
 "lon": 20.460012
+},
+{
+"kind": "pekara",
+"name": "Poslasticarnica Petrov",
+"address": "Kneza Višeslava 124",
+"city": "Београд",
+"lat": 44.749729,
+"lon": 20.43217
 },
 {
 "kind": "pekara",
@@ -35630,6 +37254,14 @@
 "city": "",
 "lat": 44.750087,
 "lon": 20.435466
+},
+{
+"kind": "pekara",
+"name": "Poslastičarnica Punto",
+"address": "Masarikova 124",
+"city": "Шабац",
+"lat": 44.750107,
+"lon": 19.686442
 },
 {
 "kind": "market",
@@ -36264,6 +37896,14 @@
 "lon": 20.260234
 },
 {
+"kind": "pekara",
+"name": "City Pekara",
+"address": "10 Cicvarića, 15000, Šabac, Mačvanski okrug",
+"city": "Шабац",
+"lat": 44.754427,
+"lon": 19.697869
+},
+{
 "kind": "apoteka",
 "name": "Viva",
 "address": "",
@@ -36384,6 +38024,14 @@
 "lon": 19.696293
 },
 {
+"kind": "pekara",
+"name": "Pekara LaLa",
+"address": "Pere Velimirovica 8",
+"city": "Belgrade",
+"lat": 44.755432,
+"lon": 20.456648
+},
+{
 "kind": "kuca",
 "name": "Rockstar",
 "address": "",
@@ -36406,6 +38054,14 @@
 "city": "",
 "lat": 44.755821,
 "lon": 20.476736
+},
+{
+"kind": "pice",
+"name": "Vinoteka Teroar",
+"address": "Masarikova 3/3",
+"city": "Шабац",
+"lat": 44.75584,
+"lon": 19.693783
 },
 {
 "kind": "apoteka",
@@ -36486,6 +38142,14 @@
 "city": "Beograd",
 "lat": 44.756602,
 "lon": 20.476137
+},
+{
+"kind": "pekara",
+"name": "Skroz Dobra Pekara",
+"address": "Karađorđeva 7",
+"city": "Шабац",
+"lat": 44.756626,
+"lon": 19.695015
 },
 {
 "kind": "pekara",
@@ -36841,6 +38505,14 @@
 },
 {
 "kind": "apoteka",
+"name": "Apoteka Goodwill",
+"address": "Ace Joksimovica 2/b",
+"city": "Beograd",
+"lat": 44.758816,
+"lon": 20.415083
+},
+{
+"kind": "apoteka",
 "name": "Fili",
 "address": "Патријарха Арсенија Чарнојевића 2",
 "city": "",
@@ -36910,6 +38582,14 @@
 "city": "",
 "lat": 44.759071,
 "lon": 19.692064
+},
+{
+"kind": "mesara",
+"name": "Mesara Kod Nese i Srkija",
+"address": "Ilije Đuričića 25a",
+"city": "Београд",
+"lat": 44.759121,
+"lon": 20.412739
 },
 {
 "kind": "market",
@@ -37664,12 +39344,36 @@
 "lon": 20.484345
 },
 {
+"kind": "pice",
+"name": "Pivologija",
+"address": "Milana Jovanovića 14",
+"city": "Београд",
+"lat": 44.762115,
+"lon": 20.415194
+},
+{
 "kind": "tehnika",
 "name": "",
 "address": "",
 "city": "",
 "lat": 44.762175,
 "lon": 21.515121
+},
+{
+"kind": "pice",
+"name": "Podrum pića Prokupac",
+"address": "Bulevar Peka Dapčevića",
+"city": "Belgrade",
+"lat": 44.76223,
+"lon": 20.490845
+},
+{
+"kind": "pice",
+"name": "Vinoteka i Bar Svetski Putnik Žarkovo",
+"address": "Milana Jovanovića 14, lokal 10s",
+"city": "Београд",
+"lat": 44.762295,
+"lon": 20.414708
 },
 {
 "kind": "kuca",
@@ -37824,6 +39528,14 @@
 "lon": 20.495214
 },
 {
+"kind": "pekara",
+"name": "Pekara Ema",
+"address": "Kneza Lazara",
+"city": "Veliko Gradiste",
+"lat": 44.763096,
+"lon": 21.516463
+},
+{
 "kind": "apoteka",
 "name": "Apoteka Vera",
 "address": "Kralja Milana 47",
@@ -37846,6 +39558,14 @@
 "city": "Велико Градиште",
 "lat": 44.763238,
 "lon": 21.515508
+},
+{
+"kind": "pekara",
+"name": "Pekara Milos PM",
+"address": "Vodovodska 23",
+"city": "Београд",
+"lat": 44.763325,
+"lon": 20.411503
 },
 {
 "kind": "market",
@@ -37886,6 +39606,14 @@
 "city": "",
 "lat": 44.763562,
 "lon": 20.411794
+},
+{
+"kind": "pekara",
+"name": "Pekara Petrović",
+"address": "Улица Ратка Митровића 21",
+"city": "Београд",
+"lat": 44.763599,
+"lon": 20.419262
 },
 {
 "kind": "kiosk",
@@ -38070,6 +39798,14 @@
 "city": "",
 "lat": 44.764872,
 "lon": 20.415284
+},
+{
+"kind": "mesara",
+"name": "Mesara Papp",
+"address": "",
+"city": "Ковин",
+"lat": 44.764877,
+"lon": 20.906951
 },
 {
 "kind": "market",
@@ -38328,6 +40064,14 @@
 "lon": 20.487227
 },
 {
+"kind": "apoteka",
+"name": "Amon apoteka",
+"address": "Dragice Končar",
+"city": "Beograd",
+"lat": 44.768333,
+"lon": 20.500418
+},
+{
 "kind": "kuca",
 "name": "Pet shop",
 "address": "",
@@ -38422,6 +40166,14 @@
 "city": "",
 "lat": 44.769009,
 "lon": 20.478934
+},
+{
+"kind": "mesara",
+"name": "Mesara Vule",
+"address": "Braće Jerković",
+"city": "Београд",
+"lat": 44.76911,
+"lon": 20.489456
 },
 {
 "kind": "market",
@@ -38734,6 +40486,14 @@
 "city": "",
 "lat": 44.771611,
 "lon": 20.477577
+},
+{
+"kind": "pice",
+"name": "Vinoteka Atlas Wine",
+"address": "Vojvode Stepe 224",
+"city": "Београд",
+"lat": 44.771698,
+"lon": 20.477562
 },
 {
 "kind": "market",
@@ -39088,6 +40848,14 @@
 "lon": 20.476428
 },
 {
+"kind": "pekara",
+"name": "Padrino Dimo - Pekara",
+"address": "Улица Браће Јерковића 74",
+"city": "Београд",
+"lat": 44.774277,
+"lon": 20.485859
+},
+{
 "kind": "apoteka",
 "name": "Biljna apoteka „Primeda”",
 "address": "Гостиварска 78",
@@ -39230,6 +40998,14 @@
 "city": "",
 "lat": 44.775276,
 "lon": 20.489793
+},
+{
+"kind": "apoteka",
+"name": "Biljna Apoteka Cordis",
+"address": "City Hall, Улица Пожешка 79",
+"city": "Београд",
+"lat": 44.775314,
+"lon": 20.41376
 },
 {
 "kind": "market",
@@ -39544,6 +41320,14 @@
 "lon": 20.414707
 },
 {
+"kind": "apoteka",
+"name": "Biljna Apoteka",
+"address": "Улица Војводе Степе 120",
+"city": "Београд",
+"lat": 44.777718,
+"lon": 20.473661
+},
+{
 "kind": "market",
 "name": "",
 "address": "",
@@ -39750,6 +41534,14 @@
 "city": "",
 "lat": 44.780077,
 "lon": 20.408937
+},
+{
+"kind": "pekara",
+"name": "Poslasticarnica Telma i Luiz",
+"address": "Vojvode Stepe 94z",
+"city": "Београд",
+"lat": 44.780121,
+"lon": 20.472556
 },
 {
 "kind": "pekara",
@@ -40152,6 +41944,14 @@
 "lon": 20.418538
 },
 {
+"kind": "pice",
+"name": "Vinoteka Vin de Bordeaux",
+"address": "Betex Shopping Center, Požeška 42b",
+"city": "Београд",
+"lat": 44.782324,
+"lon": 20.417492
+},
+{
 "kind": "market",
 "name": "Viva",
 "address": "",
@@ -40190,6 +41990,14 @@
 "city": "",
 "lat": 44.782583,
 "lon": 20.506771
+},
+{
+"kind": "apoteka",
+"name": "Apoteka „Bratstvo i jedinstvo\"",
+"address": "Ustanička 194",
+"city": "Beograd",
+"lat": 44.782589,
+"lon": 20.506898
 },
 {
 "kind": "pice",
@@ -40294,6 +42102,14 @@
 "city": "",
 "lat": 44.78328,
 "lon": 20.521834
+},
+{
+"kind": "pekara",
+"name": "Pekara Bojana",
+"address": "Andre Nikolića 2a, Senjak",
+"city": "Београд",
+"lat": 44.783302,
+"lon": 20.433299
 },
 {
 "kind": "kuca",
@@ -40680,12 +42496,28 @@
 "lon": 20.517681
 },
 {
+"kind": "pekara",
+"name": "Pekara bakino zlato",
+"address": "Bulevar kralja Aleksandra",
+"city": "Београд",
+"lat": 44.784901,
+"lon": 20.51735
+},
+{
 "kind": "voce",
 "name": "",
 "address": "",
 "city": "",
 "lat": 44.785002,
 "lon": 20.516565
+},
+{
+"kind": "mesara",
+"name": "Mesara Šicko",
+"address": "Ljube Nedića bb",
+"city": "Београд",
+"lat": 44.785021,
+"lon": 20.478663
 },
 {
 "kind": "market",
@@ -40704,6 +42536,14 @@
 "lon": 20.517454
 },
 {
+"kind": "pice",
+"name": "Vinoteka Bariqada",
+"address": "Radnička 37g",
+"city": "Београд",
+"lat": 44.785095,
+"lon": 20.414865
+},
+{
 "kind": "apoteka",
 "name": "Apoteka Asea pharm",
 "address": "Ljubiše Miodragovića 65",
@@ -40718,6 +42558,22 @@
 "city": "",
 "lat": 44.785405,
 "lon": 20.517173
+},
+{
+"kind": "pekara",
+"name": "Pekara Boban",
+"address": "Ljubiše Miodragovića 59a",
+"city": "Београд",
+"lat": 44.785454,
+"lon": 20.546469
+},
+{
+"kind": "drogerija",
+"name": "Jasmin parfimerije",
+"address": "Улица Војислава Илића 141",
+"city": "Београд",
+"lat": 44.785633,
+"lon": 20.500841
 },
 {
 "kind": "pekara",
@@ -41040,12 +42896,28 @@
 "lon": 20.499582
 },
 {
+"kind": "drogerija",
+"name": "Jasmin parfimerija",
+"address": "Radnička 9 ADA MALL Beograd",
+"city": "Београд",
+"lat": 44.78767,
+"lon": 20.418071
+},
+{
 "kind": "market",
 "name": "",
 "address": "",
 "city": "",
 "lat": 44.787742,
 "lon": 20.540709
+},
+{
+"kind": "mesara",
+"name": "Mesara Matijević",
+"address": "Živka Davidovića 85",
+"city": "Belgrade",
+"lat": 44.78775,
+"lon": 20.514643
 },
 {
 "kind": "market",
@@ -41166,6 +43038,14 @@
 "city": "Београд",
 "lat": 44.788556,
 "lon": 20.440602
+},
+{
+"kind": "mesara",
+"name": "Mesara BDP",
+"address": "Velikomoravska 11",
+"city": "Београд",
+"lat": 44.788567,
+"lon": 20.501202
 },
 {
 "kind": "apoteka",
@@ -41504,6 +43384,14 @@
 "lon": 20.506712
 },
 {
+"kind": "mesara",
+"name": "Mesara Vuk",
+"address": "Mirijevski venac 34g",
+"city": "Belgrade",
+"lat": 44.791531,
+"lon": 20.527529
+},
+{
 "kind": "apoteka",
 "name": "Apoteka Maslačak",
 "address": "Vitezova Karađorđeve Zvezde 2e",
@@ -41560,6 +43448,14 @@
 "lon": 20.485917
 },
 {
+"kind": "pekara",
+"name": "Pekara Panja",
+"address": "Bulevar kralja Aleksandra",
+"city": "Београд",
+"lat": 44.791801,
+"lon": 20.510276
+},
+{
 "kind": "apoteka",
 "name": "Dr. Max",
 "address": "",
@@ -41582,6 +43478,14 @@
 "city": "",
 "lat": 44.791933,
 "lon": 20.467237
+},
+{
+"kind": "apoteka",
+"name": "Apoteka Beograd",
+"address": "Улица Браће Живојиновић 15",
+"city": "Београд",
+"lat": 44.791973,
+"lon": 20.493809
 },
 {
 "kind": "apoteka",
@@ -41889,6 +43793,14 @@
 },
 {
 "kind": "market",
+"name": "Hemi market Vinča",
+"address": "Улица Предрага Васића 3",
+"city": "Београд",
+"lat": 44.793243,
+"lon": 20.520811
+},
+{
+"kind": "market",
 "name": "DriveCafe",
 "address": "",
 "city": "",
@@ -41910,6 +43822,14 @@
 "city": "",
 "lat": 44.793257,
 "lon": 20.467701
+},
+{
+"kind": "mesara",
+"name": "Mesara Nada",
+"address": "Bulevar kralja Aleksandra 297",
+"city": "Beograd",
+"lat": 44.793289,
+"lon": 20.506348
 },
 {
 "kind": "pekara",
@@ -41934,6 +43854,14 @@
 "city": "",
 "lat": 44.793356,
 "lon": 20.499511
+},
+{
+"kind": "mesara",
+"name": "Mesara Zoka",
+"address": "Bulevar kralja Aleksandra 293",
+"city": "Београд",
+"lat": 44.793356,
+"lon": 20.505767
 },
 {
 "kind": "apoteka",
@@ -42056,6 +43984,14 @@
 "lon": 20.453478
 },
 {
+"kind": "mesara",
+"name": "Mesara Matijević",
+"address": "Bulevar kralja Aleksandra 293",
+"city": "Belgrade",
+"lat": 44.793777,
+"lon": 20.504995
+},
+{
 "kind": "pekara",
 "name": "Миња",
 "address": "",
@@ -42118,6 +44054,14 @@
 "city": "Beograd",
 "lat": 44.794065,
 "lon": 20.493787
+},
+{
+"kind": "mesara",
+"name": "Mesara Milan",
+"address": "Koste Glavinića bb",
+"city": "Beograd",
+"lat": 44.794113,
+"lon": 20.439764
 },
 {
 "kind": "market",
@@ -42256,6 +44200,14 @@
 "lon": 20.491622
 },
 {
+"kind": "pice",
+"name": "Vinoteka Tipsy",
+"address": "Hadži Melentijeva 83",
+"city": "Београд",
+"lat": 44.79464,
+"lon": 20.47766
+},
+{
 "kind": "pekara",
 "name": "Hleb & Kifle",
 "address": "Војислава Илића 27",
@@ -42358,6 +44310,14 @@
 "city": "",
 "lat": 44.795217,
 "lon": 20.498154
+},
+{
+"kind": "pekara",
+"name": "Refuge (Pekara Utočište)",
+"address": "76 Sumatovacka",
+"city": "Belgrade",
+"lat": 44.795223,
+"lon": 20.475135
 },
 {
 "kind": "market",
@@ -42470,6 +44430,14 @@
 "city": "",
 "lat": 44.79571,
 "lon": 20.299262
+},
+{
+"kind": "pekara",
+"name": "Hleb i Kifle",
+"address": "Koste Glavinića 5d",
+"city": "Београд",
+"lat": 44.795738,
+"lon": 20.444209
 },
 {
 "kind": "market",
@@ -42609,6 +44577,14 @@
 },
 {
 "kind": "pekara",
+"name": "Kiflovski",
+"address": "Улица Браничевска 6",
+"city": "Београд",
+"lat": 44.79631,
+"lon": 20.469826
+},
+{
+"kind": "pekara",
 "name": "Arena",
 "address": "Мише Стојковића 117",
 "city": "",
@@ -42622,6 +44598,14 @@
 "city": "Београд",
 "lat": 44.796332,
 "lon": 20.46935
+},
+{
+"kind": "apoteka",
+"name": "Himalaya A-Lek",
+"address": "Timočka 4",
+"city": "Београд",
+"lat": 44.796341,
+"lon": 20.482476
 },
 {
 "kind": "tehnika",
@@ -42670,6 +44654,14 @@
 "city": "",
 "lat": 44.796465,
 "lon": 20.493011
+},
+{
+"kind": "market",
+"name": "Prodavnice Sunce",
+"address": "Улица Виноградска 205И",
+"city": "Нови Београд",
+"lat": 44.796497,
+"lon": 20.340952
 },
 {
 "kind": "tehnika",
@@ -42846,6 +44838,14 @@
 "city": "",
 "lat": 44.797202,
 "lon": 20.495552
+},
+{
+"kind": "pice",
+"name": "Podrum pića",
+"address": "Jurija Gagarina 227-231",
+"city": "Београд",
+"lat": 44.797207,
+"lon": 20.372634
 },
 {
 "kind": "kiosk",
@@ -43232,6 +45232,14 @@
 "lon": 20.481334
 },
 {
+"kind": "market",
+"name": "Pikant market",
+"address": "Улица Максима Горког 6",
+"city": "Београд",
+"lat": 44.797941,
+"lon": 20.476789
+},
+{
 "kind": "drogerija",
 "name": "Parfimerija Ana",
 "address": "",
@@ -43488,6 +45496,14 @@
 "lon": 20.493222
 },
 {
+"kind": "apoteka",
+"name": "Apoteka Stars Pharm",
+"address": "Cara Nikolaja II бр 75-77",
+"city": "Београд",
+"lat": 44.798191,
+"lon": 20.482312
+},
+{
 "kind": "tehnika",
 "name": "e-mobilni.rs",
 "address": "Новопазарска 8",
@@ -43670,6 +45686,14 @@
 "city": "",
 "lat": 44.798448,
 "lon": 20.476106
+},
+{
+"kind": "pice",
+"name": "Wineshop Lion",
+"address": "Bulevar Kralja Aleksandra 197",
+"city": "Belgrade",
+"lat": 44.79847,
+"lon": 20.492622
 },
 {
 "kind": "voce",
@@ -43942,6 +45966,14 @@
 "city": "",
 "lat": 44.798969,
 "lon": 20.490384
+},
+{
+"kind": "apoteka",
+"name": "Mediflora Biljna Apoteka",
+"address": "228 B. K. ALEKSANDRA, 11050, Beograd",
+"city": "Београд",
+"lat": 44.798973,
+"lon": 20.49029
 },
 {
 "kind": "drogerija",
@@ -45432,6 +47464,14 @@
 "lon": 20.46776
 },
 {
+"kind": "mesara",
+"name": "Mesara Draža",
+"address": "Živka Karabiberovića 3",
+"city": "Belgrade",
+"lat": 44.800823,
+"lon": 20.487713
+},
+{
 "kind": "pekara",
 "name": "Skroz dobra pekara",
 "address": "Каленићева 10",
@@ -45808,6 +47848,14 @@
 "lon": 20.383053
 },
 {
+"kind": "pekara",
+"name": "Pekara In",
+"address": "25 Požarevačka, 11104, Beograd (Vračar), Grad Beograd, Požarevačka 25",
+"city": "Београд",
+"lat": 44.801277,
+"lon": 20.480998
+},
+{
 "kind": "apoteka",
 "name": "Kale Pharm 2",
 "address": "Димитрија Туцовића 100",
@@ -45872,6 +47920,14 @@
 "lon": 20.370021
 },
 {
+"kind": "pekara",
+"name": "Pekara Mitrovic 971",
+"address": "Resavska 74",
+"city": "Београд",
+"lat": 44.801338,
+"lon": 20.457768
+},
+{
 "kind": "drogerija",
 "name": "Grand",
 "address": "",
@@ -45912,12 +47968,28 @@
 "lon": 20.477494
 },
 {
+"kind": "pekara",
+"name": "Burek bre",
+"address": "Kursulina 39",
+"city": "Београд",
+"lat": 44.801378,
+"lon": 20.474888
+},
+{
 "kind": "mesara",
 "name": "Pečenjara Veseli Šumadinac",
 "address": "",
 "city": "",
 "lat": 44.801379,
 "lon": 20.383484
+},
+{
+"kind": "apoteka",
+"name": "Apoteka Ivančić i sin",
+"address": "Resavska 76",
+"city": "Belgrade",
+"lat": 44.801388,
+"lon": 20.45798
 },
 {
 "kind": "pekara",
@@ -46030,6 +48102,14 @@
 "city": "",
 "lat": 44.801434,
 "lon": 20.3837
+},
+{
+"kind": "drogerija",
+"name": "Jasmin parfimerije",
+"address": "Булевар Краља Александра 164",
+"city": "Београд",
+"lat": 44.801437,
+"lon": 20.484441
 },
 {
 "kind": "apoteka",
@@ -46288,6 +48368,14 @@
 "lon": 20.384934
 },
 {
+"kind": "pekara",
+"name": "Grain Bakery",
+"address": "Surčinska 213",
+"city": "Београд",
+"lat": 44.801731,
+"lon": 20.33746
+},
+{
 "kind": "voce",
 "name": "Бутик чварака",
 "address": "",
@@ -46422,6 +48510,14 @@
 "city": "",
 "lat": 44.801851,
 "lon": 20.370583
+},
+{
+"kind": "pekara",
+"name": "Pekara \"Škrbić\"",
+"address": "Krfska",
+"city": "Beograd",
+"lat": 44.801857,
+"lon": 20.493125
 },
 {
 "kind": "drogerija",
@@ -46865,6 +48961,14 @@
 },
 {
 "kind": "pekara",
+"name": "Pekara 55",
+"address": "Golsvordijeva 2",
+"city": "Београд",
+"lat": 44.802277,
+"lon": 20.475721
+},
+{
+"kind": "pekara",
 "name": "Gak",
 "address": "",
 "city": "",
@@ -46910,6 +49014,14 @@
 "city": "",
 "lat": 44.802364,
 "lon": 20.45322
+},
+{
+"kind": "pekara",
+"name": "Pekara Trgić",
+"address": "Deligradska 1",
+"city": "Belgrade",
+"lat": 44.802368,
+"lon": 20.466174
 },
 {
 "kind": "apoteka",
@@ -47752,6 +49864,14 @@
 "lon": 20.385216
 },
 {
+"kind": "apoteka",
+"name": "Apoteka Laurus",
+"address": "Beogradska 14",
+"city": "Београд",
+"lat": 44.803761,
+"lon": 20.467627
+},
+{
 "kind": "pekara",
 "name": "Mi hleb",
 "address": "Молерова 45",
@@ -48201,6 +50321,14 @@
 },
 {
 "kind": "apoteka",
+"name": "Apoteka SanaPharm Plus",
+"address": "Njegoševa",
+"city": "Београд",
+"lat": 44.804817,
+"lon": 20.467081
+},
+{
+"kind": "apoteka",
 "name": "Apoteka Oaza zdravlja",
 "address": "Gandijeva 106B, Novi Beograd",
 "city": "Beograd",
@@ -48342,6 +50470,14 @@
 "city": "Beograd",
 "lat": 44.805185,
 "lon": 20.517409
+},
+{
+"kind": "apoteka",
+"name": "Apoteka Celsius",
+"address": "Jurija Gagarina 14j",
+"city": "Београд",
+"lat": 44.805191,
+"lon": 20.408396
 },
 {
 "kind": "tehnika",
@@ -48624,6 +50760,14 @@
 "lon": 20.408355
 },
 {
+"kind": "pekara",
+"name": "Pekara Ćalije",
+"address": "Dragoslava Srejovića 32",
+"city": "Belgrade",
+"lat": 44.80566,
+"lon": 20.517256
+},
+{
 "kind": "kiosk",
 "name": "Moj kiosk",
 "address": "",
@@ -48774,6 +50918,14 @@
 "city": "Београд",
 "lat": 44.805949,
 "lon": 20.479085
+},
+{
+"kind": "pekara",
+"name": "LULU Pekare",
+"address": "Hercegovačka, 21",
+"city": "Belgrade",
+"lat": 44.80595,
+"lon": 20.449771
 },
 {
 "kind": "kuca",
@@ -48984,6 +51136,22 @@
 "lon": 20.351314
 },
 {
+"kind": "pice",
+"name": "Amarone Vinoteka",
+"address": "Улица Уроша Мартиновића 6",
+"city": "Београд",
+"lat": 44.806301,
+"lon": 20.401326
+},
+{
+"kind": "apoteka",
+"name": "Jagoda apoteka - ABlok",
+"address": "Улица Уроша Мартиновића 7",
+"city": "Београд",
+"lat": 44.806301,
+"lon": 20.401491
+},
+{
 "kind": "voce",
 "name": "Бакалница",
 "address": "",
@@ -49104,6 +51272,14 @@
 "lon": 20.463917
 },
 {
+"kind": "pice",
+"name": "Whisky&Wine",
+"address": "Dimitrija Tucovića 83",
+"city": "Belgrade",
+"lat": 44.806534,
+"lon": 20.487979
+},
+{
 "kind": "tehnika",
 "name": "HddSurgery",
 "address": "",
@@ -49150,6 +51326,14 @@
 "city": "",
 "lat": 44.806689,
 "lon": 20.457586
+},
+{
+"kind": "mesara",
+"name": "Mesara Manzoni",
+"address": "Улица Уроша Мартиновића 6",
+"city": "Београд",
+"lat": 44.806698,
+"lon": 20.401073
 },
 {
 "kind": "market",
@@ -49230,6 +51414,14 @@
 "city": "Београд",
 "lat": 44.806824,
 "lon": 20.46805
+},
+{
+"kind": "pekara",
+"name": "Pekara Tain",
+"address": "3rd Boulevard 1 11073",
+"city": "Београд",
+"lat": 44.806835,
+"lon": 20.420814
 },
 {
 "kind": "apoteka",
@@ -49592,12 +51784,28 @@
 "lon": 20.470709
 },
 {
+"kind": "pice",
+"name": "Enoteka Premier",
+"address": "Vojvođanska 63",
+"city": "Београд",
+"lat": 44.807362,
+"lon": 20.376067
+},
+{
 "kind": "market",
 "name": "",
 "address": "",
 "city": "",
 "lat": 44.807367,
 "lon": 19.431969
+},
+{
+"kind": "pice",
+"name": "Pik Wine Shop",
+"address": "Улица Милентија Поповића 44",
+"city": "Београд",
+"lat": 44.807373,
+"lon": 20.427029
 },
 {
 "kind": "voce",
@@ -49638,6 +51846,22 @@
 "city": "",
 "lat": 44.807438,
 "lon": 20.705621
+},
+{
+"kind": "drogerija",
+"name": "Jasmin parfimerije",
+"address": "Rajićeva shopping centar, Knez Mihailova 54, Beograd",
+"city": "Београд",
+"lat": 44.807446,
+"lon": 20.45707
+},
+{
+"kind": "mesara",
+"name": "Mesara \"Nada\" - Vujnovic Nada doo",
+"address": "Cvetko, Булевар Краља Александра 297",
+"city": "Београд",
+"lat": 44.807446,
+"lon": 20.45707
 },
 {
 "kind": "market",
@@ -49888,6 +52112,30 @@
 "lon": 20.462121
 },
 {
+"kind": "voce",
+"name": "D Piljara",
+"address": "Vladetina 2",
+"city": "Београд",
+"lat": 44.808243,
+"lon": 20.477022
+},
+{
+"kind": "drogerija",
+"name": "Kuća Luksuza parfimerija",
+"address": "Далматинска 84",
+"city": "Београд",
+"lat": 44.808243,
+"lon": 20.480355
+},
+{
+"kind": "apoteka",
+"name": "Apoteka Victoria",
+"address": "Magelanova 15",
+"city": "Београд",
+"lat": 44.808254,
+"lon": 20.364921
+},
+{
 "kind": "apoteka",
 "name": "Apoteka SansPharm",
 "address": "Maršala Tita 37, Slanci",
@@ -49918,6 +52166,14 @@
 "city": "",
 "lat": 44.808317,
 "lon": 20.450523
+},
+{
+"kind": "pekara",
+"name": "Пекара Занат",
+"address": "Улица Ресавска 33",
+"city": "Београд",
+"lat": 44.808323,
+"lon": 20.469188
 },
 {
 "kind": "market",
@@ -50022,6 +52278,14 @@
 "city": "",
 "lat": 44.808582,
 "lon": 20.468702
+},
+{
+"kind": "pekara",
+"name": "Skroz dobra pekara",
+"address": "Gavrila Principa 26",
+"city": "Belgrade",
+"lat": 44.808586,
+"lon": 20.459707
 },
 {
 "kind": "market",
@@ -50440,6 +52704,22 @@
 "lon": 20.522188
 },
 {
+"kind": "pice",
+"name": "Diskont pića \"Golf\"",
+"address": "Cvijićeva",
+"city": "Beograd",
+"lat": 44.810204,
+"lon": 20.479568
+},
+{
+"kind": "apoteka",
+"name": "Tim Pharm",
+"address": "27. Marta 36",
+"city": "Belgrade",
+"lat": 44.810234,
+"lon": 20.474735
+},
+{
 "kind": "apoteka",
 "name": "Vegafarma",
 "address": "",
@@ -50478,6 +52758,14 @@
 "city": "",
 "lat": 44.810337,
 "lon": 20.459437
+},
+{
+"kind": "apoteka",
+"name": "Apoteka Beograd",
+"address": "Balkanska 30",
+"city": "Beograd",
+"lat": 44.810354,
+"lon": 20.459535
 },
 {
 "kind": "pekara",
@@ -50745,6 +53033,14 @@
 },
 {
 "kind": "pice",
+"name": "Vinoteka Chianti",
+"address": "Улица Ломина 41",
+"city": "Београд",
+"lat": 44.811161,
+"lon": 20.458154
+},
+{
+"kind": "pice",
 "name": "Rakia & Co.",
 "address": "Теразије 42",
 "city": "",
@@ -50976,6 +53272,14 @@
 "lon": 20.425959
 },
 {
+"kind": "mesara",
+"name": "Mesara Stojić",
+"address": "Bul. Arsenija Čarnojevića 95",
+"city": "Belgrade",
+"lat": 44.811867,
+"lon": 20.418828
+},
+{
 "kind": "drogerija",
 "name": "Organic shop",
 "address": "Теразије 30-32",
@@ -51118,6 +53422,14 @@
 "city": "",
 "lat": 44.81223,
 "lon": 20.470733
+},
+{
+"kind": "apoteka",
+"name": "GoodWill Apoteka",
+"address": "Bulevar Milutina Milankovića 9e",
+"city": "Belgrade",
+"lat": 44.812239,
+"lon": 20.409785
 },
 {
 "kind": "market",
@@ -51326,6 +53638,14 @@
 "city": "",
 "lat": 44.812791,
 "lon": 20.429424
+},
+{
+"kind": "apoteka",
+"name": "Apoteka Lora",
+"address": "Antifasisticke borbe 21g",
+"city": "Novi Beograd",
+"lat": 44.812801,
+"lon": 20.425029
 },
 {
 "kind": "pice",
@@ -51638,6 +53958,14 @@
 "city": "",
 "lat": 44.813358,
 "lon": 20.428677
+},
+{
+"kind": "mesara",
+"name": "Mesara Pastuv MG",
+"address": "Zeleni Venac 11000",
+"city": "Београд",
+"lat": 44.813362,
+"lon": 20.457369
 },
 {
 "kind": "apoteka",
@@ -52441,6 +54769,14 @@
 },
 {
 "kind": "pekara",
+"name": "Pekara Aleksić",
+"address": "Улица Таковска 48",
+"city": "Београд",
+"lat": 44.814747,
+"lon": 20.474838
+},
+{
+"kind": "pekara",
 "name": "Marina",
 "address": "Мије Ковачевића 9d",
 "city": "Београд",
@@ -52608,12 +54944,28 @@
 "lon": 20.41722
 },
 {
+"kind": "pekara",
+"name": "Naša 1. pekara",
+"address": "Jaše Prodanovića 16",
+"city": "Belgrade",
+"lat": 44.815086,
+"lon": 20.477304
+},
+{
 "kind": "kiosk",
 "name": "Media plus",
 "address": "",
 "city": "",
 "lat": 44.815093,
 "lon": 20.437074
+},
+{
+"kind": "mesara",
+"name": "Mesara",
+"address": "Улица Партизанске Авијације",
+"city": "Београд",
+"lat": 44.8151,
+"lon": 20.382805
 },
 {
 "kind": "drogerija",
@@ -52750,6 +55102,14 @@
 "city": "",
 "lat": 44.815366,
 "lon": 20.373229
+},
+{
+"kind": "pice",
+"name": "VinoGrad",
+"address": "Улица Македонска 24",
+"city": "Београд",
+"lat": 44.81538,
+"lon": 20.466917
 },
 {
 "kind": "pice",
@@ -52974,6 +55334,14 @@
 "city": "",
 "lat": 44.815679,
 "lon": 20.395737
+},
+{
+"kind": "pekara",
+"name": "Eko pekara",
+"address": "Palmotićeva 20",
+"city": "Beograd",
+"lat": 44.815681,
+"lon": 20.470589
 },
 {
 "kind": "market",
@@ -53321,6 +55689,14 @@
 },
 {
 "kind": "apoteka",
+"name": "Apoteka Farmanea",
+"address": "Bulevar despota Stefana 4",
+"city": "Belgrade",
+"lat": 44.816334,
+"lon": 20.461669
+},
+{
+"kind": "apoteka",
 "name": "Laurus",
 "address": "Цетињска 10",
 "city": "",
@@ -53542,6 +55918,14 @@
 "city": "",
 "lat": 44.816873,
 "lon": 20.45898
+},
+{
+"kind": "drogerija",
+"name": "Jasmin parfimerije",
+"address": "BIG FASHION Beograd, Višnjička 84",
+"city": "Београд",
+"lat": 44.816879,
+"lon": 20.507595
 },
 {
 "kind": "voce",
@@ -53888,6 +56272,14 @@
 "lon": 20.459423
 },
 {
+"kind": "pekara",
+"name": "Pekara Skroz Dobra",
+"address": "Bulevar despota Stefana 116",
+"city": "Београд",
+"lat": 44.817307,
+"lon": 20.483108
+},
+{
 "kind": "drogerija",
 "name": "L'Occitane",
 "address": "Змај Јовина 28",
@@ -54078,6 +56470,14 @@
 "city": "",
 "lat": 44.817943,
 "lon": 20.448947
+},
+{
+"kind": "pekara",
+"name": "Skroz Dobra Pekara",
+"address": "Višnjička 61a",
+"city": "Палилула",
+"lat": 44.817947,
+"lon": 20.515226
 },
 {
 "kind": "market",
@@ -54609,6 +57009,14 @@
 },
 {
 "kind": "pice",
+"name": "Enoteka Premier",
+"address": "Bulevar Zorana Đinđića",
+"city": "Београд",
+"lat": 44.819492,
+"lon": 20.411802
+},
+{
+"kind": "pice",
 "name": "Tim 99",
 "address": "Скадарска 53",
 "city": "",
@@ -54776,12 +57184,28 @@
 "lon": 20.414413
 },
 {
+"kind": "pice",
+"name": "Vinoteka",
+"address": "Булевар Уметности 4",
+"city": "Београд",
+"lat": 44.81995,
+"lon": 20.414558
+},
+{
 "kind": "apoteka",
 "name": "Dr. Max",
 "address": "",
 "city": "",
 "lat": 44.819966,
 "lon": 20.46564
+},
+{
+"kind": "pekara",
+"name": "Pekara Kalemegdan",
+"address": "Kralja Petra 34",
+"city": "Belgrade",
+"lat": 44.819992,
+"lon": 20.455404
 },
 {
 "kind": "market",
@@ -55016,6 +57440,14 @@
 "lon": 20.458628
 },
 {
+"kind": "apoteka",
+"name": "Apoteka Prima 9",
+"address": "Улица Француска 24",
+"city": "Београд",
+"lat": 44.820663,
+"lon": 20.428795
+},
+{
 "kind": "market",
 "name": "Souvenir Shops",
 "address": "",
@@ -55200,6 +57632,14 @@
 "lon": 20.459757
 },
 {
+"kind": "pekara",
+"name": "Pekara 55",
+"address": "Žorža Klemansoa 13",
+"city": "Београд",
+"lat": 44.821358,
+"lon": 20.468193
+},
+{
 "kind": "apoteka",
 "name": "Moć bilja - Dr Josif Pančić",
 "address": "",
@@ -55286,6 +57726,14 @@
 "city": "Novi Beograd",
 "lat": 44.82169,
 "lon": 20.410013
+},
+{
+"kind": "pice",
+"name": "VINODOM",
+"address": "Булевар Михајла Пупина 10А",
+"city": "Београд",
+"lat": 44.821693,
+"lon": 20.420329
 },
 {
 "kind": "market",
@@ -55400,6 +57848,14 @@
 "lon": 20.458722
 },
 {
+"kind": "pice",
+"name": "Majstor Za Pivo",
+"address": "Улица Жоржа Клемансоа 18",
+"city": "Београд",
+"lat": 44.822262,
+"lon": 20.470181
+},
+{
 "kind": "pekara",
 "name": "Skroz dobra pekara",
 "address": "Краља Петра 72",
@@ -55422,6 +57878,14 @@
 "city": "Београд",
 "lat": 44.82247,
 "lon": 20.461385
+},
+{
+"kind": "pice",
+"name": "Vinoteka Planeta vina",
+"address": "Strahinjića Bana 36",
+"city": "Београд",
+"lat": 44.822506,
+"lon": 20.459467
 },
 {
 "kind": "pice",
@@ -55494,6 +57958,14 @@
 "city": "",
 "lat": 44.822847,
 "lon": 20.458843
+},
+{
+"kind": "drogerija",
+"name": "Parfimerija Diva 5",
+"address": "80 / Visoko prizemlje, Bul Mihaila Pupina 10z / lok",
+"city": "Београд",
+"lat": 44.823006,
+"lon": 20.420642
 },
 {
 "kind": "kiosk",
@@ -55616,6 +58088,14 @@
 "lon": 20.542013
 },
 {
+"kind": "pice",
+"name": "Vinoteka Vinolev",
+"address": "Blagoja Marijanovića Moše 2a",
+"city": "Београд",
+"lat": 44.823578,
+"lon": 20.389726
+},
+{
 "kind": "apoteka",
 "name": "Molika",
 "address": "",
@@ -55720,6 +58200,14 @@
 "lon": 20.39062
 },
 {
+"kind": "mesara",
+"name": "Mesara Javorac Platicevo",
+"address": "Željeznička 56",
+"city": "Рума",
+"lat": 44.824543,
+"lon": 19.780684
+},
+{
 "kind": "market",
 "name": "Nino 1",
 "address": "",
@@ -55774,6 +58262,14 @@
 "city": "",
 "lat": 44.824873,
 "lon": 20.456951
+},
+{
+"kind": "apoteka",
+"name": "Farmalogist",
+"address": "Slobodna zona, Улица Андрићев венац 1",
+"city": "Београд",
+"lat": 44.824881,
+"lon": 20.483712
 },
 {
 "kind": "apoteka",
@@ -56160,6 +58656,14 @@
 "lon": 20.461672
 },
 {
+"kind": "apoteka",
+"name": "Goodwill apoteka",
+"address": "Palmira Toljatija 5",
+"city": "Beograd",
+"lat": 44.829308,
+"lon": 20.412918
+},
+{
 "kind": "market",
 "name": "Sunce",
 "address": "",
@@ -56240,6 +58744,14 @@
 "lon": 20.548018
 },
 {
+"kind": "pekara",
+"name": "Hleb & kifle",
+"address": "Булевар Маршала Толбухина 29",
+"city": "Београд",
+"lat": 44.830612,
+"lon": 20.414919
+},
+{
 "kind": "market",
 "name": "Miss",
 "address": "",
@@ -56280,6 +58792,14 @@
 "lon": 20.412725
 },
 {
+"kind": "apoteka",
+"name": "Apoteka Beograd",
+"address": "Bulevar marsala Tolbuhina 30",
+"city": "Novi Beograd",
+"lat": 44.830952,
+"lon": 20.412747
+},
+{
 "kind": "kiosk",
 "name": "Tropic",
 "address": "",
@@ -56302,6 +58822,14 @@
 "city": "",
 "lat": 44.831304,
 "lon": 20.232795
+},
+{
+"kind": "apoteka",
+"name": "Apoteka Gagic",
+"address": "Улица Павла Орловића 38",
+"city": "Богатић",
+"lat": 44.831463,
+"lon": 19.478721
 },
 {
 "kind": "market",
@@ -56350,6 +58878,14 @@
 "city": "",
 "lat": 44.832535,
 "lon": 20.370864
+},
+{
+"kind": "apoteka",
+"name": "Apoteka Boskovic Beograd",
+"address": "Улица Генерала Жданова 25",
+"city": "Београд",
+"lat": 44.832657,
+"lon": 20.403726
 },
 {
 "kind": "kuca",
@@ -56608,6 +59144,14 @@
 "lon": 20.361127
 },
 {
+"kind": "pekara",
+"name": "Pekara Ristić",
+"address": "Vojvode Stepe",
+"city": "Богатић",
+"lat": 44.8358,
+"lon": 19.479751
+},
+{
 "kind": "tehnika",
 "name": "D unite",
 "address": "",
@@ -56774,6 +59318,14 @@
 "city": "",
 "lat": 44.839059,
 "lon": 20.415919
+},
+{
+"kind": "drogerija",
+"name": "Parfimerija Diva 4 Zemun",
+"address": "Tošin bunar 30",
+"city": "Београд",
+"lat": 44.83931,
+"lon": 20.403205
 },
 {
 "kind": "voce",
@@ -57888,6 +60440,14 @@
 "lon": 20.412077
 },
 {
+"kind": "mesara",
+"name": "Mesara Neomes",
+"address": "Masarikov trg bb",
+"city": "Београд",
+"lat": 44.845093,
+"lon": 20.414281
+},
+{
 "kind": "kuca",
 "name": "Zemunski gvožđar",
 "address": "",
@@ -58128,6 +60688,14 @@
 "lon": 20.401323
 },
 {
+"kind": "mesara",
+"name": "Mesara Jančić",
+"address": "Trg Branka Radičevića 5",
+"city": "Beograd",
+"lat": 44.846291,
+"lon": 20.408798
+},
+{
 "kind": "apoteka",
 "name": "Bella",
 "address": "Главна 48",
@@ -58352,6 +60920,14 @@
 "lon": 20.371042
 },
 {
+"kind": "pekara",
+"name": "Pekar(a) Laza Dobričić",
+"address": "33 Kamenova",
+"city": "Subotiše",
+"lat": 44.847816,
+"lon": 19.961658
+},
+{
 "kind": "tehnika",
 "name": "3d republika magacin",
 "address": "Павла Вујисића 4a",
@@ -58382,6 +60958,14 @@
 "city": "",
 "lat": 44.848028,
 "lon": 20.380649
+},
+{
+"kind": "pekara",
+"name": "Gvozden pekara",
+"address": "Улица Синђелићева 1a",
+"city": "Београд",
+"lat": 44.848162,
+"lon": 20.411691
 },
 {
 "kind": "pekara",
@@ -58430,6 +61014,14 @@
 "city": "",
 "lat": 44.848819,
 "lon": 20.672245
+},
+{
+"kind": "pekara",
+"name": "Skroz dobra pekara",
+"address": "Cara Dušana 50",
+"city": "Belgrade",
+"lat": 44.849089,
+"lon": 20.402925
 },
 {
 "kind": "market",
@@ -59328,6 +61920,14 @@
 "lon": 20.371924
 },
 {
+"kind": "pekara",
+"name": "Burek kod Saobraćajne",
+"address": "Cara Dušana bb",
+"city": "Београд",
+"lat": 44.858803,
+"lon": 20.37804
+},
+{
 "kind": "market",
 "name": "Dima",
 "address": "",
@@ -59382,6 +61982,14 @@
 "city": "",
 "lat": 44.860003,
 "lon": 20.667884
+},
+{
+"kind": "market",
+"name": "Market IDEAL",
+"address": "Улица Др Синише Станковића 1",
+"city": "Панчево",
+"lat": 44.861174,
+"lon": 20.670772
 },
 {
 "kind": "market",
@@ -60137,6 +62745,14 @@
 },
 {
 "kind": "pekara",
+"name": "Burek Stankoski",
+"address": "Miloša Obrenovića 27",
+"city": "Панчево",
+"lat": 44.869946,
+"lon": 20.656774
+},
+{
+"kind": "pekara",
 "name": "Popović",
 "address": "",
 "city": "",
@@ -60496,6 +63112,14 @@
 "lon": 20.457492
 },
 {
+"kind": "mesara",
+"name": "Mesara Batačić",
+"address": "Lava Tolstoja 48",
+"city": "Панчево",
+"lat": 44.872498,
+"lon": 20.655566
+},
+{
 "kind": "kuca",
 "name": "Luna",
 "address": "",
@@ -60585,6 +63209,22 @@
 },
 {
 "kind": "pekara",
+"name": "Mala pekara",
+"address": "Улица Кнеза Михаила Обреновића 63",
+"city": "Панчево",
+"lat": 44.873072,
+"lon": 20.662551
+},
+{
+"kind": "pekara",
+"name": "Pekara Za Zalogaj Sladje",
+"address": "Stevana Šupljikca 13",
+"city": "Панчево",
+"lat": 44.873213,
+"lon": 20.66573
+},
+{
+"kind": "pekara",
 "name": "Arena",
 "address": "",
 "city": "",
@@ -60624,12 +63264,28 @@
 "lon": 20.478903
 },
 {
+"kind": "mesara",
+"name": "Mesara Burjan",
+"address": "Oslobođenja b.b",
+"city": "Панчево",
+"lat": 44.873423,
+"lon": 20.649923
+},
+{
 "kind": "tehnika",
 "name": "Elektrostar",
 "address": "Банијска 64a",
 "city": "",
 "lat": 44.87346,
 "lon": 20.674126
+},
+{
+"kind": "mesara",
+"name": "Mesara Đera",
+"address": "Farmers Market, Zmaj Jove Jovanovića",
+"city": "Панчево",
+"lat": 44.873674,
+"lon": 20.648758
 },
 {
 "kind": "tehnika",
@@ -60662,6 +63318,14 @@
 "city": "",
 "lat": 44.873699,
 "lon": 20.646076
+},
+{
+"kind": "pekara",
+"name": "Bakery Partizan",
+"address": "",
+"city": "Панчево",
+"lat": 44.873825,
+"lon": 20.637232
 },
 {
 "kind": "market",
@@ -60718,6 +63382,14 @@
 "city": "",
 "lat": 44.874306,
 "lon": 20.660253
+},
+{
+"kind": "mesara",
+"name": "Mesara Plavi Dunav",
+"address": "Zelena pijaca bb",
+"city": "Панчево",
+"lat": 44.874481,
+"lon": 20.648489
 },
 {
 "kind": "pekara",
@@ -61016,6 +63688,14 @@
 "lon": 20.457903
 },
 {
+"kind": "apoteka",
+"name": "Fabeg farmacija",
+"address": "Oslobiođenja bb",
+"city": "Pančevo",
+"lat": 44.878534,
+"lon": 20.655523
+},
+{
 "kind": "market",
 "name": "",
 "address": "",
@@ -61030,6 +63710,14 @@
 "city": "",
 "lat": 44.878816,
 "lon": 20.457234
+},
+{
+"kind": "mesara",
+"name": "Mesara Miscevic\"",
+"address": "Улица Карађорђева 11",
+"city": "Рума",
+"lat": 44.878902,
+"lon": 19.770601
 },
 {
 "kind": "market",
@@ -61062,6 +63750,14 @@
 "city": "",
 "lat": 44.880016,
 "lon": 20.452308
+},
+{
+"kind": "market",
+"name": "STR Mimi",
+"address": "Улица Жарка Зрењанина 56",
+"city": "Ковин",
+"lat": 44.880089,
+"lon": 20.971288
 },
 {
 "kind": "market",
@@ -61400,6 +64096,14 @@
 "lon": 20.455227
 },
 {
+"kind": "pekara",
+"name": "Пекара Смиљанић",
+"address": "Улица Иве Курјачког 87",
+"city": "Панчево",
+"lat": 44.883343,
+"lon": 20.640621
+},
+{
 "kind": "kuca",
 "name": "",
 "address": "Братства и јединства 24",
@@ -61518,6 +64222,14 @@
 "city": "Beograd",
 "lat": 44.886359,
 "lon": 20.527493
+},
+{
+"kind": "mesara",
+"name": "Cicvaric Mesara",
+"address": "Улица Братства и јединства 28",
+"city": "Палилула",
+"lat": 44.886765,
+"lon": 20.459261
 },
 {
 "kind": "market",
@@ -61870,6 +64582,14 @@
 "city": "",
 "lat": 44.900962,
 "lon": 20.269643
+},
+{
+"kind": "pice",
+"name": "Vinoteka",
+"address": "",
+"city": "Novi Beograd",
+"lat": 44.901146,
+"lon": 20.33954
 },
 {
 "kind": "pekara",
@@ -62297,6 +65017,14 @@
 },
 {
 "kind": "apoteka",
+"name": "Apoteka Dinčić",
+"address": "Улица Краља Твртка I 40",
+"city": "Сремска Митровица",
+"lat": 44.943897,
+"lon": 19.428123
+},
+{
+"kind": "apoteka",
 "name": "Lira",
 "address": "",
 "city": "",
@@ -62446,6 +65174,22 @@
 "city": "",
 "lat": 44.949926,
 "lon": 20.283048
+},
+{
+"kind": "market",
+"name": "Supermarketi Medius",
+"address": "Улица Пета Индустријска 3",
+"city": "Стара Пазова",
+"lat": 44.950178,
+"lon": 20.199701
+},
+{
+"kind": "market",
+"name": "Supermarketi Medius",
+"address": "Četvrta industrijska 12, Nova Pazova",
+"city": "Стара Пазова",
+"lat": 44.950268,
+"lon": 20.210144
 },
 {
 "kind": "kuca",
@@ -62678,6 +65422,14 @@
 "city": "Нови Бановци",
 "lat": 44.959448,
 "lon": 20.277887
+},
+{
+"kind": "apoteka",
+"name": "DAR Prirode RUSKA Apoteka",
+"address": "Улица Бранка Радичевића 7",
+"city": "Стара Пазова",
+"lat": 44.960888,
+"lon": 20.274409
 },
 {
 "kind": "market",
@@ -62974,6 +65726,14 @@
 "city": "",
 "lat": 44.967148,
 "lon": 19.612271
+},
+{
+"kind": "pekara",
+"name": "Pekara Vitorović",
+"address": "Mačvanski kej",
+"city": "Сремска Митровица",
+"lat": 44.967159,
+"lon": 19.598598
 },
 {
 "kind": "kiosk",
@@ -63328,6 +66088,14 @@
 "lon": 19.614514
 },
 {
+"kind": "pekara",
+"name": "Pekara Stari Most",
+"address": "Ribarska obala 40",
+"city": "Сремска Митровица",
+"lat": 44.972164,
+"lon": 19.600119
+},
+{
 "kind": "apoteka",
 "name": "Apoteka Dolić",
 "address": "Petra Preradovića 5",
@@ -63502,6 +66270,14 @@
 "city": "",
 "lat": 44.974841,
 "lon": 19.610379
+},
+{
+"kind": "mesara",
+"name": "Mesnica Janosevic",
+"address": "Ratarska 38",
+"city": "Сремска Митровица",
+"lat": 44.974865,
+"lon": 19.615485
 },
 {
 "kind": "market",
@@ -63712,6 +66488,14 @@
 "lon": 19.589787
 },
 {
+"kind": "pekara",
+"name": "Pekara Libertas",
+"address": "Bulevar Konstantina Velikog 116",
+"city": "Сремска Митровица",
+"lat": 44.980082,
+"lon": 19.58961
+},
+{
 "kind": "apoteka",
 "name": "Galen farm",
 "address": "",
@@ -63918,6 +66702,14 @@
 "city": "",
 "lat": 44.984726,
 "lon": 20.157501
+},
+{
+"kind": "market",
+"name": "Supermarketi Medius",
+"address": "Улица Бранка Радичевића 16",
+"city": "Стара Пазова",
+"lat": 44.984789,
+"lon": 20.162679
 },
 {
 "kind": "pekara",
@@ -64136,6 +66928,14 @@
 "lon": 20.525553
 },
 {
+"kind": "mesara",
+"name": "Mesara 808 Steak House",
+"address": "",
+"city": "Стара Пазова",
+"lat": 44.986572,
+"lon": 20.173511
+},
+{
 "kind": "market",
 "name": "Novo Beogradsko knjižarsko magacin",
 "address": "",
@@ -64270,6 +67070,14 @@
 "city": "Sremska Mitrovica",
 "lat": 44.99201,
 "lon": 19.563736
+},
+{
+"kind": "pekara",
+"name": "Pekara Jani",
+"address": "br 92 26314, Maršala Tita",
+"city": "Панчево",
+"lat": 44.992016,
+"lon": 20.785619
 },
 {
 "kind": "apoteka",
@@ -64664,6 +67472,14 @@
 "lon": 19.82242
 },
 {
+"kind": "market",
+"name": "Ruman Supermarket",
+"address": "Iriška 91",
+"city": "Рума",
+"lat": 45.016129,
+"lon": 19.829242
+},
+{
 "kind": "kuca",
 "name": "Džavič",
 "address": "",
@@ -64750,6 +67566,14 @@
 "city": "Vladimirovac",
 "lat": 45.030704,
 "lon": 20.86336
+},
+{
+"kind": "pice",
+"name": "Wine And Shop (Dućan Vina)",
+"address": "Novosadska 27",
+"city": "Inđija",
+"lat": 45.033283,
+"lon": 20.096847
 },
 {
 "kind": "market",
@@ -64952,6 +67776,14 @@
 "lon": 19.198441
 },
 {
+"kind": "drogerija",
+"name": "Parfimerija Nena",
+"address": "Улица Војводе Степе Степановића 8",
+"city": "Инђија",
+"lat": 45.048018,
+"lon": 20.081643
+},
+{
 "kind": "market",
 "name": "Jovanović",
 "address": "",
@@ -65096,6 +67928,14 @@
 "lon": 20.083144
 },
 {
+"kind": "pekara",
+"name": "Kafe poslastičarnica \"Mara red\"",
+"address": "",
+"city": "Алибунар",
+"lat": 45.051048,
+"lon": 21.015809
+},
+{
 "kind": "market",
 "name": "Super DIS",
 "address": "",
@@ -65192,6 +68032,14 @@
 "lon": 19.341573
 },
 {
+"kind": "mesara",
+"name": "Mesara Bece¡ Debeljaca",
+"address": "",
+"city": "Ковачица",
+"lat": 45.068897,
+"lon": 20.603889
+},
+{
 "kind": "apoteka",
 "name": "Apoteka Family Pharm",
 "address": "Servo Mihalja 37",
@@ -65222,6 +68070,14 @@
 "city": "Surduk",
 "lat": 45.07086,
 "lon": 20.325148
+},
+{
+"kind": "market",
+"name": "Agropapuk supermarket",
+"address": "Cara Lazara 2",
+"city": "Шид",
+"lat": 45.0709,
+"lon": 19.334922
 },
 {
 "kind": "apoteka",
@@ -65329,11 +68185,27 @@
 },
 {
 "kind": "pice",
+"name": "Rakije Moonshine So Fine",
+"address": "",
+"city": "Алибунар",
+"lat": 45.087093,
+"lon": 20.9729
+},
+{
+"kind": "pice",
 "name": "Mackov podrum",
 "address": "",
 "city": "",
 "lat": 45.094854,
 "lon": 19.865779
+},
+{
+"kind": "voce",
+"name": "Plantaža voća Panić",
+"address": "Улица Вука Караџића 39a",
+"city": "Ириг",
+"lat": 45.095913,
+"lon": 19.859701
 },
 {
 "kind": "pice",
@@ -65656,6 +68528,14 @@
 "lon": 21.299226
 },
 {
+"kind": "mesara",
+"name": "Mesara \"Jonaš\"",
+"address": "Улица Масарикова 56",
+"city": "Ковачица",
+"lat": 45.113338,
+"lon": 20.623247
+},
+{
 "kind": "market",
 "name": "DriveCafe",
 "address": "",
@@ -65760,6 +68640,14 @@
 "lon": 19.41067
 },
 {
+"kind": "pekara",
+"name": "Pekara Dukat",
+"address": "Улица Гаврила Принципа 36А",
+"city": "Вршац",
+"lat": 45.115982,
+"lon": 21.297089
+},
+{
 "kind": "market",
 "name": "Putnik",
 "address": "",
@@ -65832,6 +68720,14 @@
 "lon": 21.299146
 },
 {
+"kind": "apoteka",
+"name": "Apoteka Avena",
+"address": "Vuka Karadžića 5",
+"city": "Вршац",
+"lat": 45.118263,
+"lon": 21.302233
+},
+{
 "kind": "tehnika",
 "name": "Pingvin Studio",
 "address": "",
@@ -65846,6 +68742,14 @@
 "city": "Вршац",
 "lat": 45.118732,
 "lon": 21.301149
+},
+{
+"kind": "drogerija",
+"name": "Parfimerija Ivan",
+"address": "Sterijina 34",
+"city": "Вршац",
+"lat": 45.118778,
+"lon": 21.299758
 },
 {
 "kind": "market",
@@ -65976,6 +68880,14 @@
 "lon": 21.300945
 },
 {
+"kind": "apoteka",
+"name": "Apoteka Vrsac",
+"address": "Улица Абрашевићева 32",
+"city": "Вршац",
+"lat": 45.120615,
+"lon": 21.30568
+},
+{
 "kind": "market",
 "name": "DriveCafe",
 "address": "",
@@ -66064,6 +68976,22 @@
 "lon": 21.297787
 },
 {
+"kind": "mesara",
+"name": "Mesara Burjan",
+"address": "Kumanovska 4",
+"city": "Вршац",
+"lat": 45.121798,
+"lon": 21.296073
+},
+{
+"kind": "mesara",
+"name": "Mesara SRPKO",
+"address": "Stevana Nemanje 36",
+"city": "Вршац",
+"lat": 45.122128,
+"lon": 21.301188
+},
+{
 "kind": "market",
 "name": "",
 "address": "",
@@ -66145,6 +69073,14 @@
 },
 {
 "kind": "mesara",
+"name": "Mesara Bata",
+"address": "Улица Марадичка 24",
+"city": "Инђија",
+"lat": 45.123871,
+"lon": 20.063316
+},
+{
+"kind": "mesara",
 "name": "Агропапук",
 "address": "",
 "city": "",
@@ -66206,6 +69142,14 @@
 "city": "",
 "lat": 45.124851,
 "lon": 19.232671
+},
+{
+"kind": "pekara",
+"name": "Pekara Expres",
+"address": "Đure Cvejića 18",
+"city": "Вршац",
+"lat": 45.124912,
+"lon": 21.299053
 },
 {
 "kind": "pekara",
@@ -66494,6 +69438,14 @@
 "city": "",
 "lat": 45.129772,
 "lon": 20.06808
+},
+{
+"kind": "market",
+"name": "Supermarketi Medius",
+"address": "Улица Цара Душана 66",
+"city": "Нови Сад",
+"lat": 45.129837,
+"lon": 20.243714
 },
 {
 "kind": "apoteka",
@@ -67112,6 +70064,14 @@
 "lon": 19.938017
 },
 {
+"kind": "pice",
+"name": "Wine Shop Kiš",
+"address": "Трг Бранка Радичевића 5",
+"city": "Сремски Карловци",
+"lat": 45.200176,
+"lon": 19.940004
+},
+{
 "kind": "market",
 "name": "Peco",
 "address": "",
@@ -67158,6 +70118,14 @@
 "city": "",
 "lat": 45.20212,
 "lon": 19.934676
+},
+{
+"kind": "pice",
+"name": "Vinoteka Sremski Karlovci (Verus-Kiš)",
+"address": "Trg Branka Radičevića 5",
+"city": "Сремски Карловци",
+"lat": 45.203007,
+"lon": 19.93349
 },
 {
 "kind": "pice",
@@ -67352,6 +70320,14 @@
 "lon": 19.768534
 },
 {
+"kind": "apoteka",
+"name": "Апотека Нови Лединци",
+"address": "Zmaj Jovina",
+"city": "Петроварадин",
+"lat": 45.209673,
+"lon": 19.805079
+},
+{
 "kind": "market",
 "name": "David",
 "address": "",
@@ -67408,6 +70384,14 @@
 "lon": 20.373193
 },
 {
+"kind": "pekara",
+"name": "Pekara Klasje Panonsko",
+"address": "Јована Грчића Миленка 20  ",
+"city": "Беочин",
+"lat": 45.211773,
+"lon": 19.686458
+},
+{
 "kind": "market",
 "name": "",
 "address": "Светозара Марковића 54a",
@@ -67440,6 +70424,14 @@
 "lon": 19.615289
 },
 {
+"kind": "pekara",
+"name": "Pekara Veles",
+"address": "",
+"city": "Петроварадин",
+"lat": 45.215582,
+"lon": 19.888915
+},
+{
 "kind": "market",
 "name": "",
 "address": "",
@@ -67470,6 +70462,14 @@
 "city": "",
 "lat": 45.218664,
 "lon": 19.667478
+},
+{
+"kind": "pekara",
+"name": "Pekara Klasje Panonsko",
+"address": "Улица Јована Грчића Миленка 95",
+"city": "Беочин",
+"lat": 45.218983,
+"lon": 19.650389
 },
 {
 "kind": "apoteka",
@@ -67542,6 +70542,14 @@
 "city": "",
 "lat": 45.223064,
 "lon": 19.842676
+},
+{
+"kind": "apoteka",
+"name": "Apoteka Goodwill",
+"address": "Trg Zmaj Jove 8",
+"city": "Sremska Kamenica",
+"lat": 45.223186,
+"lon": 19.844033
 },
 {
 "kind": "apoteka",
@@ -67638,6 +70646,14 @@
 "city": "",
 "lat": 45.230593,
 "lon": 21.12228
+},
+{
+"kind": "pekara",
+"name": "Pekara Kao Nekad",
+"address": "Улица Рудничка 12А",
+"city": "Нови Сад",
+"lat": 45.231316,
+"lon": 19.81003
 },
 {
 "kind": "market",
@@ -67864,6 +70880,14 @@
 "lon": 19.81562
 },
 {
+"kind": "voce",
+"name": "Svežina u srcu Limana - piljarnica Limanbogo",
+"address": "Улица Народног фронта 71",
+"city": "Нови Сад",
+"lat": 45.237583,
+"lon": 19.830859
+},
+{
 "kind": "apoteka",
 "name": "Janković",
 "address": "",
@@ -67952,6 +70976,14 @@
 "lon": 19.831643
 },
 {
+"kind": "apoteka",
+"name": "Apoteka Tilija Park City",
+"address": "41 Narodnog fronta, Novi Sad 21000",
+"city": "Novi Sad",
+"lat": 45.238501,
+"lon": 19.8325
+},
+{
 "kind": "market",
 "name": "",
 "address": "",
@@ -67998,6 +71030,14 @@
 "city": "",
 "lat": 45.238834,
 "lon": 19.833268
+},
+{
+"kind": "pekara",
+"name": "Pekara Sajam",
+"address": "Улица Народног фронта 53",
+"city": "Нови Сад",
+"lat": 45.238855,
+"lon": 19.832943
 },
 {
 "kind": "apoteka",
@@ -68664,6 +71704,14 @@
 "lon": 19.848022
 },
 {
+"kind": "pekara",
+"name": "Pekara Gradić NS",
+"address": "Bulevar cara Lazara 76",
+"city": "Нови Сад",
+"lat": 45.241669,
+"lon": 19.831345
+},
+{
 "kind": "pice",
 "name": "Basta promet",
 "address": "Фрушкогорска 16a",
@@ -68968,12 +72016,28 @@
 "lon": 19.842088
 },
 {
+"kind": "apoteka",
+"name": "Apoteka Galen",
+"address": "Улица Цара Душана 50",
+"city": "Нови Сад",
+"lat": 45.24361,
+"lon": 19.825065
+},
+{
 "kind": "kiosk",
 "name": "Corner Kiosk",
 "address": "",
 "city": "",
 "lat": 45.243646,
 "lon": 19.842008
+},
+{
+"kind": "pice",
+"name": "Drink Store",
+"address": "Stražilovska",
+"city": "Novi Sad",
+"lat": 45.243664,
+"lon": 19.847302
 },
 {
 "kind": "apoteka",
@@ -69158,6 +72222,14 @@
 "city": "",
 "lat": 45.24453,
 "lon": 19.833559
+},
+{
+"kind": "drogerija",
+"name": "Jasmin parfimerija",
+"address": "BIG FASHION SHOPPING CENTER, Bulevar oslobođenja 119",
+"city": "Нови Сад",
+"lat": 45.244549,
+"lon": 19.841953
 },
 {
 "kind": "apoteka",
@@ -69984,6 +73056,14 @@
 "lon": 19.832297
 },
 {
+"kind": "voce",
+"name": "Piljara Šilja",
+"address": "Žarka Zrenjanina 62",
+"city": "Бачка Паланка",
+"lat": 45.248795,
+"lon": 19.387938
+},
+{
 "kind": "kiosk",
 "name": "Moj kiosk",
 "address": "",
@@ -70134,6 +73214,14 @@
 "city": "",
 "lat": 45.249341,
 "lon": 19.833149
+},
+{
+"kind": "pekara",
+"name": "Pekara Kod Bake Novi Sad",
+"address": "Улица Радничка 21",
+"city": "Нови Сад",
+"lat": 45.249369,
+"lon": 19.848522
 },
 {
 "kind": "apoteka",
@@ -70496,6 +73584,14 @@
 "lon": 19.873288
 },
 {
+"kind": "pekara",
+"name": "Pekara Karakter",
+"address": "Улица Радничка 34",
+"city": "Нови Сад",
+"lat": 45.251163,
+"lon": 19.855109
+},
+{
 "kind": "tehnika",
 "name": "Eurotehna",
 "address": "",
@@ -70606,6 +73702,14 @@
 "city": "Veternik",
 "lat": 45.251652,
 "lon": 19.758483
+},
+{
+"kind": "pekara",
+"name": "Burek Ispod Saca",
+"address": "Улица Футошка 3",
+"city": "Нови Сад",
+"lat": 45.251652,
+"lon": 19.83676
 },
 {
 "kind": "market",
@@ -70840,6 +73944,14 @@
 "lon": 19.837081
 },
 {
+"kind": "pekara",
+"name": "Fancy Bakery",
+"address": "Улица Ћирпанова 5",
+"city": "Нови Сад",
+"lat": 45.252724,
+"lon": 19.835174
+},
+{
 "kind": "mesara",
 "name": "Matić",
 "address": "Булевар ослобођења",
@@ -70918,6 +74030,14 @@
 "city": "",
 "lat": 45.253028,
 "lon": 19.791802
+},
+{
+"kind": "drogerija",
+"name": "Parfimerija Lorea",
+"address": "Jevrejska BR 1",
+"city": "Нови Сад",
+"lat": 45.253044,
+"lon": 19.839638
 },
 {
 "kind": "kuca",
@@ -71096,6 +74216,14 @@
 "lon": 19.847116
 },
 {
+"kind": "apoteka",
+"name": "Apoteka Bulevar",
+"address": "Buoevar Mihajla Pupina bb",
+"city": "Novi Sad",
+"lat": 45.253967,
+"lon": 19.848158
+},
+{
 "kind": "kiosk",
 "name": "Moj kiosk",
 "address": "",
@@ -71142,6 +74270,14 @@
 "city": "",
 "lat": 45.254151,
 "lon": 19.853105
+},
+{
+"kind": "apoteka",
+"name": "Apoteka Melem",
+"address": "Janka Čmelika 2",
+"city": "Нови Сад",
+"lat": 45.254156,
+"lon": 19.815815
 },
 {
 "kind": "market",
@@ -71328,6 +74464,14 @@
 "lon": 19.835
 },
 {
+"kind": "pice",
+"name": "Pivograd",
+"address": "19, Novisadskog Sajma",
+"city": "Нови-Сад",
+"lat": 45.254757,
+"lon": 19.832932
+},
+{
 "kind": "pekara",
 "name": "",
 "address": "",
@@ -71416,6 +74560,14 @@
 "lon": 19.803327
 },
 {
+"kind": "pekara",
+"name": "Nova Pekara",
+"address": "",
+"city": "Нови Сад",
+"lat": 45.255024,
+"lon": 19.843907
+},
+{
 "kind": "voce",
 "name": "Zdrava hrana",
 "address": "",
@@ -71470,6 +74622,14 @@
 "city": "",
 "lat": 45.255169,
 "lon": 19.83599
+},
+{
+"kind": "apoteka",
+"name": "ZEGIN Аpoteke",
+"address": "Булевар Војводе Степе Степановића 62",
+"city": "Нови Сад",
+"lat": 45.255257,
+"lon": 19.797669
 },
 {
 "kind": "kiosk",
@@ -71768,12 +74928,28 @@
 "lon": 19.798082
 },
 {
+"kind": "pice",
+"name": "BeerStore Novi-Sad",
+"address": "Улица Светозара Милетића 17",
+"city": "Нови Сад",
+"lat": 45.25687,
+"lon": 19.8463
+},
+{
 "kind": "market",
 "name": "Zora",
 "address": "Краља Петра I 44",
 "city": "",
 "lat": 45.256876,
 "lon": 19.765362
+},
+{
+"kind": "pekara",
+"name": "Pekara Antić",
+"address": "Njegoševa 13",
+"city": "Нови Сад",
+"lat": 45.256924,
+"lon": 19.842307
 },
 {
 "kind": "market",
@@ -71830,6 +75006,14 @@
 "city": "",
 "lat": 45.257149,
 "lon": 19.834587
+},
+{
+"kind": "pice",
+"name": "Beeraj",
+"address": "Trg republike 18",
+"city": "Нови Сад",
+"lat": 45.257206,
+"lon": 19.849728
 },
 {
 "kind": "pekara",
@@ -72056,6 +75240,14 @@
 "lon": 19.833239
 },
 {
+"kind": "pekara",
+"name": "Пекара \"Пекарчић\"",
+"address": "Улица Јанка Чмелика 35А",
+"city": "Нови Сад",
+"lat": 45.258059,
+"lon": 19.813207
+},
+{
 "kind": "market",
 "name": "",
 "address": "",
@@ -72190,6 +75382,14 @@
 "city": "",
 "lat": 45.258711,
 "lon": 19.81964
+},
+{
+"kind": "pekara",
+"name": "Kuća Dobrog Peciva",
+"address": "Улица Илије Бирчанина 31",
+"city": "Нови Сад",
+"lat": 45.258713,
+"lon": 19.816119
 },
 {
 "kind": "pekara",
@@ -72408,6 +75608,14 @@
 "lon": 19.811796
 },
 {
+"kind": "pice",
+"name": "BeerStore Novi-Sad",
+"address": "Булевар Краља Петра I Карађорђевића 33",
+"city": "Нови Сад",
+"lat": 45.259563,
+"lon": 19.828959
+},
+{
 "kind": "voce",
 "name": "Zdravo hrana",
 "address": "",
@@ -72614,6 +75822,14 @@
 "city": "",
 "lat": 45.260754,
 "lon": 19.831718
+},
+{
+"kind": "pekara",
+"name": "Pekara Plavi Jadran",
+"address": "Rumenačka 23",
+"city": "Novi Sad",
+"lat": 45.260836,
+"lon": 19.817904
 },
 {
 "kind": "apoteka",
@@ -72944,6 +76160,14 @@
 "lon": 19.817966
 },
 {
+"kind": "pekara",
+"name": "Fabrika kiflica",
+"address": "Zmaj, Улица Бранимира Ћосића 31",
+"city": "Нови Сад",
+"lat": 45.263048,
+"lon": 19.817741
+},
+{
 "kind": "apoteka",
 "name": "Ibis",
 "address": "",
@@ -73160,6 +76384,14 @@
 "lon": 19.817532
 },
 {
+"kind": "pekara",
+"name": "Pekara Beljin",
+"address": "Улица Саве Ђисалова 12",
+"city": "Нови Сад",
+"lat": 45.265362,
+"lon": 19.841462
+},
+{
 "kind": "kuca",
 "name": "Gvožđara Nole",
 "address": "",
@@ -73198,6 +76430,14 @@
 "city": "",
 "lat": 45.266501,
 "lon": 19.850396
+},
+{
+"kind": "pekara",
+"name": "Pekara Danubius",
+"address": "",
+"city": "Нови Сад",
+"lat": 45.266823,
+"lon": 19.861381
 },
 {
 "kind": "pekara",
@@ -73504,6 +76744,14 @@
 "lon": 19.828366
 },
 {
+"kind": "pekara",
+"name": "Pekara Kovačević",
+"address": "Улица Ослободилачка 47",
+"city": "Бачки Петровац",
+"lat": 45.275091,
+"lon": 19.572399
+},
+{
 "kind": "market",
 "name": "DriveCafe",
 "address": "",
@@ -73574,6 +76822,14 @@
 "city": "",
 "lat": 45.277674,
 "lon": 19.797372
+},
+{
+"kind": "market",
+"name": "Str Iva",
+"address": "Улица Републичка 2",
+"city": "Бачки Петровац",
+"lat": 45.279644,
+"lon": 19.573105
 },
 {
 "kind": "apoteka",
@@ -73784,6 +77040,14 @@
 "lon": 19.140282
 },
 {
+"kind": "pekara",
+"name": "Poslastičarnica Osmi Kontinent",
+"address": "Сентандрејски пут 97",
+"city": "Нови Сад",
+"lat": 45.292393,
+"lon": 19.823149
+},
+{
 "kind": "market",
 "name": "Emina 2",
 "address": "",
@@ -73966,6 +77230,14 @@
 "city": "",
 "lat": 45.301718,
 "lon": 20.42628
+},
+{
+"kind": "market",
+"name": "Magnus STR KAC",
+"address": "Улица Светосавска 77",
+"city": "Нови Сад",
+"lat": 45.301929,
+"lon": 19.925945
 },
 {
 "kind": "kuca",
@@ -74393,6 +77665,14 @@
 },
 {
 "kind": "pekara",
+"name": "Pekara ČEPEL",
+"address": "Ribnica",
+"city": "Зрењанин",
+"lat": 45.352909,
+"lon": 20.385629
+},
+{
+"kind": "pekara",
 "name": "Vale",
 "address": "14. војвођанске ударне словачке бригаде 26",
 "city": "",
@@ -74720,6 +78000,22 @@
 "lon": 20.77337
 },
 {
+"kind": "voce",
+"name": "Organsko povrće PG Letić",
+"address": "Улица Ратарска 13",
+"city": "Нови Сад",
+"lat": 45.367611,
+"lon": 19.808877
+},
+{
+"kind": "apoteka",
+"name": "Apoteka Melem Žabalj",
+"address": "",
+"city": "Жабаљ",
+"lat": 45.367767,
+"lon": 20.065068
+},
+{
 "kind": "market",
 "name": "",
 "address": "",
@@ -74790,6 +78086,14 @@
 "city": "",
 "lat": 45.370179,
 "lon": 20.405249
+},
+{
+"kind": "mesara",
+"name": "Mesara sa sela",
+"address": "Улица Николе Тесле 51",
+"city": "Жабаљ",
+"lat": 45.370258,
+"lon": 20.064612
 },
 {
 "kind": "tehnika",
@@ -74886,6 +78190,14 @@
 "city": "",
 "lat": 45.371151,
 "lon": 20.402978
+},
+{
+"kind": "pekara",
+"name": "Prava pekara",
+"address": "Dr Laze Kostića 7b",
+"city": "Zrenjanin",
+"lat": 45.371181,
+"lon": 20.403666
 },
 {
 "kind": "mesara",
@@ -75616,6 +78928,14 @@
 "lon": 20.375798
 },
 {
+"kind": "pekara",
+"name": "Спорт Посластичарница",
+"address": "",
+"city": "Зрењанин",
+"lat": 45.381418,
+"lon": 20.369919
+},
+{
 "kind": "kiosk",
 "name": "Matea",
 "address": "",
@@ -75686,6 +79006,14 @@
 "city": "",
 "lat": 45.381983,
 "lon": 20.371345
+},
+{
+"kind": "pekara",
+"name": "Poslasticarnica Stela",
+"address": "Brigadira Ristića",
+"city": "Зрењанин",
+"lat": 45.381987,
+"lon": 20.376507
 },
 {
 "kind": "apoteka",
@@ -76905,6 +80233,14 @@
 },
 {
 "kind": "pekara",
+"name": "Poslasticarnica Slatke Carolije",
+"address": "Ive Lole Ribara 13b",
+"city": "Врбас",
+"lat": 45.4515,
+"lon": 19.686847
+},
+{
+"kind": "pekara",
 "name": "Zmajevo",
 "address": "",
 "city": "",
@@ -77113,7 +80449,7 @@
 },
 {
 "kind": "tehnika",
-"name": "Продавница електронике \"Минион\"",
+"name": "Продавница електронике „Минион”",
 "address": "",
 "city": "",
 "lat": 45.480518,
@@ -77129,7 +80465,7 @@
 },
 {
 "kind": "pice",
-"name": "Продавница пића \"Валор\"",
+"name": "Продавница пића „Валор”",
 "address": "",
 "city": "",
 "lat": 45.481543,
@@ -77326,6 +80662,14 @@
 "city": "Odžaci",
 "lat": 45.506564,
 "lon": 19.261411
+},
+{
+"kind": "pekara",
+"name": "Pekara kod Andrije",
+"address": "Улица Сомборска 16",
+"city": "Оџаци",
+"lat": 45.507099,
+"lon": 19.261735
 },
 {
 "kind": "apoteka",
@@ -77656,12 +81000,28 @@
 "lon": 19.13764
 },
 {
+"kind": "pekara",
+"name": "Pekara Becker",
+"address": "Улица Петефи Шандора 5",
+"city": "Оџаци",
+"lat": 45.530411,
+"lon": 19.129845
+},
+{
 "kind": "market",
 "name": "",
 "address": "",
 "city": "",
 "lat": 45.53044,
 "lon": 19.130344
+},
+{
+"kind": "pekara",
+"name": "Pekara Dunav BG",
+"address": "Petefi Šandora 5",
+"city": "Оџаци",
+"lat": 45.530724,
+"lon": 19.129661
 },
 {
 "kind": "pekara",
@@ -78272,6 +81632,14 @@
 "lon": 19.20196
 },
 {
+"kind": "pekara",
+"name": "Pekara Klasa",
+"address": "Ivana Milutinovića 124",
+"city": "Врбас",
+"lat": 45.558788,
+"lon": 19.660878
+},
+{
 "kind": "market",
 "name": "",
 "address": "",
@@ -78385,6 +81753,14 @@
 },
 {
 "kind": "apoteka",
+"name": "Apotekarska ustanova Vrbas",
+"address": "",
+"city": "Врбас",
+"lat": 45.570042,
+"lon": 19.65972
+},
+{
+"kind": "apoteka",
 "name": "Janković",
 "address": "",
 "city": "",
@@ -78406,6 +81782,14 @@
 "city": "",
 "lat": 45.570366,
 "lon": 19.642265
+},
+{
+"kind": "drogerija",
+"name": "Parfimerija Venecija",
+"address": "Gustava Krkleca 15a",
+"city": "Врбас",
+"lat": 45.570873,
+"lon": 19.643763
 },
 {
 "kind": "apoteka",
@@ -78430,6 +81814,14 @@
 "city": "",
 "lat": 45.57189,
 "lon": 19.644239
+},
+{
+"kind": "apoteka",
+"name": "Gradska Apoteka",
+"address": "Улица Главна",
+"city": "Врбас",
+"lat": 45.572071,
+"lon": 19.639784
 },
 {
 "kind": "market",
@@ -78848,6 +82240,14 @@
 "lon": 19.52461
 },
 {
+"kind": "market",
+"name": "Str Ideal",
+"address": "Улица Ђуре Јакшића 74",
+"city": "Бечеј",
+"lat": 45.611347,
+"lon": 20.033492
+},
+{
 "kind": "tehnika",
 "name": "PC Plus",
 "address": "",
@@ -78982,6 +82382,14 @@
 "city": "",
 "lat": 45.615818,
 "lon": 19.266931
+},
+{
+"kind": "mesara",
+"name": "Mesara sa sela Bečej",
+"address": "Miloša Crnjanskog 11/a",
+"city": "Бечеј",
+"lat": 45.615845,
+"lon": 20.053775
 },
 {
 "kind": "market",
@@ -79190,6 +82598,14 @@
 "city": "",
 "lat": 45.623342,
 "lon": 20.032907
+},
+{
+"kind": "pekara",
+"name": "Pekara Letti",
+"address": "Republikanska 1",
+"city": "Бечеј",
+"lat": 45.624886,
+"lon": 20.045896
 },
 {
 "kind": "pekara",
@@ -79992,6 +83408,14 @@
 "lon": 19.692036
 },
 {
+"kind": "pekara",
+"name": "Simonyi Pékség / Pekara Simonyi",
+"address": "M.Tita 47",
+"city": "Мали Иђош",
+"lat": 45.681396,
+"lon": 19.691399
+},
+{
 "kind": "market",
 "name": "KTC",
 "address": "Сомборска 120a",
@@ -80369,6 +83793,14 @@
 },
 {
 "kind": "pekara",
+"name": "Pekara Dva Brata",
+"address": "Cara Dušana 31",
+"city": "Сомбор",
+"lat": 45.760326,
+"lon": 19.11879
+},
+{
+"kind": "pekara",
 "name": "Pekara Vojvođanka",
 "address": "",
 "city": "",
@@ -80574,6 +84006,14 @@
 "city": "Sombor",
 "lat": 45.768873,
 "lon": 19.132803
+},
+{
+"kind": "apoteka",
+"name": "Biljna Apoteka Herbateria",
+"address": "Kneza Miloša 14",
+"city": "Сомбор",
+"lat": 45.768913,
+"lon": 19.112465
 },
 {
 "kind": "market",
@@ -80798,6 +84238,14 @@
 "city": "",
 "lat": 45.773605,
 "lon": 19.112406
+},
+{
+"kind": "pekara",
+"name": "Kafe Poslasticarnica Tivoli",
+"address": "8 KRALJA PETRA I, 25000, Sombor, Zapadno-bački okrug",
+"city": "Сомбор",
+"lat": 45.773968,
+"lon": 19.113884
 },
 {
 "kind": "market",
@@ -81112,6 +84560,14 @@
 "lon": 20.132166
 },
 {
+"kind": "pekara",
+"name": "Mini Pekara Family",
+"address": "Lenjinova 40",
+"city": "Ада",
+"lat": 45.799171,
+"lon": 20.12626
+},
+{
 "kind": "market",
 "name": "Bogdo",
 "address": "",
@@ -81176,6 +84632,14 @@
 "lon": 19.249481
 },
 {
+"kind": "pekara",
+"name": "Pekara Neda",
+"address": "Maršala Tita 32",
+"city": "Бачка Топола",
+"lat": 45.810547,
+"lon": 19.630804
+},
+{
 "kind": "market",
 "name": "Diskonti",
 "address": "Башаидски друм 29",
@@ -81200,12 +84664,28 @@
 "lon": 19.630793
 },
 {
+"kind": "drogerija",
+"name": "BELLA Parfimerija",
+"address": "Glavna 12",
+"city": "Бачка Топола",
+"lat": 45.813133,
+"lon": 19.631454
+},
+{
 "kind": "apoteka",
 "name": "Apoteka Galen pharm",
 "address": "Glavna 9, Bačka Topola",
 "city": "Bačka Topola",
 "lat": 45.813238,
 "lon": 19.631743
+},
+{
+"kind": "pekara",
+"name": "Pekara TopPek",
+"address": "Улица Главна 20",
+"city": "Бачка Топола",
+"lat": 45.813263,
+"lon": 19.63341
 },
 {
 "kind": "apoteka",
@@ -81616,6 +85096,14 @@
 "lon": 20.607248
 },
 {
+"kind": "pekara",
+"name": "Pekara\" NITI\"",
+"address": "Vojvoda misica br.29",
+"city": "Кикинда",
+"lat": 45.8297,
+"lon": 20.460686
+},
+{
 "kind": "apoteka",
 "name": "Stesa Lek - 2",
 "address": "",
@@ -81798,6 +85286,14 @@
 "city": "",
 "lat": 45.833348,
 "lon": 20.48078
+},
+{
+"kind": "pekara",
+"name": "Pekara Ristevski-MC sendvici",
+"address": "Улица Др Зорана Ђинђића 9",
+"city": "Кикинда",
+"lat": 45.833447,
+"lon": 20.466181
 },
 {
 "kind": "kiosk",
@@ -82096,6 +85592,14 @@
 "lon": 19.465999
 },
 {
+"kind": "pekara",
+"name": "Alba Pékség - Pekara",
+"address": "Улица Кошут Лајоша 2",
+"city": "Бачка Топола",
+"lat": 45.869152,
+"lon": 19.466319
+},
+{
 "kind": "apoteka",
 "name": "Apoteka Јаnković",
 "address": "Svetog Stevana 10",
@@ -82182,6 +85686,14 @@
 "city": "",
 "lat": 45.881273,
 "lon": 19.835715
+},
+{
+"kind": "pice",
+"name": "Diskont Pića Jelen 2025",
+"address": "Stojana Matića 21",
+"city": "Колут",
+"lat": 45.887238,
+"lon": 18.926311
 },
 {
 "kind": "market",
@@ -82608,6 +86120,14 @@
 "lon": 20.088677
 },
 {
+"kind": "pekara",
+"name": "Poslasticarnica Tataratiru",
+"address": "Trg 9. januar bb",
+"city": "Кикинда",
+"lat": 45.933521,
+"lon": 20.409452
+},
+{
 "kind": "market",
 "name": "DriveCafe",
 "address": "",
@@ -82638,6 +86158,14 @@
 "city": "Mokrin",
 "lat": 45.933797,
 "lon": 20.413617
+},
+{
+"kind": "pekara",
+"name": "Pekara Mokrin",
+"address": "97 Svetog Save",
+"city": "Kikinda",
+"lat": 45.933865,
+"lon": 20.410152
 },
 {
 "kind": "market",
@@ -82830,6 +86358,14 @@
 "city": "Bajmok",
 "lat": 45.967855,
 "lon": 19.424968
+},
+{
+"kind": "pekara",
+"name": "Beli Golub Pekara",
+"address": "Карађорђев пут 67",
+"city": "Суботица",
+"lat": 45.968077,
+"lon": 19.423051
 },
 {
 "kind": "apoteka",
@@ -83350,6 +86886,14 @@
 "city": "",
 "lat": 46.082731,
 "lon": 19.673189
+},
+{
+"kind": "pekara",
+"name": "Pekara Jezero Pekseg",
+"address": "Хоргошки пут 87",
+"city": "Суботица",
+"lat": 46.083298,
+"lon": 19.650001
 },
 {
 "kind": "kuca",
@@ -84049,6 +87593,14 @@
 },
 {
 "kind": "pekara",
+"name": "Pekara Đura",
+"address": "Bajski Put",
+"city": "Subotica",
+"lat": 46.098003,
+"lon": 19.655439
+},
+{
+"kind": "pekara",
 "name": "Proleće",
 "address": "Трг жртава фашизма 5",
 "city": "",
@@ -84142,6 +87694,14 @@
 "city": "",
 "lat": 46.098852,
 "lon": 19.661292
+},
+{
+"kind": "apoteka",
+"name": "Goodwill Apoteka",
+"address": "Улица Матка Вуковића 10",
+"city": "Суботица",
+"lat": 46.098854,
+"lon": 19.660672
 },
 {
 "kind": "market",
@@ -84688,6 +88248,14 @@
 "lon": 19.665866
 },
 {
+"kind": "pekara",
+"name": "Pekara Jezero Pekseg",
+"address": "Хоргошки пут 87",
+"city": "Суботица",
+"lat": 46.102173,
+"lon": 19.763649
+},
+{
 "kind": "kiosk",
 "name": "Maša",
 "address": "",
@@ -84710,6 +88278,14 @@
 "city": "Subotica",
 "lat": 46.10239,
 "lon": 19.706052
+},
+{
+"kind": "voce",
+"name": "Smrznuto Voce i Povrce Mlecna Pijaca",
+"address": "Mlečna pijaca, Trg Jakaba i Komora bb",
+"city": "Суботица",
+"lat": 46.102396,
+"lon": 19.659542
 },
 {
 "kind": "market",
@@ -84816,12 +88392,28 @@
 "lon": 19.868402
 },
 {
+"kind": "pekara",
+"name": "Pekara Dačo“",
+"address": "Улица Васе Стајића 1",
+"city": "Суботица",
+"lat": 46.103077,
+"lon": 19.663054
+},
+{
 "kind": "market",
 "name": "",
 "address": "Матије Корвина 17",
 "city": "",
 "lat": 46.103092,
 "lon": 19.666857
+},
+{
+"kind": "pekara",
+"name": "Poslasticarnica Darabos",
+"address": "11",
+"city": "Суботица",
+"lat": 46.103127,
+"lon": 19.660689
 },
 {
 "kind": "market",
@@ -84974,6 +88566,14 @@
 "city": "",
 "lat": 46.105281,
 "lon": 19.668214
+},
+{
+"kind": "pekara",
+"name": "Pekara Dino2 Teslina Naselja",
+"address": "",
+"city": "Суботица",
+"lat": 46.105452,
+"lon": 19.689986
 },
 {
 "kind": "market",
@@ -85174,6 +88774,22 @@
 "city": "",
 "lat": 46.108763,
 "lon": 19.659332
+},
+{
+"kind": "pekara",
+"name": "Pekara Dino-2 Pekseg",
+"address": "Улица Арсенија Чарнојевића 76",
+"city": "Суботица",
+"lat": 46.10915,
+"lon": 19.659078
+},
+{
+"kind": "pekara",
+"name": "Pekara Tisa",
+"address": "11 Boris Kidrič utca",
+"city": "Subotica",
+"lat": 46.109276,
+"lon": 19.812809
 },
 {
 "kind": "market",
