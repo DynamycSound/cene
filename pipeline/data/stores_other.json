@@ -4385,6 +4385,14 @@
 },
 {
 "kind": "apoteka",
+"name": "Apoteka A-Pharm",
+"address": "Stevana Nemanje 45",
+"city": "Novi Pazar",
+"lat": 43.142878,
+"lon": 20.518797
+},
+{
+"kind": "apoteka",
 "name": "Apoteka Biolek",
 "address": "Stevana Nemanje 25",
 "city": "Novi Pazar",
@@ -19489,6 +19497,14 @@
 },
 {
 "kind": "market",
+"name": "Albi Centar",
+"address": "Nikole Tesle 44",
+"city": "Čačak",
+"lat": 43.89031,
+"lon": 20.368425
+},
+{
+"kind": "market",
 "name": "",
 "address": "Креманске косе 16",
 "city": "",
@@ -19582,6 +19598,14 @@
 "city": "",
 "lat": 43.89124,
 "lon": 20.370168
+},
+{
+"kind": "market",
+"name": "Lava market",
+"address": "Vojvode Stepe 78",
+"city": "Čačak",
+"lat": 43.891301,
+"lon": 20.343328
 },
 {
 "kind": "mesara",
@@ -39414,6 +39438,14 @@
 "city": "",
 "lat": 44.762506,
 "lon": 20.410402
+},
+{
+"kind": "apoteka",
+"name": "Apoteka M",
+"address": "Vodovodska 37",
+"city": "Beograd, Čukarica",
+"lat": 44.76254,
+"lon": 20.410412
 },
 {
 "kind": "apoteka",

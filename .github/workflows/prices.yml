@@ -99,5 +99,5 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/sources.json data/stores.json data/stores_other.json data/geocode.json data/pharmacies.json data/images_maxi.json
+          git add data/sources.json data/stores.json data/stores_other.json data/geocode.json data/pharmacies.json data/stores_official.json data/images_maxi.json
           git diff --cached --quiet || { git commit -m "Osveženi izvori, radnje i slike"; git push; }

@@ -30,5 +30,17 @@
   "city": "Čačak",
   "lat": 43.900407,
   "lon": 20.389026
+ },
+ {
+  "kind": "market",
+  "name": "Albi Centar",
+  "address": "Nikole Tesle 44",
+  "city": "Čačak"
+ },
+ {
+  "kind": "market",
+  "name": "Lava market",
+  "address": "Vojvode Stepe 78",
+  "city": "Čačak"
  }
 ]

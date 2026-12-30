@@ -68,7 +68,7 @@ class Near:
 
 
 _GENERIC = set("apoteka apoteke zu au market supermarket minimarket mini prodavnica radnja str sztr sur doo diskont pica podrum "
-               "pekara mesara butik shop store the drogerija kiosk trafika i dr farm pharm pharmacy".split())
+               "pekara mesara butik shop store the drogerija kiosk trafika i dr centar farm pharm pharmacy".split())
 
 
 def words(name: str) -> set[str]:

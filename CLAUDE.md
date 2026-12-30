@@ -26,4 +26,5 @@ flutter build apk --release --split-per-abi --target-platform android-arm64
 - Nova baza menja id-eve, pa se zamenjuje samo kad nije otvoren nijedan ekran preko kartica (`DbStore.installPending`).
 - Radnje bez cenovnika (apoteke, diskonti pića, pekare) idu u tabelu `other_stores`, ne u `stores`: starije verzije aplikacije padaju na redu bez `chain_id`.
 - Mesto radnje se određuje po adresi (`geocode.py`, keš `data/geocode.json`), ne po mapi sa sajta lanca: ta promašuje i 3 km. Radnja koje nema ni na jednom spisku dodaje se u `data/stores_extra.json`.
+- OSM ne zna za pola radnji lanaca. Zato za lanac koji objavljuje spisak radnji važi njegov spisak (`chain_lists.py`, poslednji preuzet u `data/stores_official.json`), a tačka iz OSM-a samo kad je to ista radnja. Novi lanac: dodaj čitač i adresu u `LISTS`. Gomex je prepisan u `data/gomex_radnje.txt`, jer ga sajt ne daje bez pregledača.
 - Gigatron i Tehnomanija su iza Cloudflare zaštite. Ne zaobilazi se: otvara se njihov sajt.

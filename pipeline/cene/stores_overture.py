@@ -75,8 +75,9 @@ def parse(rows: list[dict]) -> list[dict]:
     return sorted(out, key=lambda p: (-p["conf"], p["name"], p["lat"]))
 
 
-def supplement(places: list[dict], stores: list[dict], others: list[dict], chain_of) -> tuple[list[dict], list[dict]]:
-    """Vrati (nove radnje lanaca, nove samostalne radnje)."""
+def supplement(places: list[dict], stores: list[dict], others: list[dict], chain_of,
+               complete=frozenset()) -> tuple[list[dict], list[dict]]:
+    """Vrati (nove radnje lanaca, nove samostalne radnje). [complete] = lanci sa potpunim zvaničnim spiskom."""
     by_chain: dict[str, list] = {}
     for s in stores:
         by_chain.setdefault(s["chain"], []).append(s)
@@ -87,7 +88,7 @@ def supplement(places: list[dict], stores: list[dict], others: list[dict], chain
         slug = chain_of({"name": p["name"]}) or (p["brand"] and chain_of({"name": p["brand"]}))
         base = {k: p[k] for k in ("name", "address", "city", "lat", "lon")}
         if slug and p["type"] in CHAIN_TYPES:
-            if p["conf"] < .77 or any(dist_m(p["lat"], p["lon"], s["lat"], s["lon"]) < 400 for s in by_chain.get(slug, [])):
+            if slug in complete or p["conf"] < .77 or any(dist_m(p["lat"], p["lon"], s["lat"], s["lon"]) < 400 for s in by_chain.get(slug, [])):
                 continue
             s = {"chain": slug, "format": match_format(slug, {"name": p["name"], "brand": p["brand"]}), **base, "osm_id": None}
             by_chain.setdefault(slug, []).append(s)
@@ -116,10 +117,13 @@ def main(argv=None):
     ap.add_argument("--sources", default="data/sources.json")
     ap.add_argument("-s", "--stores", default="data/stores.json")
     ap.add_argument("-o", "--others", default="data/stores_other.json")
+    ap.add_argument("--official", default="data/stores_official.json")
     a = ap.parse_args(argv)
+    official = Path(a.official)
+    complete = set(json.loads(official.read_text("utf-8")).get("complete", [])) if official.exists() else set()
     m = _matcher(known_chains(Path(a.chains), Path(a.sources)))
     stores, others = (json.loads(Path(p).read_text("utf-8")) for p in (a.stores, a.others))
-    c, o = supplement(parse(fetch()), stores, others, lambda t: match_chain(t, m))
+    c, o = supplement(parse(fetch()), stores, others, lambda t: match_chain(t, m), complete)
     stores = sorted(stores + c, key=lambda s: (s["chain"], s["city"], s["name"]))
     Path(a.stores).write_text(json.dumps(stores, ensure_ascii=False, indent=0), "utf-8")
     Path(a.others).write_text(json.dumps(sort(others + o), ensure_ascii=False, indent=0), "utf-8")

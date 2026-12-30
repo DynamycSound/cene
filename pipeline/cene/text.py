@@ -38,3 +38,12 @@ def norm_ean(s: str) -> str:
     """Barkod: samo cifre, bez vodećih nula (0000080042556 == 80042556)."""
     d = re.sub(r"\D", "", s or "")
     return d.lstrip("0")
+
+
+_LATIN = dict(zip("абвгдђежзијклљмнњопрстћуфхцчџш",
+                  "a b v g d đ e ž z i j k l lj m n nj o p r s t ć u f h c č dž š".split()))
+
+
+def latin(s: str) -> str:
+    """Ćirilica -> latinica sa kvačicama, za prikaz („Љубић“ -> „Ljubić“)."""
+    return "".join(_LATIN[c.lower()].capitalize() if c.isupper() and c.lower() in _LATIN else _LATIN.get(c, c) for c in s)

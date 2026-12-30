@@ -361,6 +361,69 @@ def test_geocode_and_official_shops(tmp_path):
     assert over.calls == n  # sve iz keša
 
 
+def test_shop_lists_from_chain_sites():
+    from cene import chain_lists as cl
+    page = cl.squash("""<article data-okrug="Moravički" data-mesto="Čačak" data-sifra="97"> <h3>D97 Čačak</h3>
+      <p class="nsbmc-adresa">Milenka Nikšića 82</p></article>""")
+    assert cl.matijevic(page) == [{"city": "Čačak", "address": "Milenka Nikšića 82"}]
+    k = cl.kengur(json.dumps({"prodavnice": [{"grad": "Čačak", "adresa": "Nikole Tesle 11", "objekat": "BIG Čačak",
+                                              "lat": 43.889366, "lng": 20.370568}]}))
+    assert k == [{"city": "Čačak", "address": "Nikole Tesle 11", "place": "BIG Čačak", "lat": 43.889366, "lon": 20.370568}]
+    s = cl.svetofor("<h2>Наши маркети</h2><h2>Чачак 2</h2><li>Владике Николаја Велимировића 38</li><h2>Крагујевац</h2>"
+                    "<li>Крагујевац, Косовска 8А</li><li>телефон 034/2100060</li><h2>Нови Сад-Футог</h2>"
+                    "<li>Нови Сад-Футог Вука Караџића 3</li><p>Изнајмљивање простора</p>")
+    assert [(x["city"], x["address"]) for x in s][:2] == [("Čačak", "Vladike Nikolaja Velimirovića 38"), ("Kragujevac", "Kosovska 8A")]
+    assert s[2]["city"] == "Novi Sad, Futog"
+    e = cl.europrom("<p>KONTAKT</p><p>office@x.rs</p><p>014/351</p><span>КОСЈЕРИЋ</span><b>Милеве Косовац бб</b><b>031/784-250</b>"
+                    "<span>ДИВЦИ</span><b>Село Дивци бб</b><b>014/274-656</b><span>ЈАДАР</span><b>Карађорђева 19, Ваљево</b><b>014/225-280</b>")
+    assert [(x["city"], x["address"], x.get("alt")) for x in e][-3:] == [
+        ("Kosjerić", "Mileve Kosovac bb", "Valjevo"), ("Divci", "Selo Divci bb", "Valjevo"), ("Valjevo", "Karađorđeva 19", "Valjevo")]
+    m = cl.maxi(json.dumps({"data": {"storeSearchJSON": {"stores": [
+        {"localizedName": n, "groceryStoreType": t, "address": {"town": "Čačak", "line1": "Prvomajska 1"},
+         "geoPoint": {"latitude": 43.88, "longitude": 20.34}} for n, t in (("Prodavnica 471", "MAXI"), ("272 Oplenac", "SHOPNGO"), ("Profi 016", "MAXI"))]}}}))
+    assert [(x["format"], x["name"]) for x in m] == [("Maxi", "Maxi"), ("Shop and Go", "Shop&Go"), ("Profi", "Profi")]
+    u = '{\\"status\\":1,\\"sr_name\\":\\"MP1\\",\\"address\\":\\"Temerinska 180\\",\\"grad\\":\\"Novi Sad\\",\\"lon\\":\\"19.84\\",\\"lat\\":\\"45.27\\"}'
+    assert cl.univerexport(u) == [{"city": "Novi Sad", "address": "Temerinska 180", "lat": 45.27, "lon": 19.84}]
+    assert cl.gomex("SVETOZARA MARKOVIĆA BR. 17-19|32000 ČAČAK\nJNA 12|KOVIN") == [
+        {"city": "Čačak", "address": "Svetozara Markovića 17-19"}, {"city": "Kovin", "address": "JNA 12"}]
+    # tačka van Srbije ili bez broja se ne prima
+    assert "lat" not in cl.shop("Vranje", "X 1", "0", "0") and "lat" not in cl.shop("Vranje", "X 1", None, None)
+
+
+def test_mall_tenants():
+    from cene import chain_lists as cl
+    assert cl.mall_address("<p>poruka u nastavku.</p><p>BIG Čačak – Nikole Tesle 11, 32000 Čačak</p><p>bigcacak@big-cee.com</p>"
+                           "<p>BIG CEE SERBIA – Airport City Omladinskih brigada 88v, Novi Beograd</p>") == ("BIG Čačak", "Nikole Tesle 11", "Čačak")
+    names = [("lilly", "lilly"), ("metro", "metro"), ("maxi", "maxi"), ("dm", "dm")]
+    got = [cl.tenant_chain(t, "Novi Sad BIG Novi Sad", names) for t in
+           ("Lilly Drogerie Novi Sad", "Metro obuća Novi Sad", "Maxi Novi Sad", "DM Novi Sad", "Maximon Novi Sad")]
+    assert got == ["lilly", None, "maxi", "dm", None]
+
+
+def test_official_list_and_map(tmp_path):
+    from cene.geocode import Geocoder
+    from cene.stores_official import locate, prepare
+    geo = Geocoder(tmp_path / "g.json", FakeOverpass())
+    osm = lambda name, lat, lon, addr="": {"chain": "x", "format": None, "name": name, "address": addr, "city": "", "lat": lat,
+                                           "lon": lon, "osm_id": name}
+    known = [osm("ista", 43.9027, 20.3565), osm("zatvorena", 43.95, 20.40)]
+    spisak = lambda: [{"city": "Čačak", "address": "Bulevar Tanaska Rajića 5"},           # mapa je već ima 30 m dalje
+                      {"city": "Čačak", "address": "Bulevar Tanaska Rajića 24", "lat": 43.6, "lon": 19.9},  # sajt pokazuje drugi grad
+                      {"city": "Čačak", "address": "Bulevar Tanaska Rajića 60"}]          # broja nema u registru: ista ulica
+    items = spisak()
+    geo.resolve(prepare(items, geo), rough=True)
+    placed, st = locate(items, known, geo)
+    assert [s.get("osm_id") for s in placed] == ["ista", None, None] and placed[0]["lat"] == 43.9027
+    assert abs(placed[1]["lat"] - 43.9) < .02 and abs(placed[2]["lat"] - 43.9) < .02
+    assert [k["name"] for k in st["closed"]] == ["zatvorena"] and not st["lost"]
+    # nepotpun spisak ne zatvara radnje; nenađena adresa u istom gradu isto
+    assert len(locate(spisak(), known, geo, full=False)[0]) == 4
+    items = spisak() + [{"city": "Čačak", "address": "Zelena pijaca"}]
+    geo.resolve(prepare(items, geo), rough=True)
+    placed, st = locate(items, known, geo)
+    assert len(st["lost"]) == 1 and st["kept"] == 1 and len(placed) == 4
+
+
 def test_pharmacy_list():
     from cene.pharmacies import parse
     head = {"A": "Rb", "C": "Mesto gde se nalazi apoteka", "E": "NAZIV", "F": "Adresa", "H": "Ogranak apoteke", "I": "Adresa ogranka"}
@@ -384,6 +447,8 @@ def test_overture_supplement():
         lambda t: "beltorg" if t["name"].startswith("Svetofor") else None)
     assert [s["name"] for s in c] == ["Svetofor Ljubić"]
     assert [(s["kind"], s["name"]) for s in o] == [("pice", "Diskont pića Bor")]
+    # lanac sa potpunim spiskom: radnja koje na spisku nema je zatvorena
+    assert supplement([p("Svetofor", "grocery_store", .9, 43.90)], [], [], lambda t: "beltorg", {"beltorg"}) == ([], [])
 
 
 HEAD = LILLY_HEADER

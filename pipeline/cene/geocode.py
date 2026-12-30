@@ -79,7 +79,8 @@ class Town:
                 self.streets[street].append((int(m[1]), m[2], lat, lon))
         self.words = {s: street_words(s) for s in self.streets}
 
-    def find(self, text: str) -> tuple[float, float] | None:
+    def find(self, text: str, rough: bool = False) -> tuple[float, float] | None:
+        """[rough] = dovoljna je ista ulica u blizini: broj koga nema u registru (82, a ulica ide do 60) ili „bb“ u dužoj ulici."""
         want, num, suf = split_address(text)
         scored = sorted(((street_score(want, w), s) for s, w in self.words.items()), reverse=True)
         scored = [x for x in scored if x[0] >= .5]
@@ -92,12 +93,12 @@ class Town:
         if num is None:
             lat, lon = statistics.median(p[2] for p in pts), statistics.median(p[3] for p in pts)
             # bez broja (bb) samo u kratkoj ulici, da greška ne pređe par stotina metara
-            return (lat, lon) if max(dist_m(lat, lon, p[2], p[3]) for p in pts) <= 300 else None
+            return (lat, lon) if max(dist_m(lat, lon, p[2], p[3]) for p in pts) <= (1200 if rough else 300) else None
         same = [p for p in pts if p[0] == num]
         same = [p for p in same if p[1] == suf] or sorted(same, key=lambda p: p[1])[:1]
         if not same:
             near = sorted(pts, key=lambda p: (abs(p[0] - num) + (p[0] - num) % 2 * .5, p[1]))[0]
-            if abs(near[0] - num) > 6:
+            if abs(near[0] - num) > (60 if rough else 6):
                 return None
             same = [near]
         spread = lambda ps: any(dist_m(ps[0][2], ps[0][3], p[2], p[3]) > 400 for p in ps)
@@ -148,12 +149,19 @@ class Geocoder:
         near = {n: p for n, p in near.items() if dist_m(*hint, p[1], p[2]) < 40_000}
         return max(near.items(), key=lambda f: f[1][0], default=None)
 
-    def resolve(self, items: list[tuple[str, str, tuple | None]]):
-        """Popuni keš za (mesto, adresa, približne koordinate ili None). Pali Overpass ne obara ostala mesta."""
+    def center(self, city: str, hint=None) -> tuple[float, float] | None:
+        pl = self.place(city, "", hint) if city else None
+        return pl[1][1:3] if pl else None
+
+    def resolve(self, items: list[tuple[str, str, tuple | None]], rough: bool = False):
+        """Popuni keš za (mesto, adresa, približne koordinate ili None). Pali Overpass ne obara ostala mesta.
+
+        [rough] = kad tačan broj nije nađen, zapamti pod „~“ i mesto u istoj ulici (vidi get_rough).
+        """
         groups = defaultdict(list)
         for city, addr, hint in items:
             k = self.key(city, addr)
-            if k in self.cache or not addr.strip():
+            if not addr.strip() or k in self.cache and (not rough or self.cache[k] or "~" + k in self.cache):
                 continue
             pl = self.place(city, addr, hint)
             if pl:
@@ -188,11 +196,18 @@ class Geocoder:
                     if not p and kind == "village" and split_address(addr)[1] is None:
                         p = (lat, lon)  # „Mršinci bb“: selo bez kućnog broja, radnja je u centru sela
                     self.cache[k] = [round(p[0], 6), round(p[1], 6)] if p else None
+                    if rough and not p:
+                        p = town.find(addr, rough=True) or ((lat, lon) if kind in ("village", "hamlet") else None)
+                        self.cache["~" + k] = [round(p[0], 6), round(p[1], 6)] if p else None
             self.save()
         self.save()
 
     def get(self, city: str, address: str) -> tuple[float, float] | None:
         p = self.cache.get(self.key(city, address))
+        return tuple(p) if p else None
+
+    def get_rough(self, city: str, address: str) -> tuple[float, float] | None:
+        p = self.cache.get("~" + self.key(city, address))
         return tuple(p) if p else None
 
     def save(self):
