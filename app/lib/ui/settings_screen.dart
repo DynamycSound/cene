@@ -30,7 +30,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
   void _snack(String s) => ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(s)));
 
   Future<void> _refresh() async {
-    if (await app.store.download(app.settings.dbUrl) && mounted) _snack('Cene su osvežene.');
+    if (await app.downloadPrices() && mounted) _snack('Cene su osvežene.');
   }
 
   Future<void> _pickModel() async {

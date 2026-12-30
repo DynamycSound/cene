@@ -106,10 +106,10 @@ class _HomeShellState extends State<HomeShell> {
     if (_checked != null && now.difference(_checked!) < const Duration(hours: 1)) return;
     _checked = now;
     try {
-      await app.store.fetchManifest(app.settings.dbUrl);
+      await app.checkPrices();
     } catch (e) {
       _checked = null; // probaj opet pri sledećem otvaranju; do tada rade sačuvane cene
-      debugPrint('provera novih cena: $e');
+      app.store.checkFailed(e);
       return;
     }
     if (app.store.updateAvailable && !await DbStore.metered()) {

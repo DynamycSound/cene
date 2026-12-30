@@ -363,16 +363,21 @@ class PricesAge extends StatelessWidget {
           final text = busy
               ? 'Preuzimam nove cene, ${(s.progress! * 100).round()}%'
               : 'Cene od ${shortDate(built)}'.replaceFirst('od danas', 'su današnje').replaceFirst('od juče', 'su jučerašnje');
+          // stare cene bez objašnjenja izgledaju kao kvar aplikacije
+          final why = old && !busy ? s.error ?? s.checkError : null;
           return Padding(
             padding: const EdgeInsets.fromLTRB(side, 0, 4, 0),
             child: ConstrainedBox(
               constraints: const BoxConstraints(minHeight: 36),
               child: Row(children: [
                 Expanded(
-                    child: Text(text, style: old && !busy ? style?.copyWith(color: context.cs.error) : style)),
+                    child: Text(why == null ? text : '$text $why',
+                        style: old && !busy ? style?.copyWith(color: context.cs.error) : style)),
+                if (why != null && !s.updateAvailable)
+                  TextButton(onPressed: app.downloadPrices, child: const Text('Ponovo')),
                 if (!busy && s.updateAvailable)
                   TextButton(
-                    onPressed: () => s.download(app.settings.dbUrl),
+                    onPressed: app.downloadPrices,
                     child: Text(s.remoteMb == null ? 'Preuzmi nove' : 'Preuzmi nove (${s.remoteMb!.round()} MB)'),
                   ),
               ]),

@@ -10,7 +10,9 @@ import 'package:cene/data/shopping_list.dart';
 import 'package:cene/data/web_shops.dart';
 import 'package:cene/util/fold.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 
@@ -68,6 +70,22 @@ void main() {
     expect(AppSettings.isLocalUrl('http://10.0.2.2:8000/x'), isTrue);
     expect(AppSettings.isLocalUrl(defaultDbUrl), isFalse);
     expect(AppSettings.isLocalUrl('http://192.168.1.5/cene.sqlite.gz'), isFalse); // namerno na kućnoj mreži
+  });
+
+  test('pogrešno ukucana adresa naše baze ne ostaje na telefonu', () async {
+    // stvarni slučaj sa telefona: „release“ umesto „releases“, pa su cene stajale od oktobra
+    const typo = 'https://github.com/DynamycSound/cene/release/download/db/cene.sqlite.gz';
+    expect(AppSettings.isOurRepo(typo), isTrue);
+    expect(AppSettings.isOurRepo('https://github.com/neko/cene/releases/download/db/cene.sqlite.gz'), isFalse);
+    TestWidgetsFlutterBinding.ensureInitialized();
+    FlutterSecureStorage.setMockInitialValues({});
+    for (final (saved, want) in [(typo, defaultDbUrl), ('http://192.168.1.5/cene.sqlite.gz', 'http://192.168.1.5/cene.sqlite.gz')]) {
+      SharedPreferences.setMockInitialValues({'db_url': saved});
+      final s = AppSettings();
+      await s.load();
+      expect(s.dbUrl, want);
+      expect((await SharedPreferences.getInstance()).getString('db_url'), want == defaultDbUrl ? null : saved);
+    }
   });
 
   test('zvanične kategorije se prepoznaju i velikim slovima i bez kvačica', () {

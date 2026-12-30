@@ -18,6 +18,7 @@ class DbStore extends ChangeNotifier {
   double? progress; // 0..1 dok traje preuzimanje
   String? error; // rečenica za korisnika
   String? errorDetail; // tehnički razlog, prikazuje se samo u Opcijama
+  String? checkError; // zašto poslednja provera novih cena nije uspela
   String? remoteBuiltAt;
   double? remoteMb;
 
@@ -57,8 +58,15 @@ class DbStore extends ChangeNotifier {
     final m = jsonDecode(utf8.decode(r.bodyBytes)) as Map<String, dynamic>;
     remoteBuiltAt = m['built_at'] as String?;
     remoteMb = (m['gz_mb'] as num?)?.toDouble();
+    checkError = null;
     notifyListeners();
     return m;
+  }
+
+  void checkFailed(Object e) {
+    debugPrint('provera novih cena: $e');
+    checkError = _human(e);
+    notifyListeners();
   }
 
   bool get updateAvailable =>
@@ -123,6 +131,7 @@ class DbStore extends ChangeNotifier {
       await check.close();
       if (schema != supportedSchema || n == 0) throw StateError('šema baze $schema, aplikacija zna $supportedSchema');
       await tmp.rename((await _nextFile()).path);
+      checkError = null;
       if (install == null || install()) await installPending();
       return true;
     } catch (e) {

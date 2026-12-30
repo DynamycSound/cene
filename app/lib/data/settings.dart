@@ -32,8 +32,9 @@ class AppSettings extends ChangeNotifier {
     radiusKm = _p.getDouble('radius') ?? 0;
     allShops = _p.getBool('all_shops') ?? true;
     dbUrl = _p.getString('db_url') ?? defaultDbUrl;
-    if (isLocalUrl(dbUrl)) {
-      // adresa sa testiranja preko kabla: na telefonu tamo nema ničega, pa se cene nikad ne bi osvežile
+    if (customDbUrl && (isLocalUrl(dbUrl) || isOurRepo(dbUrl))) {
+      // adresa sa testiranja preko kabla ili pogrešno ukucana naša adresa („release/download“ umesto
+      // „releases/download“): tamo nema ničega, pa se cene nikad ne bi osvežile
       dbUrl = defaultDbUrl;
       await _p.remove('db_url');
     }
@@ -47,6 +48,10 @@ class AppSettings extends ChangeNotifier {
     final h = Uri.tryParse(url)?.host ?? '';
     return h.isEmpty || h == 'localhost' || h.startsWith('127.') || h == '10.0.2.2';
   }
+
+  /// adresa na našem GitHub-u: ispravna je samo jedna, [defaultDbUrl]
+  static bool isOurRepo(String url) =>
+      url.toLowerCase().contains(RegExp(r'^https?://(www\.)?github\.com/dynamycsound/cene(/|$)'));
 
   Future<void> addRecent(String q) async {
     final v = q.trim();

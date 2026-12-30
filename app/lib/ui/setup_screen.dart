@@ -29,13 +29,13 @@ class _SetupScreenState extends State<SetupScreen> {
       return;
     }
     try {
-      await app.store.fetchManifest(app.settings.dbUrl); // samo zbog veličine na dugmetu
+      await app.checkPrices(); // samo zbog veličine na dugmetu
     } catch (e) {
       debugPrint('veličina baze: $e');
     }
   }
 
-  Future<void> _download() => app.store.download(app.settings.dbUrl);
+  Future<void> _download() => app.downloadPrices();
 
   @override
   Widget build(BuildContext context) => Scaffold(
