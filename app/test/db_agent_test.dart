@@ -12,6 +12,7 @@ import 'package:cene/data/settings.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
+import 'package:latlong2/latlong.dart';
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 
 const dbPath = '../pipeline/dist/cene.sqlite';
@@ -30,14 +31,15 @@ void main() {
 
   test('pretraga bez dijakritika i ćirilicom, izabrane radnje prve', () async {
     final sel = settings.selectedFormatIds(db);
-    // svi cenovnici izabranih lanaca (Maxi ih ima 5: Maxi, Mega Maxi, Shop and Go, Maxi Online, Profi)
-    expect(sel, hasLength(sel.map((f) => db.formats[f]!.chainId).toSet().length + 4));
+    // Maxi ima 5 cenovnika, a radnje postoje za tri: „Maxi Online“ i „Profi“ ne daju cenu u radnji
+    expect({for (final f in sel) if (db.chains[db.formats[f]!.chainId]!.slug == 'maxi') db.formats[f]!.name},
+        {'Maxi', 'Mega Maxi', 'Shop and Go'});
     final sw = Stopwatch()..start();
     final hits = await db.search('mleko 2,8', sel);
     sw.stop();
     expect(hits, isNotEmpty);
     expect(hits.first.bestSelected, isNotNull);
-    // izabrana su 3 lanca hrane (Maxi sa 5 formata, Lidl, Proleter) – broji se lanac, ne format
+    // izabrana su 3 lanca hrane (Maxi sa 3 formata, Lidl, Proleter) – broji se lanac, ne format
     expect(hits.every((h) => h.offers <= 3), isTrue);
     expect(hits.any((h) => h.offers == 3), isTrue);
     expect(hits.take(10).every((h) => h.name.toLowerCase().contains('ml')), isTrue);
@@ -60,6 +62,19 @@ void main() {
         reason: top.map((h) => h.name).join(' | '));
     // ignore: avoid_print
     print('pretraga "mleko 2,8": ${hits.length} rezultata za ${sw.elapsedMilliseconds} ms; prvi: ${hits.first.name} ${hits.first.bestSelected}');
+  }, skip: skip);
+
+  test('važe samo cenovnici radnji u blizini', () {
+    names(LatLng? at, String slug) =>
+        {for (final f in db.usableFormats(at)) if (db.chains[db.formats[f]!.chainId]!.slug == slug) db.formats[f]!.name};
+    const cacak = LatLng(43.8914, 20.3497);
+    expect(names(cacak, 'maxi'), {'Maxi', 'Mega Maxi'});
+    expect(names(cacak, 'idea'), {'IDEA', 'RODA'}, reason: 'Mercator nije u Čačku');
+    // lanci za čije se radnje ne zna cenovnik zadržavaju sve; u šumi važi najbliža radnja
+    expect(names(cacak, 'univerexport'), hasLength(3));
+    expect(names(const LatLng(43.2, 21.9), 'maxi'), isNotEmpty);
+    expect(names(null, 'lidl'), hasLength(1));
+    db.usableFormats(null);
   }, skip: skip);
 
   test('„mleko“ daje obično mleko, sa najboljom ponudom iz izabranih radnji', () async {

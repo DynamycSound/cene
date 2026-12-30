@@ -20,6 +20,7 @@ class _ProductScreenState extends State<ProductScreen> {
   ProductHit? _p;
   List<Offer> _offers = [];
   Map<int, double> _nearestKm = {}; // chain_id -> km do najbliže radnje
+  Map<int, double> _formatKm = {}; // format_id -> km do najbliže radnje sa tim cenovnikom
   bool _showOthers = false;
 
   @override
@@ -41,16 +42,36 @@ class _ProductScreenState extends State<ProductScreen> {
     final loc = Locator.last ?? (await Locator.current(ask: false)).pos;
     if (loc == null || !mounted) return; // baza se posle zatvaranja ekrana može zameniti novom
     final stores = await db.stores({for (final o in offers) o.chain.id});
-    if (mounted) setState(() => _nearestKm = nearestByChain(stores, loc));
+    if (!mounted) return;
+    setState(() {
+      _nearestKm = nearestByChain(stores, loc);
+      _formatKm = _nearestByFormat(stores, loc);
+    });
+  }
+
+  /// do najbliže radnje u kojoj važi baš prikazana (najniža) cena lanca
+  double? _km(ChainOffer c) {
+    final d = [
+      for (final o in c.offers)
+        if (o.effective - c.best.effective < 0.01) ?_formatKm[o.formatId],
+    ];
+    return d.isEmpty ? _nearestKm[c.chain.id] : d.reduce((a, b) => a < b ? a : b);
   }
 
   @override
   Widget build(BuildContext context) {
     final p = _p;
     if (p == null) return Scaffold(appBar: AppBar(), body: const Center(child: CircularProgressIndicator()));
-    final sel = app.settings.selectedFormatIds(app.store.db!);
+    final db = app.store.db!;
+    final usable = db.usableFormats(Locator.last);
+    final sel = app.settings.selectedFormatIds(db);
     final mine = groupByChain(_offers.where((o) => sel.contains(o.formatId)));
-    final others = groupByChain(_offers.where((o) => !sel.contains(o.formatId)));
+    var others = groupByChain(_offers.where((o) => usable.contains(o.formatId) && !sel.contains(o.formatId)));
+    if (mine.isEmpty && others.isEmpty) others = groupByChain(_offers); // ima ga samo na sajtu ili u drugom delu Srbije
+    final online = {
+      for (final o in _offers)
+        if (!usable.contains(o.formatId) && (o.formatName ?? '').toLowerCase().contains('online')) o.chain.id: o,
+    };
     final open = _showOthers || mine.isEmpty;
     return Scaffold(
       appBar: AppBar(),
@@ -75,7 +96,7 @@ class _ProductScreenState extends State<ProductScreen> {
             child: Text('Nema ga u tvojim radnjama.', textAlign: TextAlign.center, style: context.txt.titleMedium),
           )
         else
-          _Best(p, mine, km: _nearestKm[mine.first.chain.id]),
+          _Best(p, mine, km: _km(mine.first), online: online[mine.first.chain.id]),
         if (mine.isNotEmpty) ...[
           const SizedBox(height: 16),
           ListTile(
@@ -90,7 +111,7 @@ class _ProductScreenState extends State<ProductScreen> {
           const Divider(indent: side, endIndent: side),
           for (final (i, c) in mine.skip(1).indexed) ...[
             if (i > 0) const RowLine(indent: side + 40 + 12),
-            _ChainRow(c, km: _nearestKm[c.chain.id], than: mine.first.best.effective),
+            _ChainRow(c, km: _km(c), online: online[c.chain.id], than: mine.first.best.effective),
           ],
         ],
         if (others.isNotEmpty) ...[
@@ -106,7 +127,7 @@ class _ProductScreenState extends State<ProductScreen> {
           if (open)
             for (final (i, c) in others.indexed) ...[
               if (i > 0) const RowLine(indent: side + 40 + 12),
-              _ChainRow(c, km: _nearestKm[c.chain.id]),
+              _ChainRow(c, km: _km(c), online: online[c.chain.id]),
             ],
         ],
         if (p.hasBarcode)
@@ -129,8 +150,18 @@ Map<int, double> nearestByChain(List<Store> stores, LatLng pos) {
   return out;
 }
 
-/// dodatni redovi uz ponudu: vrsta radnje, kraj akcije, stariji cenovnik
-List<String> _notes(ChainOffer c) {
+Map<int, double> _nearestByFormat(List<Store> stores, LatLng pos) {
+  final out = <int, double>{};
+  for (final s in stores) {
+    if (s.formatId == null) continue;
+    final d = Locator.km(pos, s.lat, s.lon);
+    if (d < (out[s.formatId!] ?? double.infinity)) out[s.formatId!] = d;
+  }
+  return out;
+}
+
+/// dodatni redovi uz ponudu: vrsta radnje, kraj akcije, stariji cenovnik, niža cena na sajtu lanca
+List<String> _notes(ChainOffer c, Offer? online) {
   final o = c.best;
   final built = app.store.builtAt;
   final d = o.date;
@@ -141,6 +172,7 @@ List<String> _notes(ChainOffer c) {
     ?c.formatNote,
     if (o.onSale && o.saleTo != null) 'Akcija do ${fmtDateInt(o.saleTo)}',
     if (age > 3) 'Cena od ${fmtDateInt(d)}',
+    if (online != null && o.effective - online.effective >= 0.01) '${online.formatName}: ${fmtPrice(online.effective)}',
   ];
 }
 
@@ -149,7 +181,8 @@ class _Best extends StatelessWidget {
   final ProductHit p;
   final List<ChainOffer> mine;
   final double? km;
-  const _Best(this.p, this.mine, {this.km});
+  final Offer? online;
+  const _Best(this.p, this.mine, {this.km, this.online});
 
   @override
   Widget build(BuildContext context) {
@@ -176,7 +209,7 @@ class _Best extends StatelessWidget {
               textAlign: TextAlign.center, style: context.txt.bodyLarge)
         else if (mine.length > 1)
           Text('Ista cena u svim tvojim radnjama', textAlign: TextAlign.center, style: context.txt.bodyLarge),
-        for (final n in [?per, ..._notes(c)])
+        for (final n in [?per, ..._notes(c, online)])
           Padding(padding: const EdgeInsets.only(top: 2), child: Text(n, textAlign: TextAlign.center, style: muted)),
       ]),
     );
@@ -187,7 +220,8 @@ class _ChainRow extends StatelessWidget {
   final ChainOffer c;
   final double? km;
   final double? than; // najbolja cena, za razliku
-  const _ChainRow(this.c, {this.km, this.than});
+  final Offer? online;
+  const _ChainRow(this.c, {this.km, this.than, this.online});
 
   @override
   Widget build(BuildContext context) {
@@ -200,7 +234,7 @@ class _ChainRow extends StatelessWidget {
         Expanded(
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             Text(km == null ? c.chain.name : '${c.chain.name}, ${fmtKm(km!)}', style: context.txt.bodyLarge),
-            for (final n in _notes(c)) Text(n, style: context.txt.bodySmall),
+            for (final n in _notes(c, online)) Text(n, style: context.txt.bodySmall),
           ]),
         ),
         const SizedBox(width: 12),

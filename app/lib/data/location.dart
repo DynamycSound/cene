@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:latlong2/latlong.dart';
 
@@ -41,6 +42,18 @@ class Locator {
       return LocationResult(last);
     } catch (e) {
       return LocationResult(last, last == null ? 'Telefon još nema signal za lokaciju.' : null);
+    }
+  }
+
+  /// Poslednja poznata lokacija, bez pitanja i bez paljenja GPS-a: da se odmah zna koje su radnje blizu.
+  static Future<void> warm() async {
+    try {
+      final perm = await Geolocator.checkPermission();
+      if (perm != LocationPermission.always && perm != LocationPermission.whileInUse) return;
+      final p = await Geolocator.getLastKnownPosition(forceAndroidLocationManager: true).timeout(const Duration(seconds: 1));
+      if (p != null) last = LatLng(p.latitude, p.longitude);
+    } catch (e) {
+      debugPrint('poslednja lokacija: $e'); // cene se tada računaju za celu Srbiju
     }
   }
 

@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 
 import '../app_state.dart';
 import '../data/categories.dart';
+import '../data/db.dart';
 import '../data/models.dart';
 import '../data/web_shops.dart';
 import '../main.dart';
@@ -61,12 +62,13 @@ class _SearchScreenState extends State<SearchScreen> {
   }
 
   String _dealsFor = '';
+  String _key(PriceDb db) => '${db.builtAt}${app.settings.selectedFormatIds(db).toList()..sort()}';
 
   /// promenjen izbor radnji ili nova baza
   void _refresh() {
     if (!mounted || app.store.db == null) return;
     setState(() {});
-    final key = '${app.store.db!.builtAt}${app.settings.selected.toList()..sort()}';
+    final key = _key(app.store.db!);
     if (key == _dealsFor) return; // napredak preuzimanja javlja promenu stotinu puta
     _loadDeals();
     if (searchText.text.trim().isNotEmpty) _searchLocal();
@@ -75,7 +77,7 @@ class _SearchScreenState extends State<SearchScreen> {
   Future<void> _loadDeals() async {
     final db = app.store.db;
     if (db == null) return;
-    final key = _dealsFor = '${db.builtAt}${app.settings.selected.toList()..sort()}';
+    final key = _dealsFor = _key(db);
     final d = await db.deals(app.settings.selectedFormatIds(db));
     if (mounted && key == _dealsFor) setState(() => _deals = d);
   }

@@ -2,6 +2,7 @@ import 'package:flutter/foundation.dart';
 
 import 'data/db_store.dart';
 import 'data/images.dart';
+import 'data/location.dart';
 import 'data/settings.dart';
 import 'data/shopping_list.dart';
 
@@ -15,7 +16,17 @@ class AppState {
     await settings.load();
     await list.load();
     await ProductImages.instance.load();
+    await Locator.warm();
     await store.openExisting();
+  }
+
+  /// Pri povratku u aplikaciju: možda si sada u drugom gradu, pa važe cene drugih radnji.
+  Future<void> checkPlace() async {
+    final db = store.db;
+    if (db == null) return;
+    final before = settings.selectedFormatIds(db);
+    await Locator.warm();
+    if (identical(db, store.db) && !setEquals(before, settings.selectedFormatIds(db))) settings.placeChanged();
   }
 
   /// Pogledaj da li ima novih cena. Ako na sačuvanoj adresi više nema ničega, a na podrazumevanoj ima, prelazi na nju.

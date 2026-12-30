@@ -3,12 +3,13 @@ import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'db.dart';
+import 'location.dart';
 
 const defaultModel = 'openrouter/free';
 const defaultDbUrl = 'https://github.com/DynamycSound/cene/releases/download/db/cene.sqlite.gz';
 
 /// Podešavanja korisnika. Izbor radnji se čuva po lancu ("maxi|"), ne po id-u,
-/// jer se id-evi menjaju pri svakom novom buildu baze. Svi cenovnici lanca (Maxi, Mega Maxi, Shop&Go…) idu zajedno.
+/// jer se id-evi menjaju pri svakom novom buildu baze. Lanac se bira ceo, a cene se uzimaju iz cenovnika njegovih radnji u blizini.
 class AppSettings extends ChangeNotifier {
   final _secure = const FlutterSecureStorage();
   late SharedPreferences _p;
@@ -80,11 +81,14 @@ class AppSettings extends ChangeNotifier {
     notifyListeners();
   }
 
-  /// id-evi svih cenovnika izabranih lanaca u trenutnoj bazi
+  /// id-evi cenovnika izabranih lanaca koji važe u radnjama blizu tebe
   Set<int> selectedFormatIds(PriceDb db) => {
-        for (final f in db.formats.values)
-          if (isSelected(db.chains[f.chainId]!.slug)) f.id,
+        for (final f in db.usableFormats(Locator.last))
+          if (isSelected(db.chains[db.formats[f]!.chainId]!.slug)) f,
       };
+
+  /// lokacija se promenila toliko da važe drugi cenovnici: ekrani računaju ponovo
+  void placeChanged() => notifyListeners();
 
   /// izabrani lanci (i web prodavnice)
   Set<int> selectedChainIds(PriceDb db) => {

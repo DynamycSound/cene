@@ -107,17 +107,19 @@ class _MapScreenState extends State<MapScreen> {
     final stores = await db.stores(one != null ? {one} : db.chains.keys.toSet());
     final byFormat = <int, Offer>{}, byChain = <int, Offer>{};
     if (widget.productId != null) {
+      final usable = db.usableFormats(Locator.last);
       for (final o in await db.offers(widget.productId!)) {
         byFormat[o.formatId] = o;
+        if (!usable.contains(o.formatId)) continue;
         final c = byChain[o.chain.id];
         if (c == null || o.effective < c.effective) byChain[o.chain.id] = o;
       }
     }
     final shops = [
       for (final s in stores)
-        // na mapi proizvoda samo radnje koje ga imaju; cena je iz cenovnika te radnje ako se zna, inače najniža u lancu
-        if (widget.productId == null || byChain[s.chainId] != null)
-          MapShop.chain(s, offer: byFormat[s.formatId] ?? byChain[s.chainId], mine: mine.contains(s.chainId)),
+        // na mapi proizvoda samo radnje koje ga imaju; cena je iz cenovnika te radnje, a ako se on ne zna, najniža u lancu
+        if (s.formatId == null ? byChain[s.chainId] : byFormat[s.formatId] case final o when o != null || widget.productId == null)
+          MapShop.chain(s, offer: o, mine: mine.contains(s.chainId)),
       if (_general)
         for (final o in await db.otherStores()) MapShop.other(o),
     ];

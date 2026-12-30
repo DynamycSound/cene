@@ -90,7 +90,10 @@ class _HomeShellState extends State<HomeShell> {
   @override
   void initState() {
     super.initState();
-    _lifecycle = AppLifecycleListener(onResume: refreshPrices);
+    _lifecycle = AppLifecycleListener(onResume: () {
+      app.checkPlace();
+      refreshPrices();
+    });
     refreshPrices();
   }
 

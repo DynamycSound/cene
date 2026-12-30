@@ -1,7 +1,9 @@
+import 'package:latlong2/latlong.dart';
 import 'package:sqflite/sqflite.dart';
 
 import '../util/fold.dart';
 import 'categories.dart';
+import 'location.dart';
 import 'models.dart';
 
 /// Lokalna baza cena (cene.sqlite koju pravi pipeline/GitHub Actions). Samo za čitanje.
@@ -14,6 +16,11 @@ class PriceDb {
   /// zvaničan naziv kategorije -> id-evi u bazi
   final Map<String, Set<int>> categoryIds = {};
   final Map<int, String> _groupOf = {}; // kategorija -> sličica grupe
+
+  /// radnje za koje se zna po kom cenovniku rade, samo za lance sa više cenovnika: (lanac, cenovnik, mesto)
+  final List<(int, int, LatLng)> _formatStores = [];
+  Set<int> _usable = {};
+  LatLng? _usableAt;
 
   PriceDb._(this.db);
 
@@ -41,6 +48,12 @@ class PriceDb {
       formats[f.id] = f;
       formatsOfChain.putIfAbsent(f.chainId, () => []).add(f);
     }
+    for (final r in await db.rawQuery('SELECT chain_id, format_id, lat, lon FROM stores WHERE format_id IS NOT NULL')) {
+      final c = r['chain_id'] as int;
+      if ((formatsOfChain[c]?.length ?? 0) < 2) continue;
+      _formatStores.add((c, r['format_id'] as int, LatLng((r['lat'] as num).toDouble(), (r['lon'] as num).toDouble())));
+    }
+    usableFormats(null);
     for (final r in await db.query('categories')) {
       final c = officialCategory((r['name'] ?? '') as String);
       if (c != null) categoryIds.putIfAbsent(c, () => {}).add(r['id'] as int);
@@ -52,6 +65,29 @@ class PriceDb {
         }
       }
     }
+  }
+
+  static const _nearKm = 10.0;
+
+  /// Cenovnici po kojima se stvarno može kupiti u radnji: oni koji važe blizu [pos] (10 km), a ako tu lanac nema radnju,
+  /// cenovnik najbliže. Bez lokacije svi koji imaju bar jednu radnju. „Maxi Online“ i cenovnik radnje u drugom gradu
+  /// inače bi dali cenu koje u radnji pored tebe nema. Kad se za lanac ne zna koja radnja ima koji cenovnik, važe svi.
+  Set<int> usableFormats(LatLng? pos) {
+    if (_usable.isNotEmpty && pos == _usableAt) return _usable;
+    final near = <int, Set<int>>{}, all = <int, Set<int>>{};
+    final closest = <int, (double, int)>{};
+    for (final (chain, format, at) in _formatStores) {
+      all.putIfAbsent(chain, () => {}).add(format);
+      if (pos == null) continue;
+      final d = Locator.km(pos, at.latitude, at.longitude);
+      if (d <= _nearKm) near.putIfAbsent(chain, () => {}).add(format);
+      if (d < (closest[chain]?.$1 ?? double.infinity)) closest[chain] = (d, format);
+    }
+    _usableAt = pos;
+    return _usable = {
+      for (final e in formatsOfChain.entries)
+        ...near[e.key] ?? (closest[e.key] != null ? {closest[e.key]!.$2} : all[e.key] ?? {for (final f in e.value) f.id}),
+    };
   }
 
   String get builtAt => meta['built_at'] ?? '';
@@ -108,7 +144,7 @@ class PriceDb {
     final eff = _effSql(todayInt());
     return 'SELECT p.id, p.ean, p.name, p.brand, p.unit, p.image, p.image_big, p.category_id, p.n_chains, '
         'MIN(CASE WHEN pr.format_id IN (${_ids(selected)}) THEN $eff END) AS best_sel, '
-        'MIN($eff) AS best_all, '
+        'COALESCE(MIN(CASE WHEN pr.format_id IN (${_ids(_usable)}) THEN $eff END), MIN($eff)) AS best_all, '
         // broj različitih izabranih lanaca (Maxi i Mega Maxi su jedan lanac); format→lanac je ugrađen u upit,
         // JOIN na formats bi naterao SQLite na ~15× sporiji plan
         'COUNT(DISTINCT ${_chainOfSelected(selected)}) AS n_offers '
