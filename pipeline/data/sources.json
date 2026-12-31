@@ -600,7 +600,7 @@
   "org": "Konovo doo",
   "resource_id": "b2331a11-569c-454b-a608-21ab93763dba",
   "url": "https://konovo.rs/wp-content/uploads/cenovnik/cene_proizvoda_konovo.csv",
-  "last_modified": "2026-12-30T14:02:49.417000+00:00",
+  "last_modified": "2026-12-31T00:21:30.114000+00:00",
   "columns": [
    "Kategorija",
    "\"Naziv kategorije\"",
@@ -626,8 +626,8 @@
   "org_id": "6a3e651570f0350da0facf98",
   "org": "Laguna d.o.o.",
   "resource_id": "20d70393-1449-4958-968a-1aceed268d9d",
-  "url": "https://data.gov.rs/s/resources/cenovnik-laguna-d-o-o/20261230-180027/cenovnik.csv",
-  "last_modified": "2026-12-30T18:00:27.186000+00:00",
+  "url": "https://data.gov.rs/s/resources/cenovnik-laguna-d-o-o/20261231-000025/cenovnik.csv",
+  "last_modified": "2026-12-31T00:00:25.585000+00:00",
   "columns": [
    "KATEGORIJA",
    "NAZIV KATEGORIJE",

@@ -1182,190 +1182,16 @@
 ],
 "dm": [
 {
-"city": "Subotica",
-"address": "Korzo 10C",
-"lat": 46.100584,
-"lon": 19.668979
-},
-{
-"city": "Subotica",
-"address": "Segedinski put 88A",
-"lat": 46.10015,
-"lon": 19.697583
-},
-{
-"city": "Futog",
-"address": "Cara Lazara 11",
-"lat": 45.238142,
-"lon": 19.702678
-},
-{
-"city": "Vrbas",
-"address": "Njegoševa 2",
-"lat": 45.56444,
-"lon": 19.6474
-},
-{
-"city": "Šabac",
-"address": "Zapadna transverzala I 4",
-"lat": 44.75397,
-"lon": 19.663582
+"city": "Beograd (Novi Beograd)",
+"address": "Bulevar Mihajla Pupina 181",
+"lat": 44.831498,
+"lon": 20.410092
 },
 {
 "city": "Sombor",
 "address": "Kralja Petra I 15",
 "lat": 45.771837,
 "lon": 19.11671
-},
-{
-"city": "Sombor",
-"address": "Štrosmajerova 28",
-"lat": 45.764549,
-"lon": 19.125153
-},
-{
-"city": "Sremska Mitrovica",
-"address": "Marka Aurelija BB",
-"lat": 44.970822,
-"lon": 19.637867
-},
-{
-"city": "Šabac",
-"address": "Vojvode Janka Stojićevića 5",
-"lat": 44.748717,
-"lon": 19.70678
-},
-{
-"city": "Sremska Mitrovica",
-"address": "Bulevar Konstantina Velikog 21D/21J",
-"lat": 44.977078,
-"lon": 19.591824
-},
-{
-"city": "Subotica",
-"address": "Braće Radića 120",
-"lat": 46.090003,
-"lon": 19.673683
-},
-{
-"city": "Bačka Palanka",
-"address": "Kralja Petra Prvog 119A",
-"lat": 45.250139,
-"lon": 19.402556
-},
-{
-"city": "Loznica",
-"address": "Filipa Kljajića 3G",
-"lat": 44.540754,
-"lon": 19.228074
-},
-{
-"city": "Šid",
-"address": "Laze Kostića 1Đ",
-"lat": 45.122617,
-"lon": 19.221249
-},
-{
-"city": "Beograd (Rakovica)",
-"address": "Patrijarha Dimitrija 14",
-"lat": 44.739947,
-"lon": 20.436942
-},
-{
-"city": "Aranđelovac",
-"address": "Zanatlijska bb",
-"lat": 44.303019,
-"lon": 20.588395
-},
-{
-"city": "Inđija",
-"address": "Vojvode Stepe 11",
-"lat": 45.049725,
-"lon": 20.082464
-},
-{
-"city": "Beograd (Stari Grad)",
-"address": "Masarikova 5",
-"lat": 44.807055,
-"lon": 20.463667
-},
-{
-"city": "Zrenjanin",
-"address": "Bagljaš Zapad 5",
-"lat": 45.376626,
-"lon": 20.35382
-},
-{
-"city": "Beograd (Zvezdara)",
-"address": "Rableova 19",
-"lat": 44.788017,
-"lon": 20.533042
-},
-{
-"city": "Beograd (Voždovac)",
-"address": "Braće Jerković 137A",
-"lat": 44.764033,
-"lon": 20.494144
-},
-{
-"city": "Beograd (Vračar)",
-"address": "Nevesinjska 2",
-"lat": 44.798997,
-"lon": 20.472822
-},
-{
-"city": "Beograd (Novi Beograd)",
-"address": "Milentija Popovića 9",
-"lat": 44.809264,
-"lon": 20.431444
-},
-{
-"city": "Beograd (Palilula)",
-"address": "Uralska 3",
-"lat": 44.817017,
-"lon": 20.512139
-},
-{
-"city": "Beograd (Zvezdara)",
-"address": "Vojislava Ilića 141",
-"lat": 44.787386,
-"lon": 20.502911
-},
-{
-"city": "Beograd (Čukarica)",
-"address": "Darinke Radović 33",
-"lat": 44.730629,
-"lon": 20.383053
-},
-{
-"city": "Borča",
-"address": "Bratstva i jedinstva 2G",
-"lat": 44.889043,
-"lon": 20.458224
-},
-{
-"city": "Beograd (Vračar)",
-"address": "Bulevar kralja Aleksandra 30-32",
-"lat": 44.808932,
-"lon": 20.46844
-},
-{
-"city": "Beograd (Stari Grad)",
-"address": "Terazije 6",
-"lat": 44.81444,
-"lon": 20.460114
-},
-{
-"city": "Beograd (Zemun)",
-"address": "Batajnički drum 1",
-"lat": 44.862485,
-"lon": 20.367258
-},
-{
-"city": "Beograd (Novi Beograd)",
-"address": "Bulevar Mihajla Pupina 181",
-"lat": 44.831498,
-"lon": 20.410092
 },
 {
 "city": "Kaluđerica",
@@ -1386,226 +1212,16 @@
 "lon": 20.500017
 },
 {
+"city": "Sombor",
+"address": "Štrosmajerova 28",
+"lat": 45.764549,
+"lon": 19.125153
+},
+{
 "city": "Beograd (Novi Beograd)",
 "address": "Jurija Gagarina 30G",
 "lat": 44.803787,
 "lon": 20.387141
-},
-{
-"city": "Beograd (Palilula)",
-"address": "Marijane Gregoran 58",
-"lat": 44.812858,
-"lon": 20.513494
-},
-{
-"city": "Beograd (Novi Beograd)",
-"address": "Bulevar Mihajla Pupina 4",
-"lat": 44.815478,
-"lon": 20.437228
-},
-{
-"city": "Beograd (Zemun)",
-"address": "22 Oktobra 7A",
-"lat": 44.837911,
-"lon": 20.41481
-},
-{
-"city": "Beograd (Savski Venac)",
-"address": "Neznanog junaka 23",
-"lat": 44.773487,
-"lon": 20.462583
-},
-{
-"city": "Beograd (Novi Beograd)",
-"address": "Japanska 19",
-"lat": 44.804256,
-"lon": 20.377145
-},
-{
-"city": "Beograd (Novi Beograd)",
-"address": "Narodnih heroja 63",
-"lat": 44.817652,
-"lon": 20.401706
-},
-{
-"city": "Beograd (Stari Grad)",
-"address": "Makedonska 44",
-"lat": 44.815278,
-"lon": 20.465373
-},
-{
-"city": "Smederevo",
-"address": "Despota Đurđa 15",
-"lat": 44.667442,
-"lon": 20.926235
-},
-{
-"city": "Smederevo",
-"address": "Crvene Armije 65V",
-"lat": 44.647418,
-"lon": 20.948424
-},
-{
-"city": "Obrenovac",
-"address": "Đačkog bataljona 25A",
-"lat": 44.64849,
-"lon": 20.188288
-},
-{
-"city": "Beograd (Voždovac)",
-"address": "Zaplanjska 32",
-"lat": 44.774883,
-"lon": 20.490372
-},
-{
-"city": "Beograd (Čukarica)",
-"address": "Radnička 9",
-"lat": 44.787537,
-"lon": 20.418228
-},
-{
-"city": "Beograd (Zvezdara)",
-"address": "Braće Radovanovića 17",
-"lat": 44.793535,
-"lon": 20.481282
-},
-{
-"city": "Beograd (Novi Beograd)",
-"address": "Jurija Gagarina 20E",
-"lat": 44.804976,
-"lon": 20.401156
-},
-{
-"city": "Surčin",
-"address": "Dubrovačka 3A",
-"lat": 44.792308,
-"lon": 20.273166
-},
-{
-"city": "Beograd (Voždovac)",
-"address": "Vojvode Stepe 318",
-"lat": 44.76452,
-"lon": 20.481563
-},
-{
-"city": "Zrenjanin",
-"address": "Topličina 6",
-"lat": 45.389056,
-"lon": 20.400314
-},
-{
-"city": "Smederevska Palanka",
-"address": "Veljka Vlahovića 11Đ",
-"lat": 44.371511,
-"lon": 20.959699
-},
-{
-"city": "Zuce",
-"address": "Astrid Lindgren 21",
-"lat": 44.713265,
-"lon": 20.558584
-},
-{
-"city": "Mladenovac",
-"address": "Braće Badžak 2",
-"lat": 44.447132,
-"lon": 20.687063
-},
-{
-"city": "Novi Sad",
-"address": "Braće Ribnikar 29",
-"lat": 45.247861,
-"lon": 19.835198
-},
-{
-"city": "Beograd (Novi Beograd)",
-"address": "Omladinskih brigada 86A",
-"lat": 44.81198,
-"lon": 20.40163
-},
-{
-"city": "Novi Sad",
-"address": "Trg majke Jevrosime 21",
-"lat": 45.261408,
-"lon": 19.81306
-},
-{
-"city": "Novi Sad",
-"address": "Episkopa Visariona 2C",
-"lat": 45.259448,
-"lon": 19.850974
-},
-{
-"city": "Novi Sad",
-"address": "Bulevar Oslobođenja 119",
-"lat": 45.246448,
-"lon": 19.843486
-},
-{
-"city": "Beograd (Novi Beograd)",
-"address": "Milutina Milankovića 34",
-"lat": 44.807153,
-"lon": 20.424692
-},
-{
-"city": "Beograd (Stari Grad)",
-"address": "Brankova 3",
-"lat": 44.814176,
-"lon": 20.456511
-},
-{
-"city": "Vršac",
-"address": "Trg Pobede 7",
-"lat": 45.120384,
-"lon": 21.298954
-},
-{
-"city": "Požarevac",
-"address": "Voje Dulića 4",
-"lat": 44.621196,
-"lon": 21.186662
-},
-{
-"city": "Beograd (Rakovica)",
-"address": "Vidikovački venac 102G",
-"lat": 44.739892,
-"lon": 20.416158
-},
-{
-"city": "Beograd (Čukarica)",
-"address": "Beogradskog bataljona 4",
-"lat": 44.773938,
-"lon": 20.416521
-},
-{
-"city": "Smederevo",
-"address": "Šalinačka 58",
-"lat": 44.675836,
-"lon": 20.946617
-},
-{
-"city": "Novi Sad",
-"address": "Olge Petrov 27",
-"lat": 45.244564,
-"lon": 19.819848
-},
-{
-"city": "Beograd (Stari Grad)",
-"address": "Knez Mihailova 54",
-"lat": 44.820096,
-"lon": 20.454328
-},
-{
-"city": "Beograd (Stari Grad)",
-"address": "Kralja Milana 35",
-"lat": 44.80429,
-"lon": 20.46593
-},
-{
-"city": "Beograd (Stari Grad)",
-"address": "Cara Uroša 57",
-"lat": 44.826543,
-"lon": 20.459963
 },
 {
 "city": "Požarevac",
@@ -1638,10 +1254,28 @@
 "lon": 20.201464
 },
 {
+"city": "Prokuplje",
+"address": "Vuka Karadžića 3G",
+"lat": 43.242009,
+"lon": 21.607007
+},
+{
+"city": "Kruševac",
+"address": "Krfska 37",
+"lat": 43.56954,
+"lon": 21.339248
+},
+{
 "city": "Beograd (Voždovac)",
 "address": "Vojvode Stepe 116A",
 "lat": 44.778465,
 "lon": 20.473606
+},
+{
+"city": "Novi Pazar",
+"address": "Rifata Burdževića BB",
+"lat": 43.141098,
+"lon": 20.514817
 },
 {
 "city": "Užice",
@@ -1656,10 +1290,22 @@
 "lon": 20.411879
 },
 {
+"city": "Beograd (Palilula)",
+"address": "Marijane Gregoran 58",
+"lat": 44.812858,
+"lon": 20.513494
+},
+{
 "city": "Pančevo",
 "address": "Miloša Obrenovića 12",
 "lat": 44.869337,
 "lon": 20.659795
+},
+{
+"city": "Jagodina",
+"address": "Vuka Bojovića 2V",
+"lat": 43.967358,
+"lon": 21.264311
 },
 {
 "city": "Beograd (Novi Beograd)",
@@ -1668,16 +1314,82 @@
 "lon": 20.414331
 },
 {
+"city": "Beograd (Novi Beograd)",
+"address": "Bulevar Mihajla Pupina 4",
+"lat": 44.815478,
+"lon": 20.437228
+},
+{
 "city": "Lazarevac",
 "address": "Železnička 4",
 "lat": 44.386823,
 "lon": 20.250984
 },
 {
+"city": "Beograd (Zemun)",
+"address": "22 Oktobra 7A",
+"lat": 44.837911,
+"lon": 20.41481
+},
+{
+"city": "Beograd (Savski Venac)",
+"address": "Neznanog junaka 23",
+"lat": 44.773487,
+"lon": 20.462583
+},
+{
+"city": "Sremska Mitrovica",
+"address": "Marka Aurelija BB",
+"lat": 44.970822,
+"lon": 19.637867
+},
+{
+"city": "Novi Sad",
+"address": "Episkopa Visariona 2C",
+"lat": 45.259448,
+"lon": 19.850974
+},
+{
+"city": "Beograd (Zemun)",
+"address": "Batajnički drum 1",
+"lat": 44.862485,
+"lon": 20.367258
+},
+{
+"city": "Beograd (Stari Grad)",
+"address": "Kralja Milana 35",
+"lat": 44.80429,
+"lon": 20.46593
+},
+{
+"city": "Beograd (Stari Grad)",
+"address": "Cara Uroša 57",
+"lat": 44.826543,
+"lon": 20.459963
+},
+{
+"city": "Kraljevo",
+"address": "Trg Srpskih ratnika 5",
+"lat": 43.724271,
+"lon": 20.687989
+},
+{
 "city": "Čačak",
 "address": "Nikole Tesle 11",
 "lat": 43.890169,
 "lon": 20.371246
+},
+{
+"city": "Beograd (Novi Beograd)",
+"address": "Japanska 19",
+"lat": 44.804256,
+"lon": 20.377145
+},
+{
+"city": "Kragujevac",
+"address": "Kralja Aleksandra I Karađorđevića 32",
+"lat": 44.01165,
+"lon": 20.913539
 },
 {
 "city": "Novi Sad",
@@ -1692,10 +1404,28 @@
 "lon": 20.389574
 },
 {
+"city": "Beograd (Novi Beograd)",
+"address": "Narodnih heroja 63",
+"lat": 44.817652,
+"lon": 20.401706
+},
+{
 "city": "Beograd (Zvezdara)",
 "address": "Ustanička 64A",
 "lat": 44.785872,
 "lon": 20.480561
+},
+{
+"city": "Niš (Medijana)",
+"address": "Trg Kralja Milana 11",
+"lat": 43.321741,
+"lon": 21.895269
+},
+{
+"city": "Kragujevac",
+"address": "Doktora Zorana Đinđića 13",
+"lat": 44.012135,
+"lon": 20.917856
 },
 {
 "city": "Novi Sad",
@@ -1704,10 +1434,40 @@
 "lon": 19.826266
 },
 {
+"city": "Niš (Medijana)",
+"address": "Vizantijski Bulevar 1A",
+"lat": 43.32313,
+"lon": 21.92531
+},
+{
+"city": "Beograd (Stari Grad)",
+"address": "Makedonska 44",
+"lat": 44.815278,
+"lon": 20.465373
+},
+{
 "city": "Novi Sad",
 "address": "Narodnog fronta 23B",
 "lat": 45.239567,
 "lon": 19.835999
+},
+{
+"city": "Smederevo",
+"address": "Despota Đurđa 15",
+"lat": 44.667442,
+"lon": 20.926235
+},
+{
+"city": "Šabac",
+"address": "Vojvode Janka Stojićevića 5",
+"lat": 44.748717,
+"lon": 19.70678
+},
+{
+"city": "Smederevo",
+"address": "Crvene Armije 65V",
+"lat": 44.647418,
+"lon": 20.948424
 },
 {
 "city": "Stara Pazova",
@@ -1734,6 +1494,18 @@
 "lon": 19.898145
 },
 {
+"city": "Obrenovac",
+"address": "Đačkog bataljona 25A",
+"lat": 44.64849,
+"lon": 20.188288
+},
+{
+"city": "Niš",
+"address": "Pane Đukića 31E",
+"lat": 43.332078,
+"lon": 21.919624
+},
+{
 "city": "Gornji Milanovac",
 "address": "Milojka Veljovića 109",
 "lat": 44.031754,
@@ -1746,10 +1518,40 @@
 "lon": 20.033557
 },
 {
+"city": "Beograd (Voždovac)",
+"address": "Zaplanjska 32",
+"lat": 44.774883,
+"lon": 20.490372
+},
+{
+"city": "Kraljevo",
+"address": "Dušana Popovića 39A",
+"lat": 43.716173,
+"lon": 20.69364
+},
+{
 "city": "Jagodina",
 "address": "Kneginje Milice 10",
 "lat": 43.979251,
 "lon": 21.259887
+},
+{
+"city": "Beograd (Čukarica)",
+"address": "Radnička 9",
+"lat": 44.787537,
+"lon": 20.418228
+},
+{
+"city": "Beograd (Zvezdara)",
+"address": "Braće Radovanovića 17",
+"lat": 44.793535,
+"lon": 20.481282
+},
+{
+"city": "Sremska Mitrovica",
+"address": "Bulevar Konstantina Velikog 21D/21J",
+"lat": 44.977078,
+"lon": 19.591824
 },
 {
 "city": "Beograd (Stari Grad)",
@@ -1758,10 +1560,28 @@
 "lon": 20.45873
 },
 {
+"city": "Leskovac",
+"address": "Bulevar oslobođenja BB",
+"lat": 42.996126,
+"lon": 21.944776
+},
+{
+"city": "Subotica",
+"address": "Braće Radića 120",
+"lat": 46.090003,
+"lon": 19.673683
+},
+{
 "city": "Beograd (Vračar)",
 "address": "Rudnička 14",
 "lat": 44.792386,
 "lon": 20.468622
+},
+{
+"city": "Beograd (Novi Beograd)",
+"address": "Jurija Gagarina 20E",
+"lat": 44.804976,
+"lon": 20.401156
 },
 {
 "city": "Novi Sad",
@@ -1794,6 +1614,12 @@
 "lon": 20.453995
 },
 {
+"city": "Pirot",
+"address": "Vojvode Mišića BB",
+"lat": 43.162106,
+"lon": 22.581484
+},
+{
 "city": "Beograd (Novi Beograd)",
 "address": "Aleksinačkih rudara 39G",
 "lat": 44.825425,
@@ -1804,6 +1630,24 @@
 "address": "Raška Dimitrijevića 2",
 "lat": 44.81405,
 "lon": 20.37591
+},
+{
+"city": "Surčin",
+"address": "Dubrovačka 3A",
+"lat": 44.792308,
+"lon": 20.273166
+},
+{
+"city": "Bačka Palanka",
+"address": "Kralja Petra Prvog 119A",
+"lat": 45.250139,
+"lon": 19.402556
+},
+{
+"city": "Beograd (Voždovac)",
+"address": "Vojvode Stepe 318",
+"lat": 44.76452,
+"lon": 20.481563
 },
 {
 "city": "Beograd (Palilula)",
@@ -1830,10 +1674,34 @@
 "lon": 22.100225
 },
 {
+"city": "Zrenjanin",
+"address": "Topličina 6",
+"lat": 45.389056,
+"lon": 20.400314
+},
+{
+"city": "Niš (Medijana)",
+"address": "Blagoja Parovića 1Đ",
+"lat": 43.324097,
+"lon": 21.913162
+},
+{
 "city": "Beograd (Rakovica)",
 "address": "Kneza Višeslava 51",
 "lat": 44.746626,
 "lon": 20.429092
+},
+{
+"city": "Loznica",
+"address": "Filipa Kljajića 3G",
+"lat": 44.540754,
+"lon": 19.228074
+},
+{
+"city": "Šid",
+"address": "Laze Kostića 1Đ",
+"lat": 45.122617,
+"lon": 19.221249
 },
 {
 "city": "Novi Sad",
@@ -1854,142 +1722,22 @@
 "lon": 20.375041
 },
 {
+"city": "Smederevska Palanka",
+"address": "Veljka Vlahovića 11Đ",
+"lat": 44.371511,
+"lon": 20.959699
+},
+{
+"city": "Subotica",
+"address": "Segedinski put 88A",
+"lat": 46.10015,
+"lon": 19.697583
+},
+{
 "city": "Ruma",
 "address": "Trg oslobođenja 12E",
 "lat": 45.004636,
 "lon": 19.830906
-},
-{
-"city": "Kruševac",
-"address": "Takovska 1",
-"lat": 43.580667,
-"lon": 21.329944
-},
-{
-"city": "Kragujevac",
-"address": "Bulevar Kraljice Marije 56",
-"lat": 44.008983,
-"lon": 20.897216
-},
-{
-"city": "Vranje",
-"address": "Kralja Stefana Prvovenčanog 47",
-"lat": 42.552269,
-"lon": 21.899075
-},
-{
-"city": "Kraljevo",
-"address": "Trg Srpskih ratnika 5",
-"lat": 43.724271,
-"lon": 20.687989
-},
-{
-"city": "Niš (Medijana)",
-"address": "Nikole Pašića 29",
-"lat": 43.318278,
-"lon": 21.895948
-},
-{
-"city": "Vrnjačka Banja",
-"address": "Vrnjačka 12",
-"lat": 43.619972,
-"lon": 20.892827
-},
-{
-"city": "Novi Pazar",
-"address": "Save Kovačevića BB",
-"lat": 43.141377,
-"lon": 20.522694
-},
-{
-"city": "Zaječar",
-"address": "Čupićeva 2",
-"lat": 43.902923,
-"lon": 22.269034
-},
-{
-"city": "Niš (Medijana)",
-"address": "Bulevar Medijana 21",
-"lat": 43.31131,
-"lon": 21.93598
-},
-{
-"city": "Prokuplje",
-"address": "Vuka Karadžića 3G",
-"lat": 43.242009,
-"lon": 21.607007
-},
-{
-"city": "Kruševac",
-"address": "Krfska 37",
-"lat": 43.56954,
-"lon": 21.339248
-},
-{
-"city": "Novi Pazar",
-"address": "Rifata Burdževića BB",
-"lat": 43.141098,
-"lon": 20.514817
-},
-{
-"city": "Jagodina",
-"address": "Vuka Bojovića 2V",
-"lat": 43.967358,
-"lon": 21.264311
-},
-{
-"city": "Kragujevac",
-"address": "Kralja Aleksandra I Karađorđevića 32",
-"lat": 44.01165,
-"lon": 20.913539
-},
-{
-"city": "Niš (Medijana)",
-"address": "Trg Kralja Milana 11",
-"lat": 43.321741,
-"lon": 21.895269
-},
-{
-"city": "Kragujevac",
-"address": "Doktora Zorana Đinđića 13",
-"lat": 44.012135,
-"lon": 20.917856
-},
-{
-"city": "Niš (Medijana)",
-"address": "Vizantijski Bulevar 1A",
-"lat": 43.32313,
-"lon": 21.92531
-},
-{
-"city": "Niš",
-"address": "Pane Đukića 31E",
-"lat": 43.332078,
-"lon": 21.919624
-},
-{
-"city": "Kraljevo",
-"address": "Dušana Popovića 39A",
-"lat": 43.716173,
-"lon": 20.69364
-},
-{
-"city": "Leskovac",
-"address": "Bulevar oslobođenja BB",
-"lat": 42.996126,
-"lon": 21.944776
-},
-{
-"city": "Pirot",
-"address": "Vojvode Mišića BB",
-"lat": 43.162106,
-"lon": 22.581484
-},
-{
-"city": "Niš (Medijana)",
-"address": "Blagoja Parovića 1Đ",
-"lat": 43.324097,
-"lon": 21.913162
 },
 {
 "city": "Čačak",
@@ -2002,6 +1750,258 @@
 "address": "Industrijska 9D",
 "lat": 43.000611,
 "lon": 21.960118
+},
+{
+"city": "Beograd (Zvezdara)",
+"address": "Rableova 19",
+"lat": 44.788017,
+"lon": 20.533042
+},
+{
+"city": "Novi Sad",
+"address": "Trg majke Jevrosime 21",
+"lat": 45.261408,
+"lon": 19.81306
+},
+{
+"city": "Vranje",
+"address": "Kralja Stefana Prvovenčanog 47",
+"lat": 42.552269,
+"lon": 21.899075
+},
+{
+"city": "Beograd (Voždovac)",
+"address": "Braće Jerković 137A",
+"lat": 44.764033,
+"lon": 20.494144
+},
+{
+"city": "Kragujevac",
+"address": "Bulevar Kraljice Marije 56",
+"lat": 44.008983,
+"lon": 20.897216
+},
+{
+"city": "Novi Sad",
+"address": "Bulevar Oslobođenja 119",
+"lat": 45.246448,
+"lon": 19.843486
+},
+{
+"city": "Beograd (Novi Beograd)",
+"address": "Milutina Milankovića 34",
+"lat": 44.807153,
+"lon": 20.424692
+},
+{
+"city": "Beograd (Vračar)",
+"address": "Nevesinjska 2",
+"lat": 44.798997,
+"lon": 20.472822
+},
+{
+"city": "Beograd (Stari Grad)",
+"address": "Brankova 3",
+"lat": 44.814176,
+"lon": 20.456511
+},
+{
+"city": "Niš (Medijana)",
+"address": "Nikole Pašića 29",
+"lat": 43.318278,
+"lon": 21.895948
+},
+{
+"city": "Beograd (Novi Beograd)",
+"address": "Milentija Popovića 9",
+"lat": 44.809264,
+"lon": 20.431444
+},
+{
+"city": "Subotica",
+"address": "Korzo 10C",
+"lat": 46.100584,
+"lon": 19.668979
+},
+{
+"city": "Vršac",
+"address": "Trg Pobede 7",
+"lat": 45.120384,
+"lon": 21.298954
+},
+{
+"city": "Požarevac",
+"address": "Voje Dulića 4",
+"lat": 44.621196,
+"lon": 21.186662
+},
+{
+"city": "Vrnjačka Banja",
+"address": "Vrnjačka 12",
+"lat": 43.619972,
+"lon": 20.892827
+},
+{
+"city": "Vrbas",
+"address": "Njegoševa 2",
+"lat": 45.56444,
+"lon": 19.6474
+},
+{
+"city": "Beograd (Rakovica)",
+"address": "Vidikovački venac 102G",
+"lat": 44.739892,
+"lon": 20.416158
+},
+{
+"city": "Beograd (Čukarica)",
+"address": "Beogradskog bataljona 4",
+"lat": 44.773938,
+"lon": 20.416521
+},
+{
+"city": "Smederevo",
+"address": "Šalinačka 58",
+"lat": 44.675836,
+"lon": 20.946617
+},
+{
+"city": "Novi Pazar",
+"address": "Save Kovačevića BB",
+"lat": 43.141377,
+"lon": 20.522694
+},
+{
+"city": "Novi Sad",
+"address": "Olge Petrov 27",
+"lat": 45.244564,
+"lon": 19.819848
+},
+{
+"city": "Zaječar",
+"address": "Čupićeva 2",
+"lat": 43.902923,
+"lon": 22.269034
+},
+{
+"city": "Beograd (Palilula)",
+"address": "Uralska 3",
+"lat": 44.817017,
+"lon": 20.512139
+},
+{
+"city": "Beograd (Zvezdara)",
+"address": "Vojislava Ilića 141",
+"lat": 44.787386,
+"lon": 20.502911
+},
+{
+"city": "Beograd (Čukarica)",
+"address": "Darinke Radović 33",
+"lat": 44.730629,
+"lon": 20.383053
+},
+{
+"city": "Niš (Medijana)",
+"address": "Bulevar Medijana 21",
+"lat": 43.31131,
+"lon": 21.93598
+},
+{
+"city": "Borča",
+"address": "Bratstva i jedinstva 2G",
+"lat": 44.889043,
+"lon": 20.458224
+},
+{
+"city": "Beograd (Vračar)",
+"address": "Bulevar kralja Aleksandra 30-32",
+"lat": 44.808932,
+"lon": 20.46844
+},
+{
+"city": "Beograd (Stari Grad)",
+"address": "Knez Mihailova 54",
+"lat": 44.820096,
+"lon": 20.454328
+},
+{
+"city": "Šabac",
+"address": "Zapadna transverzala I 4",
+"lat": 44.75397,
+"lon": 19.663582
+},
+{
+"city": "Beograd (Stari Grad)",
+"address": "Terazije 6",
+"lat": 44.81444,
+"lon": 20.460114
+},
+{
+"city": "Futog",
+"address": "Cara Lazara 11",
+"lat": 45.238142,
+"lon": 19.702678
+},
+{
+"city": "Beograd (Novi Beograd)",
+"address": "Omladinskih brigada 86A",
+"lat": 44.81198,
+"lon": 20.40163
+},
+{
+"city": "Zrenjanin",
+"address": "Bagljaš Zapad 5",
+"lat": 45.376626,
+"lon": 20.35382
+},
+{
+"city": "Novi Sad",
+"address": "Braće Ribnikar 29",
+"lat": 45.247861,
+"lon": 19.835198
+},
+{
+"city": "Kruševac",
+"address": "Takovska 1",
+"lat": 43.580667,
+"lon": 21.329944
+},
+{
+"city": "Beograd (Rakovica)",
+"address": "Patrijarha Dimitrija 14",
+"lat": 44.739947,
+"lon": 20.436942
+},
+{
+"city": "Aranđelovac",
+"address": "Zanatlijska bb",
+"lat": 44.303019,
+"lon": 20.588395
+},
+{
+"city": "Zuce",
+"address": "Astrid Lindgren 21",
+"lat": 44.713265,
+"lon": 20.558584
+},
+{
+"city": "Inđija",
+"address": "Vojvode Stepe 11",
+"lat": 45.049725,
+"lon": 20.082464
+},
+{
+"city": "Mladenovac",
+"address": "Braće Badžak 2",
+"lat": 44.447132,
+"lon": 20.687063
+},
+{
+"city": "Beograd (Stari Grad)",
+"address": "Masarikova 5",
+"lat": 44.807055,
+"lon": 20.463667
 }
 ],
 "apotekarska-ustanova-benu": [
@@ -15524,6 +15524,14 @@
 },
 {
 "city": "Beograd",
+"address": "Kruševačka 35",
+"format": "Maxi",
+"name": "Maxi",
+"lat": 44.787148,
+"lon": 20.483398
+},
+{
+"city": "Beograd",
 "address": "Dr Ivana Ribara 91a, MZ Kozara",
 "format": "Maxi",
 "name": "Maxi",
@@ -15561,6 +15569,22 @@
 "name": "Maxi",
 "lat": 45.379712,
 "lon": 20.364377
+},
+{
+"city": "Crvenka",
+"address": "Moše Pijade 36",
+"format": "Maxi",
+"name": "Maxi",
+"lat": 45.657183,
+"lon": 19.455844
+},
+{
+"city": "Niš",
+"address": "Romanijska 13",
+"format": "Maxi",
+"name": "Maxi",
+"lat": 43.319318,
+"lon": 21.924435
 },
 {
 "city": "Paraćin",
@@ -15793,6 +15817,14 @@
 "name": "Maxi",
 "lat": 44.43928,
 "lon": 20.693642
+},
+{
+"city": "Beograd",
+"address": "Stevana Opačića 20",
+"format": "Maxi",
+"name": "Maxi",
+"lat": 44.745756,
+"lon": 20.455476
 },
 {
 "city": "Beograd",
@@ -16492,6 +16524,14 @@
 },
 {
 "city": "Beograd",
+"address": "Milana Toplice 2b, Blok F, Borča",
+"format": "Maxi",
+"name": "Maxi",
+"lat": 44.882037,
+"lon": 20.456651
+},
+{
+"city": "Beograd",
 "address": "Salvadora Aljendea 18",
 "format": "Maxi",
 "name": "Maxi",
@@ -16843,6 +16883,14 @@
 "lon": 20.461869
 },
 {
+"city": "Beograd",
+"address": "Bogdana Žerajića 20",
+"format": "Maxi",
+"name": "Maxi",
+"lat": 44.746328,
+"lon": 20.450802
+},
+{
 "city": "Novi Sad",
 "address": "Beogradski kej 31",
 "format": "Maxi",
@@ -16865,6 +16913,14 @@
 "name": "Maxi",
 "lat": 44.440082,
 "lon": 20.696637
+},
+{
+"city": "Beograd",
+"address": "Prvomajska 13",
+"format": "Maxi",
+"name": "Maxi",
+"lat": 44.840859,
+"lon": 20.394551
 },
 {
 "city": "Kragujevac",
@@ -17499,6 +17555,14 @@
 "lon": 20.532205
 },
 {
+"city": "Niš",
+"address": "Bulevar Zorana Đinđića 11",
+"format": "Maxi",
+"name": "Maxi",
+"lat": 43.319343,
+"lon": 21.908904
+},
+{
 "city": "Bujanovac",
 "address": "Trg Karađorđa Petrovića bb",
 "format": "Profi",
@@ -17601,6 +17665,14 @@
 "name": "Maxi",
 "lat": 44.722387,
 "lon": 20.216596
+},
+{
+"city": "Beograd",
+"address": "Neznanog junaka 2",
+"format": "Maxi",
+"name": "Maxi",
+"lat": 44.776681,
+"lon": 20.458529
 },
 {
 "city": "Novi Sad",
@@ -18329,6 +18401,14 @@
 "name": "Maxi",
 "lat": 44.811501,
 "lon": 20.476349
+},
+{
+"city": "Beograd",
+"address": "Knez Mihailova 54",
+"format": "Maxi",
+"name": "Maxi",
+"lat": 44.819897,
+"lon": 20.454065
 },
 {
 "city": "Subotica",
@@ -19073,6 +19153,14 @@
 "name": "Maxi",
 "lat": 44.815497,
 "lon": 20.437558
+},
+{
+"city": "Zrenjanin",
+"address": "Laze Kostića bb",
+"format": "Maxi",
+"name": "Maxi",
+"lat": 45.370512,
+"lon": 20.403961
 },
 {
 "city": "Kraljevo",
@@ -20033,94 +20121,6 @@
 "name": "Maxi",
 "lat": 43.568696,
 "lon": 21.337497
-},
-{
-"city": "Beograd",
-"address": "Prvomajska 13",
-"format": "Maxi",
-"name": "Maxi",
-"lat": 44.840859,
-"lon": 20.394551
-},
-{
-"city": "Niš",
-"address": "Bulevar Zorana Đinđića 11",
-"format": "Maxi",
-"name": "Maxi",
-"lat": 43.319343,
-"lon": 21.908904
-},
-{
-"city": "Beograd",
-"address": "Neznanog junaka 2",
-"format": "Maxi",
-"name": "Maxi",
-"lat": 44.776681,
-"lon": 20.458529
-},
-{
-"city": "Beograd",
-"address": "Milana Toplice 2b, Blok F, Borča",
-"format": "Maxi",
-"name": "Maxi",
-"lat": 44.882037,
-"lon": 20.456651
-},
-{
-"city": "Niš",
-"address": "Romanijska 13",
-"format": "Maxi",
-"name": "Maxi",
-"lat": 43.319318,
-"lon": 21.924435
-},
-{
-"city": "Zrenjanin",
-"address": "Laze Kostića bb",
-"format": "Maxi",
-"name": "Maxi",
-"lat": 45.370512,
-"lon": 20.403961
-},
-{
-"city": "Beograd",
-"address": "Kruševačka 35",
-"format": "Maxi",
-"name": "Maxi",
-"lat": 44.787148,
-"lon": 20.483398
-},
-{
-"city": "Crvenka",
-"address": "Moše Pijade 36",
-"format": "Maxi",
-"name": "Maxi",
-"lat": 45.657183,
-"lon": 19.455844
-},
-{
-"city": "Beograd",
-"address": "Stevana Opačića 20",
-"format": "Maxi",
-"name": "Maxi",
-"lat": 44.745756,
-"lon": 20.455476
-},
-{
-"city": "Beograd",
-"address": "Bogdana Žerajića 20",
-"format": "Maxi",
-"name": "Maxi",
-"lat": 44.746328,
-"lon": 20.450802
-},
-{
-"city": "Beograd",
-"address": "Knez Mihailova 54",
-"format": "Maxi",
-"name": "Maxi",
-"lat": 44.819897,
-"lon": 20.454065
 }
 ],
 "gomex": [
