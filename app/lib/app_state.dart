@@ -29,6 +29,15 @@ class AppState {
     if (identical(db, store.db) && !setEquals(before, settings.selectedFormatIds(db))) settings.placeChanged();
   }
 
+  /// Kao [Locator.current], a kad se nađeš na drugom mestu i spisak, sniženja i radnje odmah važe za njega.
+  Future<LocationResult> locate({bool ask = true, bool fresh = false}) async {
+    final before = Locator.last;
+    final r = await Locator.current(ask: ask, fresh: fresh);
+    final now = r.pos;
+    if (now != null && (before == null || Locator.km(before, now.latitude, now.longitude) > 0.5)) settings.placeChanged();
+    return r;
+  }
+
   /// Pogledaj da li ima novih cena. Ako na sačuvanoj adresi više nema ničega, a na podrazumevanoj ima, prelazi na nju.
   Future<void> checkPrices() async {
     try {

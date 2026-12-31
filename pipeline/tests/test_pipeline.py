@@ -179,8 +179,10 @@ def test_shops_without_price_list():
         {"type": "node", "id": 4, "lat": 43.92, "lon": 20.35, "tags": {"shop": "kiosk"}},
         {"type": "node", "id": 5, "lat": 43.93, "lon": 20.35, "tags": {"shop": "supermarket", "name": "Maxi"}},
         {"type": "node", "id": 6, "lat": 43.94, "lon": 20.35, "tags": {"shop": "books", "name": "Knjižara"}},
+        {"type": "node", "id": 7, "lat": 43.95, "lon": 20.35, "tags": {"amenity": "fast_food", "name": "Kod Tanaska"}},
+        {"type": "node", "id": 8, "lat": 43.96, "lon": 20.35, "tags": {"amenity": "fast_food"}},
     ]
-    assert [(s["kind"], s["name"]) for s in from_osm(el, {"n5"})] == [("apoteka", ""), ("pice", "Bor")]
+    assert [(s["kind"], s["name"]) for s in from_osm(el, {"n5"})] == [("apoteka", ""), ("pice", "Bor"), ("brza_hrana", "Kod Tanaska")]
 
 
 def test_last_good_list_when_shop_site_is_down(tmp_path, monkeypatch):
@@ -284,7 +286,8 @@ def test_kind_from_name():
     from cene.stores_other import from_osm, kind_of
     for name, kind in (("Diskont pića Bor", "pice"), ("Подрум пића", "pice"), ("Vinoteka Teroar", "pice"), ("Pekara kod Žike", "pekara"),
                        ("Месара Марина", "mesara"), ("Poljoprivredna apoteka Agro", "kuca"), ("Piljara Šilja", "voce"),
-                       ("Diskont Vlada", None), ("Svet laminata", None), ("Pekarska oprema", None), ("Mesarić komerc", None)):
+                       ("Diskont Vlada", None), ("Svet laminata", None), ("Pekarska oprema", None), ("Mesarić komerc", None),
+                       ("Roštilj Ban", "brza_hrana"), ("Пицерија Римини", "brza_hrana"), ("Mesara i roštilj", "mesara"), ("Restoran Lovac", None)):
         assert kind_of(name) == kind, name
     # u OSM-u je „prodavnica“, a po imenu diskont pića
     el = [{"type": "node", "id": 1, "lat": 43.9, "lon": 20.35, "tags": {"shop": "convenience", "name": "Diskont pića Bor"}}]
@@ -442,11 +445,12 @@ def test_overture_supplement():
     p = lambda name, type, conf, lat: {"name": name, "brand": "", "type": type, "conf": conf, "address": "", "city": "", "lat": lat, "lon": 20.35}
     c, o = supplement(
         [p("Svetofor Ljubić", "grocery_store", .85, 43.90), p("Svetofor", "grocery_store", .8, 43.901), p("Soccerbet", "grocery_store", .95, 43.95),
-         p("Diskont pića Bor", "liquor_store", .9, 43.96), p("Diskont Lipa", "liquor_store", .5, 43.97), p("Apoteka Iva", "pharmacy", .9, 43.98)],
+         p("Diskont pića Bor", "liquor_store", .9, 43.96), p("Diskont Lipa", "liquor_store", .5, 43.97), p("Apoteka Iva", "pharmacy", .9, 43.98),
+         p("Kod Tanaska", "fast_food_restaurant", .77, 43.85), p("Roštilj Ban", "restaurant", .65, 43.86), p("Restoran Lovac", "restaurant", .9, 43.87)],
         [], [{"kind": "apoteka", "name": "Iva", "lat": 43.981, "lon": 20.35}],
         lambda t: "beltorg" if t["name"].startswith("Svetofor") else None)
     assert [s["name"] for s in c] == ["Svetofor Ljubić"]
-    assert [(s["kind"], s["name"]) for s in o] == [("pice", "Diskont pića Bor")]
+    assert [(s["kind"], s["name"]) for s in o] == [("pice", "Diskont pića Bor"), ("brza_hrana", "Kod Tanaska"), ("brza_hrana", "Roštilj Ban")]
     # lanac sa potpunim spiskom: radnja koje na spisku nema je zatvorena
     assert supplement([p("Svetofor", "grocery_store", .9, 43.90)], [], [], lambda t: "beltorg", {"beltorg"}) == ([], [])
 

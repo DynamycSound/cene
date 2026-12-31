@@ -23,7 +23,6 @@ class _StoresScreenState extends State<StoresScreen> {
   final _filter = TextEditingController();
   Map<int, int> _storeCounts = {};
   PriceDb? _db;
-  Map<int, double> _km = const {};
   bool _allRest = false; // „Ostali lanci“ su sklopljeni dok se ne zatraže
   String? _problem;
   Future<bool> Function()? _fix;
@@ -34,6 +33,7 @@ class _StoresScreenState extends State<StoresScreen> {
     super.initState();
     _filter.addListener(() => setState(() {}));
     app.store.addListener(_load);
+    app.settings.addListener(_changed);
     _load();
     _locate(ask: false);
   }
@@ -41,9 +41,15 @@ class _StoresScreenState extends State<StoresScreen> {
   @override
   void dispose() {
     app.store.removeListener(_load);
+    app.settings.removeListener(_changed);
     _filter.dispose();
     super.dispose();
   }
+
+  void _changed() => setState(() {});
+
+  /// km do najbliže radnje svakog lanca, za mesto koje se sada zna
+  Map<int, double> get _km => app.store.db!.nearest(Locator.last).$1;
 
   void _load() {
     final db = app.store.db;
@@ -53,20 +59,15 @@ class _StoresScreenState extends State<StoresScreen> {
     for (final p in db.places) {
       n[p.chainId] = (n[p.chainId] ?? 0) + 1;
     }
-    setState(() {
-      _storeCounts = n;
-      _km = db.nearest(Locator.last).$1;
-    });
+    setState(() => _storeCounts = n);
   }
 
   Future<void> _locate({required bool ask}) async {
     setState(() => _locating = ask);
-    final r = await Locator.current(ask: ask);
-    final db = app.store.db;
-    if (!mounted || db == null) return;
+    final r = await app.locate(ask: ask);
+    if (!mounted) return;
     setState(() {
       _locating = false;
-      _km = db.nearest(r.pos).$1;
       _problem = ask && r.pos == null ? r.problem : null;
       _fix = r.fix;
     });

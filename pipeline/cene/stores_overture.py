@@ -30,6 +30,8 @@ TYPES = {
                     ("market", .8, r"market|prodavnic|trgovin|diskont|\bstr\b|\bsztr\b|\bsur\b|piljar")),
     "bakery": ("pekara", .85, r"pekar|hleb|kifl|burek|bakery|poslasti|peciv|krofn|djevrek|pogac"),
     "butcher_shop": ("mesara", .8, r"mesar|\bmes[ao]\b|mesn|butcher"),
+    **dict.fromkeys(("fast_food_restaurant", "burger_restaurant", "barbecue_restaurant", "pizza_restaurant", "sandwich_shop",
+                     "doner_kebab_restaurant", "chicken_restaurant", "food_truck_stand", "pizza_delivery_service"), ("brza_hrana", .7, "")),
     "produce_store": ("voce", .8, r"\bvoc[ea]\b|piljar|povrc"),
 }
 # vrste u kojima se prepoznaju samo radnje lanaca iz naše liste
@@ -38,7 +40,7 @@ CHAIN_TYPES = set(TYPES) | {"warehouse_club_store", "food_and_beverage_store", "
                             "cosmetics_and_fragrance_store", "sporting_goods_store", "bookstore"}
 # ime samo kaže šta je („Mesara Šiljo“ zavedena kao veletrgovac mesom), pa je dovoljna manja pouzdanost
 NAMED_TYPES = CHAIN_TYPES | {None, "market", "farmers_market", "food_and_drink", "meat_wholesaler", "shopping_mall", "health_care",
-                             "pharmaceutical_company", "specialty_foods_store", "restaurant", "fast_food_restaurant"}
+                             "pharmaceutical_company", "specialty_foods_store", "restaurant"}
 NAMED_CONF = .6
 _NOT_SHOP = re.compile(r"magacin|centrala|uprava|distribut|veleprod|optic|optik|veterin|poljopriv|\bpet\b|addiction|bolnic|ordinac|"
                        r"parket|auto|servis|oprema|vinarij|destiler|winery|hotel|restoran|stop ?(&|and|i) ?shop")

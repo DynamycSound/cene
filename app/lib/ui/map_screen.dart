@@ -96,7 +96,7 @@ class _MapScreenState extends State<MapScreen> {
   }
 
   Future<void> _locate({bool ask = true, bool fresh = false}) async {
-    final r = await Locator.current(ask: ask, fresh: fresh);
+    final r = await app.locate(ask: ask, fresh: fresh);
     if (!mounted) return;
     setState(() {
       _me = r.pos;
@@ -566,14 +566,13 @@ class _MapScreenState extends State<MapScreen> {
   }
 
   Widget _cluster(int n) => Container(
+        width: n < 10 ? 34 : (n < 100 ? 40 : 48),
         height: n < 10 ? 34 : (n < 100 ? 40 : 48),
-        constraints: BoxConstraints(minWidth: n < 10 ? 34 : (n < 100 ? 40 : 48)),
-        padding: const EdgeInsets.symmetric(horizontal: 8),
         alignment: Alignment.center,
-        decoration: BoxDecoration(color: context.cs.primary, borderRadius: BorderRadius.circular(24), boxShadow: _shadow),
+        decoration: BoxDecoration(color: context.cs.primary, shape: BoxShape.circle, boxShadow: _shadow),
         child: Text('$n',
             textScaler: TextScaler.noScaling,
-            style: TextStyle(color: context.cs.onPrimary, fontWeight: FontWeight.w800, fontSize: n < 100 ? 15 : 16)),
+            style: TextStyle(color: context.cs.onPrimary, fontWeight: FontWeight.w800, fontSize: 15)),
       );
 
   static const _shadow = [BoxShadow(color: Color(0x33000000), blurRadius: 6, offset: Offset(0, 2))];

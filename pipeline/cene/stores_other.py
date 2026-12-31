@@ -1,4 +1,4 @@
-"""Radnje bez zvaničnog cenovnika (apoteke, diskonti pića, pekare, mali marketi…) -> data/stores_other.json.
+"""Radnje bez zvaničnog cenovnika (apoteke, diskonti pića, pekare, mali marketi, brza hrana…) -> data/stores_other.json.
 
 Aplikacija ih crta na mapi bez cena. Vrsta radnje je jedna od KINDS; radnja bez imena dobija ime vrste u aplikaciji.
 """
@@ -12,7 +12,7 @@ from .text import fold
 
 # OSM oznaka -> vrsta u aplikaciji
 KINDS = {
-    "pharmacy": "apoteka",
+    "pharmacy": "apoteka", "fast_food": "brza_hrana",
     "beverages": "pice", "alcohol": "pice", "wine": "pice", "water": "pice",
     "supermarket": "market", "convenience": "market", "general": "market", "grocery": "market", "wholesale": "market",
     "department_store": "market", "variety_store": "market", "frozen_food": "market", "kiosk": "kiosk",
@@ -23,7 +23,8 @@ KINDS = {
     "electronics": "tehnika", "computer": "tehnika", "mobile_phone": "tehnika", "appliance": "tehnika",
     "doityourself": "kuca", "hardware": "kuca", "pet": "kuca",
 }
-SHOP_TAGS = "|".join(sorted(k for k in KINDS if k != "pharmacy"))
+AMENITY = ("pharmacy", "fast_food")  # u OSM-u su amenity, ostalo je shop
+SHOP_TAGS = "|".join(sorted(k for k in KINDS if k not in AMENITY))
 
 
 # ime radnje kaže više od oznake na mapi: „Diskont pića Bor“ je u OSM-u često obična prodavnica (convenience)
@@ -35,6 +36,7 @@ _NAME_KIND = [(k, re.compile(rx)) for k, rx in (
     ("pekara", r"\bpekar(a|e|ica|nica)?\b|\bposlasticar"),
     ("mesara", r"\bmesar(a|e|ica|nica)?\b|\bmesnic"),
     ("voce", r"\bpiljar|voce i povrce"),
+    ("brza_hrana", r"\brostilj|cevap|burger|\bg[iy]ros|\bpizz|\bpicerij|pljeskav|\bpecenjar|\bpalacink|fast ?food|brza hrana"),
 )]
 
 
@@ -68,7 +70,8 @@ class Near:
 
 
 _GENERIC = set("apoteka apoteke zu au market supermarket minimarket mini prodavnica radnja str sztr sur doo diskont pica podrum "
-               "pekara mesara butik shop store the drogerija kiosk trafika i dr centar farm pharm pharmacy".split())
+               "pekara mesara butik shop store the drogerija kiosk trafika i dr centar farm pharm pharmacy "
+               "rostilj grill gril fast food brza hrana pizza pizzeria picerija pecenjara burger cafe caffe kod".split())
 
 
 def words(name: str) -> set[str]:
@@ -91,12 +94,12 @@ def from_osm(elements: list[dict], used: set[str]) -> list[dict]:
     for e in elements:
         t = e.get("tags", {})
         oid = f"{e['type'][0]}{e['id']}"
-        kind = KINDS.get("pharmacy" if t.get("amenity") == "pharmacy" else t.get("shop", ""))
+        kind = KINDS.get(t["amenity"] if t.get("amenity") in AMENITY else t.get("shop", ""))
         lat = e.get("lat") or e.get("center", {}).get("lat")
         lon = e.get("lon") or e.get("center", {}).get("lon")
         name = (t.get("name:sr-Latn") or t.get("name") or t.get("brand") or "").strip()
         # bezimen kiosk ne pomaže nikome; bezimena apoteka ili pekara pomaže
-        if oid in used or not kind or lat is None or lon is None or (not name and kind == "kiosk"):
+        if oid in used or not kind or lat is None or lon is None or (not name and kind in ("kiosk", "brza_hrana")):
             continue
         s = {"kind": kind_of(name, kind), "name": name, "address": address(t), "city": t.get("addr:city", ""),
              "lat": round(lat, 6), "lon": round(lon, 6)}

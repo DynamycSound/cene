@@ -1,5 +1,5 @@
 """Radnje sa koordinatama iz OpenStreetMap-a (Overpass) -> data/stores.json (lanci sa cenovnikom)
-i data/stores_other.json (sve ostale: apoteke, diskonti pića, pekare, mali marketi).
+i data/stores_other.json (sve ostale: apoteke, diskonti pića, pekare, mali marketi, brza hrana).
 
 Radnja se pripisuje lancu po tagovima brand / name / operator (imena iz chains.json "osm"),
 a formatu (npr. Mega Maxi, Shop and Go, Mercator) po nazivu radnje.
@@ -30,7 +30,7 @@ OVERPASS = ["https://overpass-api.de/api/interpreter",
 QUERY = f"""[out:json][timeout:300];
 area["ISO3166-1"="RS"][admin_level=2]->.rs;
 (nwr["shop"~"^({SHOP_TAGS}|books|sports)$"](area.rs);
-nwr["amenity"="pharmacy"](area.rs););
+nwr["amenity"~"^(pharmacy|fast_food)$"](area.rs););
 out center tags;"""
 
 # format se prepoznaje po nazivu radnje; redosled: specifičnije pre opštijeg
