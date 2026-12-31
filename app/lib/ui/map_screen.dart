@@ -8,9 +8,11 @@ import 'package:vector_map_tiles/vector_map_tiles.dart';
 import 'package:vector_tile_renderer/vector_tile_renderer.dart' as vtr;
 
 import '../app_state.dart';
+import '../data/db.dart';
 import '../data/location.dart';
 import '../data/models.dart';
 import '../data/settings.dart';
+import '../main.dart';
 import 'map_layout.dart';
 import 'theme.dart';
 import 'widgets.dart';
@@ -29,9 +31,12 @@ class MapScreen extends StatefulWidget {
 class _MapScreenState extends State<MapScreen> {
   final _map = MapController();
   ShopGrid _grid = ShopGrid([]);
+  (PriceDb, String)? _gridFor;
+  ShopGrid _others = ShopGrid([]); // radnje bez cenovnika, samo za [_othersIn]
+  LatLngBounds? _othersIn;
   LatLngBounds? _region; // deo mape za koji su oznake raspoređene: prikaz i po jedan ekran okolo
   double _step = 0; // uvećanje na pola nivoa; za svako se raspored oznaka računa jednom
-  (ShopGrid, LatLngBounds?, double, bool, double, LatLng?)? _marksKey;
+  (ShopGrid, ShopGrid, LatLngBounds?, double, bool, double, LatLng?)? _marksKey;
   List<MapMark> _marks = [];
   LatLng? _me = Locator.last;
   String? _problem;
@@ -73,6 +78,7 @@ class _MapScreenState extends State<MapScreen> {
   void initState() {
     super.initState();
     app.settings.addListener(_load);
+    if (_general) currentTab.addListener(_load);
     // posle povratka iz podešavanja lokacije pokušaj ponovo
     _lifecycle = AppLifecycleListener(onResume: () {
       if (_me == null) _locate(ask: false);
@@ -85,6 +91,7 @@ class _MapScreenState extends State<MapScreen> {
   void dispose() {
     _lifecycle.dispose();
     app.settings.removeListener(_load);
+    currentTab.removeListener(_load);
     super.dispose();
   }
 
@@ -101,10 +108,15 @@ class _MapScreenState extends State<MapScreen> {
 
   Future<void> _load() async {
     final db = app.store.db;
-    if (db == null) return;
+    if (db == null || !mounted) return;
+    // dok se gleda druga kartica mapa ne računa ništa; stigne kad se otvori
+    if (_general && currentTab.value != 2) return;
     final mine = app.settings.selectedChainIds(db);
+    final key = (db, (mine.toList()..sort()).join(','));
+    if (key == _gridFor) return setState(() {}); // samo „Sve radnje“ ili udaljenost
+    if (_gridFor?.$1 != db) _othersIn = null;
+    _gridFor = key;
     final one = widget.onlyChainId;
-    final stores = await db.stores(one != null ? {one} : db.chains.keys.toSet());
     final byFormat = <int, Offer>{}, byChain = <int, Offer>{};
     if (widget.productId != null) {
       final usable = db.usableFormats(Locator.last);
@@ -116,23 +128,33 @@ class _MapScreenState extends State<MapScreen> {
       }
     }
     final shops = [
-      for (final s in stores)
+      for (final s in db.places)
         // na mapi proizvoda samo radnje koje ga imaju; cena je iz cenovnika te radnje, a ako se on ne zna, najniža u lancu
-        if (s.formatId == null ? byChain[s.chainId] : byFormat[s.formatId] case final o when o != null || widget.productId == null)
-          MapShop.chain(s, offer: o, mine: mine.contains(s.chainId)),
-      if (_general)
-        for (final o in await db.otherStores()) MapShop.other(o),
+        if (one == null || s.chainId == one)
+          if (s.formatId == null ? byChain[s.chainId] : byFormat[s.formatId] case final o when o != null || widget.productId == null)
+            MapShop.chain(s, offer: o, mine: mine.contains(s.chainId)),
     ];
-    // od najvažnije: najjeftinija, izabrani lanci, ostali lanci, radnje bez cenovnika
-    int rank(MapShop s) => s.mine ? 0 : (s.store != null ? 1 : 2);
+    // od najvažnije: najjeftinija, izabrani lanci, ostali lanci
     final sorted = shops.indexed.toList()
       ..sort((a, b) {
         final p = (a.$2.offer?.effective ?? 0).compareTo(b.$2.offer?.effective ?? 0);
         if (p != 0) return p;
-        final r = rank(a.$2).compareTo(rank(b.$2));
-        return r != 0 ? r : a.$1.compareTo(b.$1);
+        return a.$2.mine == b.$2.mine ? a.$1.compareTo(b.$1) : (a.$2.mine ? -1 : 1);
       });
-    if (mounted) setState(() => _grid = ShopGrid([for (final (_, s) in sorted) s]));
+    if (!mounted || key != _gridFor) return;
+    setState(() => _grid = ShopGrid([for (final (_, s) in sorted) s]));
+    _loadOthers();
+  }
+
+  /// Apoteke, pekare i ostale radnje bez cenovnika: samo za deo mape koji se gleda, i tek kad se vidi kraj grada.
+  Future<void> _loadOthers() async {
+    final db = app.store.db, region = _region;
+    if (!_general || !app.settings.allShops || db == null || region == null || _step < othersFrom) return;
+    if (_othersIn?.containsBounds(region) ?? false) return;
+    _othersIn = region;
+    final found = await db.otherStores(region.southWest, region.northEast);
+    if (!mounted || _othersIn != region) return; // mapa je u međuvremenu pomerena
+    setState(() => _others = ShopGrid([for (final o in found) MapShop.other(o)]));
   }
 
   /// sve radnje ili samo izabrani lanci; na mapi jednog lanca pitanja nema
@@ -145,12 +167,13 @@ class _MapScreenState extends State<MapScreen> {
   List<MapMark> _layout(double radius) {
     final region = _region;
     if (region == null) return const [];
-    final key = (_grid, region, _step, _all, radius, radius > 0 ? _me : null);
+    final key = (_grid, _others, region, _step, _all, radius, radius > 0 ? _me : null);
     if (key == _marksKey) return _marks;
     _marksKey = key;
     return _marks = layoutMarks([
       for (final s in _grid.within(region))
         if (_shown(s, radius)) s,
+      if (_general && _all && _step >= othersFrom) ..._others.within(region),
     ], _step);
   }
 
@@ -164,11 +187,27 @@ class _MapScreenState extends State<MapScreen> {
       _region = LatLngBounds(LatLng((view.south - h).clamp(-85, 85), (view.west - w).clamp(-180, 180)),
           LatLng((view.north + h).clamp(-85, 85), (view.east + w).clamp(-180, 180)));
     });
+    _loadOthers();
   }
 
-  void _showShop(MapShop shop) {
+  /// Dodir na tačku: najbliža u krugu prsta. Oznake sa logotipom hvataju dodir same.
+  void _tapDot(TapPosition tap, LatLng _) {
+    final at = tap.relative;
+    if (at == null) return;
+    MapShop? best;
+    var d = 24.0;
+    for (final m in _marks) {
+      if (m.kind != MarkKind.dot) continue;
+      final k = (_map.camera.latLngToScreenOffset(m.shop.at) - at).distance;
+      if (k < d) (d, best) = (k, m.shop);
+    }
+    if (best != null) _showShop(best);
+  }
+
+  Future<void> _showShop(MapShop shop) async {
     final db = app.store.db!;
-    final s = shop.store, other = shop.other;
+    final s = shop.place == null ? null : await db.store(shop.place!.id), other = shop.other;
+    if (!mounted || s == null && other == null) return;
     final c = s == null ? null : db.chains[s.chainId]!;
     final o = shop.offer;
     final d = _me == null ? null : Locator.km(_me!, shop.at.latitude, shop.at.longitude);
@@ -208,7 +247,7 @@ class _MapScreenState extends State<MapScreen> {
             ],
             if (other != null) ...[
               gapM,
-              Text('Ova radnja ne objavljuje cene.', style: ctx.txt.bodyMedium),
+              Text(other.kind == 'brza_hrana' ? 'Brza hrana nema zvaničan cenovnik.' : 'Ova radnja ne objavljuje cene.', style: ctx.txt.bodyMedium),
             ],
             gapM,
             FilledButton(
@@ -281,6 +320,7 @@ class _MapScreenState extends State<MapScreen> {
               _moved(_map.camera);
             },
             onPositionChanged: (cam, _) => _moved(cam),
+            onTap: _tapDot,
             backgroundColor: dark ? const Color(0xFF0E0E0E) : const Color(0xFFF2F3F0),
             maxZoom: 19,
             minZoom: 6,
@@ -297,8 +337,10 @@ class _MapScreenState extends State<MapScreen> {
                 return dark ? ColorFiltered(colorFilter: _lift, child: layer) : layer;
               },
             ),
+            // tačke su na jednom platnu, bez posebnog dela ekrana za svaku
+            CircleLayer(circles: [for (final m in marks) if (m.kind == MarkKind.dot) _dot(m.shop, cheapest)]),
             MarkerLayer(markers: [
-              for (final m in marks) _marker(m, cheapest),
+              for (final m in marks) if (m.kind != MarkKind.dot) _marker(m, cheapest),
               if (_me != null)
                 Marker(
                   point: _me!,
@@ -422,12 +464,27 @@ class _MapScreenState extends State<MapScreen> {
 
   Marker _marker(MapMark m, double? cheapest) {
     final s = m.shop;
-    final chain = s.store == null ? null : app.store.db!.chains[s.store!.chainId]!;
-    final dot = m.kind == MarkKind.dot;
+    if (m.kind == MarkKind.cluster) {
+      return Marker(
+        point: m.center!,
+        width: 64,
+        height: 64,
+        child: Semantics(
+          button: true,
+          label: 'Ovde: ${m.count}. Približi',
+          excludeSemantics: true,
+          child: GestureDetector(
+            behavior: HitTestBehavior.opaque,
+            onTap: () => _map.move(m.center!, (_map.camera.zoom + 2).clamp(6, clusterBelow + 1)),
+            child: Center(child: _cluster(m.count)),
+          ),
+        ),
+      );
+    }
+    final chain = s.place == null ? null : app.store.db!.chains[s.place!.chainId]!;
     final size = switch (m.kind) {
-      MarkKind.dot => const Size.square(24),
       MarkKind.labeled => const Size(92, 64),
-      MarkKind.pin => s.offer != null ? const Size(112, 44) : const Size.square(44),
+      _ => s.offer != null ? const Size(112, 44) : const Size.square(44),
     };
     // pomeraj: oznaka je veća za dvostruki pomeraj, a crta se u svom uglu
     final box = Size(size.width + 2 * m.shift.dx.abs(), size.height + 2 * m.shift.dy.abs());
@@ -442,11 +499,7 @@ class _MapScreenState extends State<MapScreen> {
           child: GestureDetector(
             behavior: HitTestBehavior.opaque,
             onTap: () => _showShop(s),
-            child: chain == null
-                ? _otherMark(s.other!, m.kind)
-                : dot
-                    ? _dot(chain, s.offer, cheapest)
-                    : _pin(chain, s.offer, cheapest),
+            child: chain == null ? _otherMark(s.other!, m.kind) : _pin(chain, s.offer, cheapest),
           ),
         ),
       ),
@@ -463,6 +516,7 @@ class _MapScreenState extends State<MapScreen> {
     'drogerija': Icons.soap_outlined,
     'tehnika': Icons.devices_outlined,
     'kuca': Icons.handyman_outlined,
+    'brza_hrana': Icons.lunch_dining_outlined,
     'kiosk': Icons.newspaper_outlined,
   };
 
@@ -479,15 +533,6 @@ class _MapScreenState extends State<MapScreen> {
       );
 
   Widget _otherMark(OtherStore o, MarkKind kind) {
-    if (kind == MarkKind.dot) {
-      return Center(
-        child: Container(
-          width: 7,
-          height: 7,
-          decoration: BoxDecoration(color: context.boje.muted.withValues(alpha: 0.8), shape: BoxShape.circle),
-        ),
-      );
-    }
     if (kind == MarkKind.pin) return Center(child: _kindIcon(o.kind, 26));
     final halo = context.cs.surface;
     // ikonica je u sredini (tačno mesto), naziv ispod nje
@@ -507,20 +552,29 @@ class _MapScreenState extends State<MapScreen> {
     ]);
   }
 
-  Widget _dot(Chain c, Offer? o, double? cheapest) {
+  CircleMarker _dot(MapShop s, double? cheapest) {
+    final o = s.offer;
+    if (s.other != null) return CircleMarker(point: s.at, radius: 3.5, color: context.boje.muted.withValues(alpha: 0.8));
     final best = o != null && cheapest != null && o.effective <= cheapest;
-    return Center(
-      child: Container(
-        width: best ? 16 : 12,
-        height: best ? 16 : 12,
-        decoration: BoxDecoration(
-          color: o == null ? c.color : (best ? const Color(0xFF17803D) : const Color(0xFF7A817C)),
-          shape: BoxShape.circle,
-          border: Border.all(color: Colors.white, width: 1.5),
-        ),
-      ),
+    return CircleMarker(
+      point: s.at,
+      radius: best ? 7 : 5,
+      color: o == null ? app.store.db!.chains[s.place!.chainId]!.color : (best ? const Color(0xFF17803D) : const Color(0xFF7A817C)),
+      borderStrokeWidth: 1.5,
+      borderColor: Colors.white,
     );
   }
+
+  Widget _cluster(int n) => Container(
+        height: n < 10 ? 34 : (n < 100 ? 40 : 48),
+        constraints: BoxConstraints(minWidth: n < 10 ? 34 : (n < 100 ? 40 : 48)),
+        padding: const EdgeInsets.symmetric(horizontal: 8),
+        alignment: Alignment.center,
+        decoration: BoxDecoration(color: context.cs.primary, borderRadius: BorderRadius.circular(24), boxShadow: _shadow),
+        child: Text('$n',
+            textScaler: TextScaler.noScaling,
+            style: TextStyle(color: context.cs.onPrimary, fontWeight: FontWeight.w800, fontSize: n < 100 ? 15 : 16)),
+      );
 
   static const _shadow = [BoxShadow(color: Color(0x33000000), blurRadius: 6, offset: Offset(0, 2))];
 

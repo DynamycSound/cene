@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:latlong2/latlong.dart';
 
 import '../app_state.dart';
 import '../data/location.dart';
@@ -19,8 +18,8 @@ class ProductScreen extends StatefulWidget {
 class _ProductScreenState extends State<ProductScreen> {
   ProductHit? _p;
   List<Offer> _offers = [];
-  Map<int, double> _nearestKm = {}; // chain_id -> km do najbliže radnje
-  Map<int, double> _formatKm = {}; // format_id -> km do najbliže radnje sa tim cenovnikom
+  Map<int, double> _nearestKm = const {}; // chain_id -> km do najbliže radnje
+  Map<int, double> _formatKm = const {}; // format_id -> km do najbliže radnje sa tim cenovnikom
   bool _showOthers = false;
 
   @override
@@ -41,11 +40,10 @@ class _ProductScreenState extends State<ProductScreen> {
     // udaljenost se samo dopiše ako je dozvola već data; ovaj ekran za nju ne pita
     final loc = Locator.last ?? (await Locator.current(ask: false)).pos;
     if (loc == null || !mounted) return; // baza se posle zatvaranja ekrana može zameniti novom
-    final stores = await db.stores({for (final o in offers) o.chain.id});
-    if (!mounted) return;
+    final (km, formatKm) = db.nearest(loc);
     setState(() {
-      _nearestKm = nearestByChain(stores, loc);
-      _formatKm = nearestByFormat(stores, loc);
+      _nearestKm = km;
+      _formatKm = formatKm;
     });
   }
 
@@ -138,27 +136,6 @@ class _ProductScreenState extends State<ProductScreen> {
       ]),
     );
   }
-}
-
-/// najbliža radnja svakog lanca
-Map<int, double> nearestByChain(List<Store> stores, LatLng pos) {
-  final out = <int, double>{};
-  for (final s in stores) {
-    final d = Locator.km(pos, s.lat, s.lon);
-    if (d < (out[s.chainId] ?? double.infinity)) out[s.chainId] = d;
-  }
-  return out;
-}
-
-/// najbliža radnja za svaki cenovnik
-Map<int, double> nearestByFormat(List<Store> stores, LatLng pos) {
-  final out = <int, double>{};
-  for (final s in stores) {
-    if (s.formatId == null) continue;
-    final d = Locator.km(pos, s.lat, s.lon);
-    if (d < (out[s.formatId!] ?? double.infinity)) out[s.formatId!] = d;
-  }
-  return out;
 }
 
 /// dodatni redovi uz ponudu: vrsta radnje, kraj akcije, stariji cenovnik, niža cena na sajtu lanca

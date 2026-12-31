@@ -5,35 +5,42 @@ import 'package:latlong2/latlong.dart';
 
 import '../data/models.dart';
 
-/// Jedna radnja na mapi: iz lanca sa cenovnikom ([store]) ili bez njega ([other]).
+/// Jedna radnja na mapi: iz lanca sa cenovnikom ([place]) ili bez njega ([other]).
 class MapShop {
-  final Store? store;
+  final Place? place;
   final OtherStore? other;
   final Offer? offer; // cena traženog proizvoda u toj radnji
   final bool mine; // lanac izabran u „Radnje“
   final LatLng at;
-  MapShop.chain(Store s, {this.offer, this.mine = false})
-      : store = s,
+  MapShop.chain(Place p, {this.offer, this.mine = false})
+      : place = p,
         other = null,
-        at = LatLng(s.lat, s.lon);
+        at = p.at;
   MapShop.other(OtherStore o)
-      : store = null,
+      : place = null,
         other = o,
         offer = null,
         mine = false,
         at = LatLng(o.lat, o.lon);
 }
 
-enum MarkKind { dot, pin, labeled }
+enum MarkKind { dot, pin, labeled, cluster }
 
 class MapMark {
   final MapShop shop;
   final MarkKind kind;
   final Offset shift; // pomeraj oznake kad su dve radnje jedna uz drugu
-  const MapMark(this.shop, this.kind, [this.shift = Offset.zero]);
+  final int count; // koliko radnji je u krugu
+  final LatLng? center; // sredina kruga
+  const MapMark(this.shop, this.kind, [this.shift = Offset.zero])
+      : count = 1,
+        center = null;
+  const MapMark.cluster(this.shop, this.count, this.center)
+      : kind = MarkKind.cluster,
+        shift = Offset.zero;
 }
 
-/// Radnje po kvadratima od oko 2 km, da se pri pomeranju mape ne prolazi kroz svih 14.000.
+/// Radnje po kvadratima od oko 2 km, da se pri pomeranju mape ne prolazi kroz sve.
 class ShopGrid {
   static const _n = 50; // kvadrat = 1/50 stepena
   final List<MapShop> shops;
@@ -66,11 +73,41 @@ class ShopGrid {
   }
 }
 
+/// ispod ovog uvećanja radnje su spojene u krugove; radnje bez cenovnika se čitaju i vide tek od [othersFrom]
+const clusterBelow = 12.0, othersFrom = 13.0;
+
+LatLng _center(List<MapShop> c) => LatLng(
+    c.fold(0.0, (n, s) => n + s.at.latitude) / c.length, c.fold(0.0, (n, s) => n + s.at.longitude) / c.length);
+
+List<MapMark> _clusters(List<MapShop> shops, double zoom) {
+  const crs = Epsg3857();
+  const cell = 76.0;
+  final cells = <(int, int), List<MapShop>>{};
+  for (final s in shops) {
+    if (s.other != null) continue;
+    final p = crs.latLngToOffset(s.at, zoom);
+    (cells[((p.dx / cell).floor(), (p.dy / cell).floor())] ??= []).add(s);
+  }
+  // grad na granici dva kvadrata bi dobio dva kruga jedan preko drugog: manji se pripoji većem
+  final groups = <(Offset, List<MapShop>)>[];
+  for (final c in cells.values.toList()..sort((a, b) => b.length.compareTo(a.length))) {
+    final at = crs.latLngToOffset(_center(c), zoom);
+    final near = groups.where((g) => (g.$1 - at).distance < 52).firstOrNull;
+    near == null ? groups.add((at, c)) : near.$2.addAll(c);
+  }
+  return [
+    for (final (_, c) in groups) c.length == 1 ? MapMark(c.first, MarkKind.pin) : MapMark.cluster(c.first, c.length, _center(c)),
+  ];
+}
+
 /// Raspored oznaka za jedan nivo uvećanja: važnije radnje dobijaju oznaku prve, a one koje bi se preklopile
 /// pomere se u stranu ili postanu tačka. Tako se vide i Proleter i apoteka pored njega, a grad nije gomila logotipa.
 ///
+/// Izdaleka se radnje jednog kraja spoje u krug sa brojem, da se ne crta hiljade tačaka jedna preko druge.
+///
 /// [shops] su poređane od najvažnije.
 List<MapMark> layoutMarks(List<MapShop> shops, double zoom) {
+  if (zoom < clusterBelow && shops.every((s) => s.offer == null)) return _clusters(shops, zoom);
   const crs = Epsg3857();
   const cell = 120.0;
   final taken = <(int, int), List<Rect>>{};
@@ -91,7 +128,7 @@ List<MapMark> layoutMarks(List<MapShop> shops, double zoom) {
   final dots = <MapMark>[], pins = <MapMark>[];
   for (final s in shops) {
     final other = s.other != null;
-    if (other && zoom < 12) continue;
+    if (other && zoom < othersFrom) continue;
     if (zoom < (other ? 14 : 11)) {
       dots.add(MapMark(s, MarkKind.dot));
       continue;

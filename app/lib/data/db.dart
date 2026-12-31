@@ -17,12 +17,13 @@ class PriceDb {
   final Map<String, Set<int>> categoryIds = {};
   final Map<int, String> _groupOf = {}; // kategorija -> sličica grupe
 
-  /// sve radnje lanaca: (lanac, cenovnik ako se zna, mesto)
-  final List<(int, int?, LatLng)> _places = [];
+  /// sve radnje lanaca
+  final List<Place> places = [];
   Set<int> _far = {};
   String _pop = 'p.n_chains'; // baza objavljena pre 30.12.2026. nema kolonu za popularnost
   Set<int> _usable = {};
   LatLng? _usableAt;
+  Map<int, double> _chainKm = {}, _formatKm = {};
 
   PriceDb._(this.db);
 
@@ -50,8 +51,9 @@ class PriceDb {
       formats[f.id] = f;
       formatsOfChain.putIfAbsent(f.chainId, () => []).add(f);
     }
-    for (final r in await db.rawQuery('SELECT chain_id, format_id, lat, lon FROM stores')) {
-      _places.add((r['chain_id'] as int, r['format_id'] as int?, LatLng((r['lat'] as num).toDouble(), (r['lon'] as num).toDouble())));
+    for (final r in await db.rawQuery('SELECT id, chain_id, format_id, lat, lon FROM stores')) {
+      places.add(Place(r['id'] as int, r['chain_id'] as int, r['format_id'] as int?,
+          LatLng((r['lat'] as num).toDouble(), (r['lon'] as num).toDouble())));
     }
     usableFormats(null);
     if ((await db.rawQuery('PRAGMA table_info(products)')).any((r) => r['name'] == 'pop')) _pop = 'p.pop';
@@ -77,17 +79,20 @@ class PriceDb {
     if (_usable.isNotEmpty && pos == _usableAt) return _usable;
     final near = <int, Set<int>>{}, all = <int, Set<int>>{};
     final closest = <int, (double, int)>{};
-    final km = <int, double>{};
-    for (final (chain, format, at) in _places) {
+    final km = <int, double>{}, formatKm = <int, double>{};
+    for (final Place(chainId: chain, formatId: format, :at) in places) {
       final d = pos == null ? 0.0 : Locator.km(pos, at.latitude, at.longitude);
       if (d < (km[chain] ?? double.infinity)) km[chain] = d;
       if (format == null) continue;
       all.putIfAbsent(chain, () => {}).add(format);
+      if (d < (formatKm[format] ?? double.infinity)) formatKm[format] = d;
       if (pos == null) continue;
       if (d <= _nearKm) near.putIfAbsent(chain, () => {}).add(format);
       if (d < (closest[chain]?.$1 ?? double.infinity)) closest[chain] = (d, format);
     }
     _usableAt = pos;
+    _chainKm = pos == null ? const {} : km;
+    _formatKm = pos == null ? const {} : formatKm;
     _far = {for (final e in km.entries) if (e.value > farKm) e.key};
     return _usable = {
       for (final e in formatsOfChain.entries)
@@ -100,6 +105,15 @@ class PriceDb {
     usableFormats(pos);
     return _far;
   }
+
+  /// km do najbliže radnje svakog lanca i svakog cenovnika; prazno bez lokacije
+  (Map<int, double> chains, Map<int, double> formats) nearest(LatLng? pos) {
+    usableFormats(pos);
+    return (_chainKm, _formatKm);
+  }
+
+  /// lanci sa radnjom do 10 km
+  Set<int> nearChains(LatLng? pos) => {for (final e in nearest(pos).$1.entries) if (e.value <= _nearKm) e.key};
 
   String get builtAt => meta['built_at'] ?? '';
   int get schema => int.tryParse(meta['schema'] ?? '') ?? 0;
@@ -234,8 +248,8 @@ class PriceDb {
     return withBest(rows.map(_hit).toList(), selected);
   }
 
-  /// Prava sniženja: akcija koja važi danas, a proizvod nije nigde među izabranim radnjama jeftiniji.
-  Future<List<ProductHit>> deals(Set<int> selected, {int limit = 12}) async {
+  /// Prava sniženja: akcija koja važi danas, a proizvod nije jeftiniji nigde među [selected], ni među [than].
+  Future<List<ProductHit>> deals(Set<int> selected, {int limit = 8, Set<int> than = const {}}) async {
     final cats = {for (final g in categoryGroups) for (final n in g.categories) ...?categoryIds[n]};
     if (selected.isEmpty || cats.isEmpty) return [];
     final t = todayInt();
@@ -247,8 +261,8 @@ class PriceDb {
     final ids = [for (final r in rows) r['id'] as int];
     if (ids.isEmpty) return [];
     final hits = (await db.rawQuery('${_hitSelect(selected)} WHERE p.id IN (${_ids(ids)}) GROUP BY p.id')).map(_hit).toList();
-    await withBest(hits, selected);
-    hits.removeWhere((h) => h.best == null || !h.best!.onSale || h.best!.salePrice! > h.best!.price * 0.8);
+    await withBest(hits, {...selected, ...than});
+    hits.removeWhere((h) => h.best == null || !selected.contains(h.best!.formatId) || !h.best!.onSale || h.best!.salePrice! > h.best!.price * 0.8);
     double ratio(ProductHit h) => h.best!.salePrice! / h.best!.price;
     // slični proizvodi (isti brend) ne treba da zauzmu ceo spisak
     hits.sort((a, b) => ratio(a).compareTo(ratio(b)));
@@ -309,32 +323,27 @@ class PriceDb {
 
   Future<List<Store>> stores(Set<int> chainIds) async {
     if (chainIds.isEmpty) return [];
-    final rows = await db.rawQuery('SELECT * FROM stores WHERE chain_id IN (${_ids(chainIds)})');
-    return [
-      for (final r in rows)
-        Store(r['id'] as int, r['chain_id'] as int, r['format_id'] as int?, toLatin((r['name'] ?? '') as String),
-            toLatin((r['address'] ?? '') as String), toLatin((r['city'] ?? '') as String),
-            (r['lat'] as num).toDouble(), (r['lon'] as num).toDouble()),
-    ];
+    return [for (final r in await db.rawQuery('SELECT * FROM stores WHERE chain_id IN (${_ids(chainIds)})')) _store(r)];
   }
 
-  Future<List<OtherStore>>? _others;
+  Future<Store?> store(int id) async => (await db.rawQuery('SELECT * FROM stores WHERE id = ?', [id])).map(_store).firstOrNull;
 
-  /// Radnje bez cenovnika. Baza objavljena pre ove verzije nema tu tabelu, pa je spisak prazan.
-  Future<List<OtherStore>> otherStores() => _others ??= readOthers(db);
+  static Store _store(Map<String, Object?> r) => Store(r['id'] as int, r['chain_id'] as int, r['format_id'] as int?,
+      toLatin((r['name'] ?? '') as String), toLatin((r['address'] ?? '') as String), toLatin((r['city'] ?? '') as String),
+      (r['lat'] as num).toDouble(), (r['lon'] as num).toDouble());
 
-  static Future<List<OtherStore>> readOthers(Database db) async {
+  /// Radnje bez cenovnika između dve tačke (jugozapad i severoistok): mapa čita samo deo koji se gleda.
+  Future<List<OtherStore>> otherStores(LatLng sw, LatLng ne) => readOthers(db, sw, ne);
+
+  /// Baza objavljena pre 30.12.2026. nema tu tabelu, pa je spisak prazan.
+  static Future<List<OtherStore>> readOthers(Database db, LatLng sw, LatLng ne) async {
     final t = await db.rawQuery("SELECT 1 FROM sqlite_master WHERE type='table' AND name='other_stores'");
     if (t.isEmpty) return [];
     return [
-      for (final r in await db.rawQuery('SELECT * FROM other_stores'))
+      for (final r in await db.rawQuery('SELECT * FROM other_stores WHERE lat BETWEEN ? AND ? AND lon BETWEEN ? AND ?',
+          [sw.latitude, ne.latitude, sw.longitude, ne.longitude]))
         OtherStore(r['kind'] as String, toLatin((r['name'] ?? '') as String), toLatin((r['address'] ?? '') as String),
             toLatin((r['city'] ?? '') as String), (r['lat'] as num).toDouble(), (r['lon'] as num).toDouble()),
     ];
-  }
-
-  Future<Map<int, int>> storeCounts() async {
-    final rows = await db.rawQuery('SELECT chain_id, count(*) n FROM stores GROUP BY chain_id');
-    return {for (final r in rows) r['chain_id'] as int: r['n'] as int};
   }
 }

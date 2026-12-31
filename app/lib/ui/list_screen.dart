@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 
 import '../app_state.dart';
+import '../data/db.dart';
 import '../data/location.dart';
 import '../data/models.dart';
 import '../data/shopping_list.dart';
 import '../main.dart';
 import 'map_screen.dart';
-import 'product_screen.dart' show nearestByChain, nearestByFormat;
 import 'search_screen.dart';
 import 'theme.dart';
 import 'widgets.dart';
@@ -18,34 +18,45 @@ class ListScreen extends StatefulWidget {
   State<ListScreen> createState() => _ListScreenState();
 }
 
-class _ListScreenState extends State<ListScreen> {
+class _ListScreenState extends State<ListScreen> with TabScreen {
+  @override
+  int get tab => 1;
+  @override
+  void refresh() => _compute();
+
   TripPlan? _plan;
   Map<ListItem, ProductHit> _products = {};
   Map<ListItem, Offer> _elsewhere = {}; // najniža cena van izabranih radnji
-  Map<int, double> _km = {}, _formatKm = {};
+  Map<int, double> _km = const {}, _formatKm = const {};
   int _seq = 0;
+  PriceDb? _db;
 
   @override
   void initState() {
     super.initState();
     app.list.addListener(_compute);
-    app.settings.addListener(_compute);
-    app.store.addListener(_compute);
+    app.settings.addListener(changed);
+    app.store.addListener(_newPrices);
     _compute();
   }
 
   @override
   void dispose() {
     app.list.removeListener(_compute);
-    app.settings.removeListener(_compute);
-    app.store.removeListener(_compute);
+    app.settings.removeListener(changed);
+    app.store.removeListener(_newPrices);
     super.dispose();
+  }
+
+  /// napredak preuzimanja javlja promenu stotinu puta, a spisak zavisi samo od baze
+  void _newPrices() {
+    if (app.store.db != _db) changed();
   }
 
   double? _kmOf(Offer o) => _formatKm[o.formatId] ?? _km[o.chain.id];
 
   Future<void> _compute() async {
-    final db = app.store.db;
+    final db = _db = app.store.db;
     if (db == null) return;
     if (mounted) setState(() {}); // količina i kvačica se vide odmah, zbir stiže za trenutak
     final seq = ++_seq;
@@ -61,13 +72,10 @@ class _ListScreenState extends State<ListScreen> {
     await app.list.rename({for (final e in byItem.entries) e.key: e.value.name});
     if (seq != _seq) return;
     final all = await db.offersFor(byItem.values.map((p) => p.id));
-    final loc = Locator.last;
-    final stores = loc == null ? <Store>[] : await db.stores(app.settings.selectedChainIds(db));
     if (!mounted || seq != _seq) return;
-    if (loc != null) {
-      _km = nearestByChain(stores, loc);
-      _formatKm = nearestByFormat(stores, loc);
-    }
+    final (km, formatKm) = db.nearest(Locator.last);
+    _km = km;
+    _formatKm = formatKm;
     List<Offer> of(ListItem it, bool Function(int) ok) =>
         [...(all[byItem[it]?.id] ?? const <Offer>[]).where((o) => ok(o.formatId))];
     final plan = planTrips(items, {for (final it in items) it: of(it, sel.contains)}, km: (o) => _kmOf(o) ?? 0);

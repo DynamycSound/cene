@@ -112,6 +112,15 @@ class AppSettings extends ChangeNotifier {
     return near.isEmpty ? mine : near; // ako blizu nema nijedne izabrane, bolje i daleka nego prazno
   }
 
+  /// cenovnici ostalih lanaca sa radnjom do 10 km: za sniženja koja vredi pogledati iako tamo inače ne kupuješ
+  Set<int> nearbyFormatIds(PriceDb db) {
+    final near = db.nearChains(Locator.last);
+    return {
+      for (final f in db.usableFormats(Locator.last))
+        if (db.chains[db.formats[f]!.chainId]! case final c when near.contains(c.id) && !isSelected(c.slug)) f,
+    };
+  }
+
   /// lokacija se promenila toliko da važe drugi cenovnici: ekrani računaju ponovo
   void placeChanged() => notifyListeners();
 

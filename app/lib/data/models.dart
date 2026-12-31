@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:latlong2/latlong.dart';
 
 int todayInt([DateTime? d]) {
   d ??= DateTime.now();
@@ -163,6 +164,14 @@ class Store {
   Store(this.id, this.chainId, this.formatId, this.name, this.address, this.city, this.lat, this.lon);
 }
 
+/// Mesto radnje lanca. Sva stoje u memoriji (oko 4.300), a naziv i adresa se čitaju tek kad korisnik dodirne radnju.
+class Place {
+  final int id, chainId;
+  final int? formatId;
+  final LatLng at;
+  const Place(this.id, this.chainId, this.formatId, this.at);
+}
+
 /// Radnja koja ne objavljuje cenovnik (apoteka, diskont pića, pekara…): na mapi se vidi, ali bez cena.
 class OtherStore {
   final String kind; // ključ iz [storeKinds]
@@ -182,6 +191,7 @@ const storeKinds = {
   'drogerija': 'Drogerija',
   'tehnika': 'Tehnika',
   'kuca': 'Za kuću',
+  'brza_hrana': 'Brza hrana',
   'kiosk': 'Kiosk',
 };
 

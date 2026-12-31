@@ -26,13 +26,15 @@ class SearchScreen extends StatefulWidget {
   State<SearchScreen> createState() => _SearchScreenState();
 }
 
-class _SearchScreenState extends State<SearchScreen> {
+class _SearchScreenState extends State<SearchScreen> with TabScreen {
+  @override
+  int get tab => 0;
   final _focus = FocusNode();
   final _scroll = ScrollController();
   Timer? _debounce, _webTimer;
   String _shown = ''; // upit čiji su rezultati prikazani
   List<ProductHit> _hits = [];
-  List<ProductHit> _deals = [];
+  List<ProductHit> _deals = [], _dealsNear = [];
   List<ProductHit> _favs = [];
   List<WebProduct> _web = [];
   List<WebShopError> _webErrors = [];
@@ -45,8 +47,8 @@ class _SearchScreenState extends State<SearchScreen> {
   void initState() {
     super.initState();
     searchText.addListener(_onText);
-    app.settings.addListener(_refresh);
-    app.store.addListener(_refresh);
+    app.settings.addListener(changed);
+    app.store.addListener(changed);
     _loadDeals();
     _loadFavs();
   }
@@ -54,8 +56,8 @@ class _SearchScreenState extends State<SearchScreen> {
   @override
   void dispose() {
     searchText.removeListener(_onText);
-    app.settings.removeListener(_refresh);
-    app.store.removeListener(_refresh);
+    app.settings.removeListener(changed);
+    app.store.removeListener(changed);
     _debounce?.cancel();
     _webTimer?.cancel();
     _focus.dispose();
@@ -64,10 +66,12 @@ class _SearchScreenState extends State<SearchScreen> {
   }
 
   String _dealsFor = '', _favsFor = '';
-  String _key(PriceDb db) => '${db.builtAt}${app.settings.selectedFormatIds(db).toList()..sort()}';
+  String _key(PriceDb db) =>
+      '${db.builtAt}${app.settings.selectedFormatIds(db).toList()..sort()}${app.settings.nearbyFormatIds(db).toList()..sort()}';
 
   /// promenjen izbor radnji ili nova baza
-  void _refresh() {
+  @override
+  void refresh() {
     if (!mounted || app.store.db == null) return;
     setState(() {});
     _loadFavs();
@@ -81,8 +85,14 @@ class _SearchScreenState extends State<SearchScreen> {
     final db = app.store.db;
     if (db == null) return;
     final key = _dealsFor = _key(db);
-    final d = await db.deals(app.settings.selectedFormatIds(db));
-    if (mounted && key == _dealsFor) setState(() => _deals = d);
+    final mine = app.settings.selectedFormatIds(db);
+    final d = await db.deals(mine);
+    final n = await db.deals(app.settings.nearbyFormatIds(db), than: mine);
+    if (!mounted || key != _dealsFor) return;
+    setState(() {
+      _deals = d;
+      _dealsNear = n;
+    });
   }
 
   Future<void> _loadFavs() async {
@@ -290,10 +300,15 @@ class _SearchScreenState extends State<SearchScreen> {
             ],
           ),
         ),
-        if (_deals.isNotEmpty) const SectionTitle('Najveća sniženja u tvojim radnjama'),
-        for (final (i, h) in _deals.indexed) ...[
-          if (i > 0) const RowLine(),
-          ProductTile(h, onTap: () => openProduct(context, h.id)),
+        for (final (title, list) in [
+          ('Najveća sniženja u tvojim radnjama', _deals),
+          ('Sniženja u drugim radnjama blizu tebe', _dealsNear),
+        ]) ...[
+          if (list.isNotEmpty) SectionTitle(title),
+          for (final (i, h) in list.indexed) ...[
+            if (i > 0) const RowLine(),
+            ProductTile(h, onTap: () => openProduct(context, h.id)),
+          ],
         ],
       ],
     );

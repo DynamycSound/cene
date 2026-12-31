@@ -128,8 +128,29 @@ void main() {
     expect(stores.every((s) => s.lat > 41 && s.lat < 47 && s.lon > 18 && s.lon < 24), isTrue);
   }, skip: skip);
 
+  test('sniženja u drugim radnjama blizu: tuđe akcije koje su jeftinije i od tvojih radnji', () async {
+    const cacak = LatLng(43.8914, 20.3497);
+    final mine = {for (final f in db.usableFormats(cacak)) if (db.chains[db.formats[f]!.chainId]!.slug == 'maxi') f};
+    final near = {
+      for (final f in db.usableFormats(cacak))
+        if (db.nearChains(cacak).contains(db.formats[f]!.chainId) && !mine.contains(f)) f,
+    };
+    final hits = await db.deals(near, than: mine);
+    expect(hits, isNotEmpty);
+    for (final h in hits) {
+      expect(near, contains(h.best!.formatId));
+      final my = (await db.offers(h.id)).where((o) => mine.contains(o.formatId));
+      expect(my.every((o) => o.effective >= h.best!.effective), isTrue, reason: h.name);
+    }
+    final (km, _) = db.nearest(cacak);
+    expect(km[db.chainBySlug('maxi')!.id], lessThan(3));
+    db.usableFormats(null);
+  }, skip: skip);
+
   test('na mapi su i radnje bez cenovnika: apoteke, diskonti pića, pekare', () async {
-    final all = await db.otherStores();
+    final all = await db.otherStores(const LatLng(41, 18), const LatLng(47, 24));
+    final here = await db.otherStores(const LatLng(43.86, 20.30), const LatLng(43.93, 20.40));
+    expect(here.length, inExclusiveRange(20, all.length ~/ 10)); // mapa čita samo svoj deo
     final kinds = all.map((s) => s.kind).toSet();
     expect(kinds.difference(storeKinds.keys.toSet()), isEmpty);
     expect(kinds, containsAll(['apoteka', 'pice', 'pekara', 'market']));

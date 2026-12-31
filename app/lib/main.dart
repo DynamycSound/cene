@@ -18,6 +18,35 @@ Future<void> main() async {
 /// aktivna kartica – ekrani mogu da prebace korisnika (npr. „Nađi proizvod“ iz praznog spiska)
 final currentTab = ValueNotifier<int>(0);
 
+/// Ekran jedne kartice. Dok se gleda druga, promena se samo zapamti, a računa se tek kad se ova otvori:
+/// inače bi svaka kvačica u Radnjama tražila novi spisak, sniženja i mapu odjednom.
+mixin TabScreen<T extends StatefulWidget> on State<T> {
+  int get tab;
+  void refresh();
+  bool _stale = false;
+
+  void changed() {
+    _stale = currentTab.value != tab;
+    if (!_stale) refresh();
+  }
+
+  void _opened() {
+    if (_stale && currentTab.value == tab) changed();
+  }
+
+  @override
+  void initState() {
+    super.initState();
+    currentTab.addListener(_opened);
+  }
+
+  @override
+  void dispose() {
+    currentTab.removeListener(_opened);
+    super.dispose();
+  }
+}
+
 /// tekst u polju za pretragu; dugme „nazad“ ga prazni pre nego što zatvori aplikaciju
 final searchText = TextEditingController();
 

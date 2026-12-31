@@ -8,7 +8,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:latlong2/latlong.dart';
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 
-MapShop chain(int id, double lat, double lon) => MapShop.chain(Store(id, 1, null, 'Proleter', '', '', lat, lon));
+MapShop chain(int id, double lat, double lon) => MapShop.chain(Place(id, 1, null, LatLng(lat, lon)));
 MapShop other(String kind, double lat, double lon) => MapShop.other(OtherStore(kind, 'x', '', '', lat, lon));
 
 void main() {
@@ -23,8 +23,21 @@ void main() {
 
   test('izdaleka se vide samo lanci', () {
     final shops = [chain(1, 43.90, 20.35), other('apoteka', 43.80, 20.60)];
-    expect(layoutMarks(shops, 11).map((m) => m.shop.store?.id), [1]);
+    expect(layoutMarks(shops, 11).map((m) => m.shop.place?.id), [1]);
     expect(layoutMarks(shops, 13).map((m) => m.kind), [MarkKind.dot, MarkKind.pin]);
+  });
+
+  test('izdaleka su radnje spojene u krugove sa brojem, a nijedna se ne izgubi', () {
+    final shops = [for (var i = 0; i < 4000; i++) chain(i, 42.5 + (i * 7 % 353) * 0.01, 19.2 + (i * 11 % 367) * 0.01)];
+    for (final z in [6.0, 7.5, 9.0, 11.5]) {
+      final m = layoutMarks(shops, z);
+      expect(m.fold(0, (n, x) => n + x.count), 4000, reason: 'uvećanje $z');
+      expect(m.where((x) => x.kind == MarkKind.dot), isEmpty);
+      if (z < 8) expect(m.length, lessThan(120));
+    }
+    // dve radnje na granici kvadrata su jedan krug, a ne dva jedan preko drugog
+    final pair = layoutMarks([for (var i = 0; i < 40; i++) chain(i, 43.9, 20.0 + i * 0.002)], 7);
+    expect(pair.map((x) => x.count), [40]);
   });
 
   test('oznake se ne preklapaju, a nijedna radnja ne nestane', () {
@@ -34,7 +47,7 @@ void main() {
     final pins = m.where((x) => x.kind != MarkKind.dot).length;
     expect(pins, inInclusiveRange(10, 200));
     // poslednja se crta najvažnija (prva u spisku), preko ostalih
-    expect(m.last.shop.store!.id, 0);
+    expect(m.last.shop.place!.id, 0);
   });
 
   test('mreža daje samo radnje u okviru, istim redosledom', () {
@@ -51,10 +64,10 @@ void main() {
     final dir = await Directory.systemTemp.createTemp('cene');
     final path = '${dir.path}/db.sqlite';
     final raw = await databaseFactoryFfi.openDatabase(path);
-    expect(await PriceDb.readOthers(raw), isEmpty);
+    expect(await PriceDb.readOthers(raw, const LatLng(43, 20), const LatLng(44, 21)), isEmpty);
     await raw.execute('CREATE TABLE other_stores(id INTEGER PRIMARY KEY, kind TEXT, name TEXT, address TEXT, city TEXT, lat REAL, lon REAL)');
     await raw.insert('other_stores', {'kind': 'apoteka', 'name': 'Апотека Ива', 'address': null, 'city': 'Чачак', 'lat': 43.9, 'lon': 20.3});
-    final o = (await PriceDb.readOthers(raw)).single;
+    final o = (await PriceDb.readOthers(raw, const LatLng(43, 20), const LatLng(44, 21))).single;
     expect((o.kind, o.name, o.address, o.city), ('apoteka', 'Apoteka Iva', '', 'Čačak'));
     await raw.close();
     await dir.delete(recursive: true);

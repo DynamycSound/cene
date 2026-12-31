@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 
 import '../app_state.dart';
+import '../data/db.dart';
 import '../data/location.dart';
 import '../data/models.dart';
 import '../data/settings.dart';
 import '../util/fold.dart';
-import 'product_screen.dart' show nearestByChain;
 import 'theme.dart';
 import 'widgets.dart';
 
@@ -22,7 +22,9 @@ class _StoresScreenState extends State<StoresScreen> {
 
   final _filter = TextEditingController();
   Map<int, int> _storeCounts = {};
-  Map<int, double> _km = {};
+  PriceDb? _db;
+  Map<int, double> _km = const {};
+  bool _allRest = false; // „Ostali lanci“ su sklopljeni dok se ne zatraže
   String? _problem;
   Future<bool> Function()? _fix;
   bool _locating = false;
@@ -43,11 +45,18 @@ class _StoresScreenState extends State<StoresScreen> {
     super.dispose();
   }
 
-  Future<void> _load() async {
+  void _load() {
     final db = app.store.db;
-    if (db == null || app.store.progress != null) return;
-    final n = await db.storeCounts();
-    if (mounted) setState(() => _storeCounts = n);
+    if (db == null || db == _db) return; // napredak preuzimanja javlja promenu stotinu puta
+    _db = db;
+    final n = <int, int>{};
+    for (final p in db.places) {
+      n[p.chainId] = (n[p.chainId] ?? 0) + 1;
+    }
+    setState(() {
+      _storeCounts = n;
+      _km = db.nearest(Locator.last).$1;
+    });
   }
 
   Future<void> _locate({required bool ask}) async {
@@ -55,11 +64,9 @@ class _StoresScreenState extends State<StoresScreen> {
     final r = await Locator.current(ask: ask);
     final db = app.store.db;
     if (!mounted || db == null) return;
-    final km = r.pos == null ? <int, double>{} : nearestByChain(await db.stores(db.chains.keys.toSet()), r.pos!);
-    if (!mounted) return;
     setState(() {
       _locating = false;
-      _km = km;
+      _km = db.nearest(r.pos).$1;
       _problem = ask && r.pos == null ? r.problem : null;
       _fix = r.fix;
     });
@@ -75,6 +82,10 @@ class _StoresScreenState extends State<StoresScreen> {
     final near = gov.where((c) => (_km[c.id] ?? 1e9) <= _nearKm).toList()..sort((a, b) => _km[a.id]!.compareTo(_km[b.id]!));
     final rest = gov.where((c) => !near.contains(c)).toList();
     final tech = all.where((c) => !c.isGov).toList();
+    // uz radnje u blizini daleke niko ne traži; bez lokacije se vidi dvanaest najvećih
+    final few = f.isNotEmpty || _allRest
+        ? rest
+        : [for (final (i, c) in rest.indexed) if (app.settings.isSelected(c.slug) || near.isEmpty && i < 12) c];
     final first = widget.onDone != null;
     return Scaffold(
       appBar: AppBar(title: Text(first ? 'Gde kupuješ?' : 'Radnje')),
@@ -131,8 +142,17 @@ class _StoresScreenState extends State<StoresScreen> {
               ),
             if (near.isNotEmpty) const SectionTitle('Blizu tebe'),
             ..._rows(context, near),
-            if (rest.isNotEmpty && near.isNotEmpty) const SectionTitle('Ostali lanci'),
-            ..._rows(context, rest),
+            if (few.isNotEmpty && near.isNotEmpty) const SectionTitle('Ostali lanci'),
+            ..._rows(context, few),
+            if (few.length < rest.length)
+              ListTile(
+                contentPadding: const EdgeInsets.symmetric(horizontal: side),
+                title: Text('Prikaži još ${plural(rest.length - few.length, 'lanac', 'lanca', 'lanaca')}',
+                    style: context.txt.titleSmall?.copyWith(color: context.cs.primary)),
+                subtitle: near.isEmpty ? null : Text('Nemaju radnju do ${_nearKm.round()} km', style: context.txt.bodySmall),
+                trailing: Icon(Icons.expand_more, color: context.cs.primary),
+                onTap: () => setState(() => _allRest = true),
+              ),
             if (tech.isNotEmpty) const SectionTitle('Tehnika'),
             ..._rows(context, tech),
             if (all.isEmpty)
